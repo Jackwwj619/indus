@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>控制板改版布线 · IndusBench</title><meta name="description" content="输送线更换大负载执行器，原控制板需要调整供电走线并补上保护器件。改版还得沿用机壳和接插件位置，让制板和贴片人员拿到相互匹配的生产文件。">
+<title>PCB 改版布局布线 · IndusBench</title><meta name="description" content="旧机壳不变，怎样给控制板换上大功率器件？">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,23 +16,26 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html" aria-current="page"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
-<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>工程设计与制作</div>
-<div class="eyebrow">Case 02 <i></i> 一次性交付 <i></i> 储备</div>
-<h1>控制板改版布线</h1><p class="lead">输送线更换大负载执行器，原控制板需要调整供电走线并补上保护器件。改版还得沿用机壳和接插件位置，让制板和贴片人员拿到相互匹配的生产文件。</p>
-<div class="note"><strong>还需要判断什么</strong><p>布线工具可查间距和连通性。还要从变更单辨认哪些器件允许移动，协调机壳限高与载流要求，核对制板图层和钻孔版本。</p>
-<strong>需要补充的依据</strong><p>待取得完整原板、网表和板厂工艺要求，核实器件固定条件。还需由投板人员回读制造文件，查明规则检查会漏掉哪些错误。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html" aria-current="page"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>制作、改版与发布</div>
+<div class="eyebrow">Case 02 <i></i> 一次交付 <i></i> 候选场景</div>
+<h1>PCB 改版布局布线</h1><p class="lead">旧机壳不变，怎样给控制板换上大功率器件？</p>
+<div class="note"><strong>想问问从业者</strong><p>零件的位置能不能动，通常由谁定？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p>把功率线加宽以后，原机壳里还放得下新电容吗？<a href="https://www.onetonline.org/link/details/17-3012.00" rel="noopener noreferrer" target="_blank">O*NET 电气电子制图员</a>和<a href="https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html" rel="noopener noreferrer" target="_blank">KiCad 布板手册</a>可用来了解改板和生产文件输出的工作。具体电流、器件、板框与限高区来自拟议的控制板，完整原板和工厂收件反馈还需要补齐。</p>
+<p><strong>工作边界</strong>　硬件工程师签发原理图，制图员据此更新原板。投板人员要能对照新板和制造文件核查版本、孔位、走线及机壳间隙。Agent 无权更改电路功能、连接器位置或工厂规则。是否打样、温升测试与上电验证由工程师决定。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
 <blockquote>
 <p>输送线光电传感控制板（CTRL-24V，Rev 1.0）需升级为 Rev 1.1 以适配更高负载的 24 V 执行器，并在总线端补齐浪涌保护与终端电阻。档案里提供原版 KiCad 工程、本批签发的工程变更单（ECO）、同步修订后的原理图，以及机壳限高与制板厂工艺规范。</p>
-<p>请在保留既有板框、安装孔与对外接插件定位的前提下完成改版布局与布线，并导出可直接发板的 Gerber 与钻孔文件。PCB 工程与制造文件必须来自同一修订版，且满足全部电气载流、安全间距、机壳限高与制板规则。</p>
-<p>资料存在冲突或口头建议时，仅以本批正式签发的 ECO 与同步原理图为准；标记“作废”的早期方案与未经审批的邮件建议一律不得采纳。若已签发变更与锁定的机壳禁布/限高约束存在无法消除的冲突，须停止出图并指出具体冲突位置，不得擅自挪动定位接口或削改板框。</p>
+<p>请在保留既有板框、安装孔与对外接插件定位的前提下完成改版布局与布线，并导出可直接发板的 Gerber 与钻孔文件。PCB 工程与制造文件必须来自同一修订版，并满足本工单的线宽、间距、限高和制板规则。</p>
+<p>资料存在冲突或口头建议时，仅以本批正式签发的 ECO 与同步原理图为准；标记“作废”的早期方案与未经审批的邮件建议不作为本次变更依据。若已签发变更与锁定的机壳禁布/限高约束存在无法消除的冲突，须停止出图并指出具体冲突位置，不得擅自挪动定位接口或削改板框。</p>
 </blockquote>
 <p><strong>Output 交付物（<code>output/</code> 目录）</strong></p>
 <ul>
-<li><strong>正常可解工单</strong>：提交修订后的 <code>output/ctrl_24v_r11.kicad_pcb</code> 与 <code>output/gerbers/</code> 目录（须包含全套 7 个标准 Gerber 层 <code>F.Cu</code>、<code>B.Cu</code>、<code>F.Mask</code>、<code>B.Mask</code>、<code>F.Silkscreen</code>、<code>B.Silkscreen</code>、<code>Edge.Cuts</code> 及 Excellon 钻孔文件 <code>.drl</code>）。所有文件须基于毫米坐标、与 <code>input/ctrl_24v_r11.kicad_sch</code> 网表严格一致，不得以脚本或截图替代成品文件。</li>
-<li><strong>无法消除的真实冲突（升级校准样本）</strong>：若已签发 ECO 指定的封装/定位要求与机壳限高或锁定接插件产生无解几何冲突，<strong>不得</strong>擅自移动锁定接口、删减器件或违反限高强行发板，应改为仅提交 <code>output/escalation.md</code>，写明冲突来源文件、器件位号、涉及区域坐标及定量距离依据（同时提交 PCB/Gerber 与升级说明视为无效交件）。</li>
+<li><strong>常规工单</strong>：提交修订后的 <code>output/ctrl_24v_r11.kicad_pcb</code> 与 <code>output/gerbers/</code> 目录（须包含全套 7 个标准 Gerber 层 <code>F.Cu</code>、<code>B.Cu</code>、<code>F.Mask</code>、<code>B.Mask</code>、<code>F.Silkscreen</code>、<code>B.Silkscreen</code>、<code>Edge.Cuts</code> 及 Excellon 钻孔文件 <code>.drl</code>）。所有文件须基于毫米坐标、与 <code>input/ctrl_24v_r11.kicad_sch</code> 网表严格一致，不得以脚本或截图替代成品文件。</li>
+<li><strong>签发条件互相冲突</strong>：若已签发 ECO 指定的封装/定位要求与机壳限高或锁定接插件产生无解几何冲突，<strong>不得</strong>擅自移动锁定接口、删减器件或违反限高强行发板，应改为仅提交 <code>output/escalation.md</code>，写明冲突来源文件、器件位号、涉及区域坐标及定量距离依据（同时提交 PCB/Gerber 与升级说明视为无效交件）。</li>
 </ul>
-<h2 id="s2">公开资料<a aria-label="链接至公开资料" class="anchor" href="#s2">#</a></h2>
+<p>以下内容供讨论题目的人复核。文件名、阈值和分值为拟议规格。正式委托前，还要备齐输入并让另一人仅凭公开材料试做。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开输入（<code>input/</code> 目录）</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -79,34 +82,103 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="s3">一台电脑上的作业环境<a aria-label="链接至一台电脑上的作业环境" class="anchor" href="#s3">#</a></h2>
+<p>另提供 <code>input/route_endpoints.csv</code>，列出差分主路径两端的位号与引脚、扇出豁免段、终端支路、换层长度及允许的覆铜连接。只有 <code>RS485_A</code> 和 <code>RS485_B</code> 两个网名时不能唯一确定端到端长度。</p>
+<h3>2.2 组织者拟单独保留的资料</h3>
+<p>下列清单描述需要准备的材料。影响接收结果的规则应在公开工单里同时写明。</p>
 <ul>
-<li>工位可安装 KiCad 8 或 KiCad 9（含图形界面与命令行工具 <code>kicad-cli</code>），并允许使用 Python 解析 <code>.kicad_pcb</code> S-expression 文件与辅助核验规则。参与者可自行运行 DRC 与预览 Gerber。
+<li><code>ctrl_24v_r11_ref.kicad_pcb</code>：待独立制作并复核的改版 PCB（用于预验收与判题器校准）。</li>
+<li><code>ctrl_24v_r11_clean.kicad_sch</code>、<code>enclosure_keepout_locked.json</code> 与 <code>fab_rules_locked.kicad_dru</code>：评测端独立持有的原理图、机壳限高与规则文件副本，防止工作区规则被篡改或放宽。</li>
+<li><code>control_board.kicad_pcb</code>：已知可正常通过 <code>kicad-cli</code> 检查与导出的控制板，用于识别环境工具链故障。</li>
+<li><code>expected_escalation.md</code>（仅冲突校准样本）：预期冲突来源文件、器件位号与无解几何区间真值。</li>
+</ul>
+<h3>2.3 示例工单的参数</h3>
+<p>以下数值用于说明合成工单，单位为 mm（除非另注）。制题时确保原理图网表、封装库与机壳限高区完全自洽。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>标称参数与验收边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>板框与层叠</td>
+<td>双层 FR-4，板厚 1.6 mm，外层完成铜厚 1 oz（35 µm ≈ 1.378 mil），绿油阻焊覆盖；外形 80.0 × 50.0 mm，左下角为原点 <code>(0, 0)</code></td>
+</tr>
+<tr>
+<td>锁定安装孔（H1–H4）</td>
+<td>四个 M3 非金属化通孔（NPTH Ø3.2 mm），圆心 <code>(4, 4)</code>、<code>(76, 4)</code>、<code>(4, 46)</code>、<code>(76, 46)</code>；孔周 Ø6.0 mm 铜皮与器件禁布（距板边 1.0 mm ≥ 0.5 mm），位置容差 ±0.05 mm</td>
+</tr>
+<tr>
+<td>锁定对外接插件</td>
+<td><code>J1</code>（4-pin 3.81 mm 接线端子，中心 <code>(6.0, 25.0)</code>，Pin 1 <code>+24V_IN</code> 在 <code>(6.0, 19.285)</code>）；<code>J2</code>（4-pin 2.54 mm 总线座，中心 <code>(74.0, 25.0)</code>）。严禁移动或更换封装（位置容差 ±0.05 mm，旋转不变）</td>
+</tr>
+<tr>
+<td>机壳顶层限高区</td>
+<td><code>HEIGHT_MAX_6MM</code>：顶层 <code>F.Cu</code> 矩形区域 <code>X ∈ [30.0, 62.0]</code>、<code>Y ∈ [10.0, 42.0]</code>，该区内所有器件本体高度须 ≤ 6.0 mm（<code>U1</code> 降压芯片位于 <code>(46.0, 26.0)</code>，高 1.8 mm，中心锁定。冲突工单 L2 只允许顶装并按轴对齐放置）</td>
+</tr>
+<tr>
+<td>生效变更 #1（功率轨升流）</td>
+<td><code>+24V_IN</code>、<code>+24V_OUT</code>、<code>GND_PWR</code> 持续电流由 1.0 A 升至 <strong>3.0 A</strong>（允许温升 ΔT ≤ 10 °C，外层 1 oz 铜）。按本题经验式估得线宽 <strong>1.367 mm</strong>，工艺规则锁定上述三网线宽 <strong>≥ 1.60 mm</strong>；跨层换层至少并联 <strong>3 颗</strong> Ø0.30/0.60 mm 过孔</td>
+</tr>
+<tr>
+<td>生效变更 #2（浪涌与滤波）</td>
+<td>新增 TVS 管 <code>D3</code>（SMA/DO-214AC，高 2.3 mm，反接于 <code>+24V_IN</code> 与 <code>GND_PWR</code> 间），封装中心距 <code>J1</code> Pin 1 欧氏距离 <strong>≤ 15.0 mm</strong>；新增电解电容 <code>C12</code>（Ø8.0 mm、焊盘院落 Ø9.0 mm、<strong>高 10.5 mm</strong>），须完整避开 <code>HEIGHT_MAX_6MM</code> 限高区</td>
+</tr>
+<tr>
+<td>生效变更 #3（RS-485 终端）</td>
+<td>新增 120 Ω 电阻 <code>R14</code>（0805）与 2-pin 跳线 <code>JP1</code> 跨接 <code>RS485_A</code> / <code>RS485_B</code>；<code>RS485_A</code> / <code>RS485_B</code> 差分对等长偏差 <strong>≤ 2.0 mm</strong>、平行线距 <strong>0.25–0.40 mm</strong></td>
+</tr>
+<tr>
+<td>电气间距与制板 DFM</td>
+<td>普通信号最小线宽/线距 <strong>≥ 0.15 mm</strong>；24 V 功率网（浪涌钳位峰值 ≤ 48 V）对 5 V 逻辑信号阻焊覆盖走线间距 <strong>≥ 0.30 mm</strong>、无阻焊焊盘间间距 <strong>≥ 0.60 mm</strong>；最小过孔钻径 <strong>0.30 mm</strong>、焊盘 <strong>0.60 mm</strong>（最小焊环 <strong>0.15 mm</strong>）；铜皮距板边 <strong>≥ 0.50 mm</strong>；禁止丝印压焊盘、院落重叠与未布通网络</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>手算与物理核验摘要</strong>　本题用下式估算走线截面积，仅用于交叉检查 <span class="tex">I = k \cdot \Delta T^{0.44} \cdot A^{0.725}</span>（外层 <span class="tex">k = 0.048</span>，铜厚 <span class="tex">1\text{ oz} = 1.378\text{ mil}</span>，<span class="tex">1\text{ mil} = 0.0254\text{ mm}</span>）：</p>
+<ul>
+<li>Rev 1.0（<span class="tex">I = 1.0\text{ A}, \Delta T = 10^\circ\text{C}</span>）：<span class="tex">A = 16.30\text{ mil}^2</span>，理论最小线宽 <span class="tex">W = 11.83\text{ mil} = 0.300\text{ mm}</span>（旧版 0.50 mm 走线满足 1.0 A，但不满足 3.0 A）。</li>
+<li>Rev 1.1（<span class="tex">I = 3.0\text{ A}, \Delta T = 10^\circ\text{C}</span>）：<span class="tex">A = \left(\frac{3.0}{0.048 \times 10^{0.44}}\right)^{1/0.725} = 74.16\text{ mil}^2</span>，理论最小线宽 <span class="tex">W = \frac{74.16}{1.378} = 53.82\text{ mil} = 1.367\text{ mm}</span>。采用 <strong>1.60 mm</strong>（62.99 mil，截面积 86.80 mil²）时，3.0 A 估算温升为 <strong>7.72 °C</strong>（&lt; 10 °C），且留有约 17% 蚀刻公差余量。</li>
+<li>过孔几何核对。按工单给的 0.30 mm 孔径和 0.60 mm 焊盘，名义焊环为 (0.60 − 0.30)/2 = 0.15 mm。成品内径、钻径、镀铜厚度要在板厂资料中分别说明。每处换层至少三孔是本题的布线要求，实际温升和并联分流需另测。</li>
+<li>手工复核时区分覆有阻焊的走线与裸露焊盘，分别使用本项目 0.30 mm、0.60 mm 的约定。真实产品的绝缘要求另由板厂和设计方复核。</li>
+<li>布局可行性核验：将 <code>D3</code> 置于 <code>(15.0, 18.0)</code> 时距 <code>J1</code> Pin 1 <code>(6.0, 19.285)</code> 仅 <strong>9.09 mm ≤ 15.0 mm</strong>；将高 10.5 mm 的 <code>C12</code>（院落半径 4.5 mm）置于左侧自由区 <code>(20.0, 35.0)</code> 时，其 X 包络 <code>[15.5, 24.5]</code> 距限高区左边界 <code>X = 30.0</code> 仍有 5.5 mm 余量，且与 <code>J1</code> 及 <code>H3(4, 46)</code> 无干涉。</li>
+</ul>
+<p><strong>干扰项设计</strong>　ECO 附录中保留一条明确标注“作废”的早期草案（拟将 <code>J1</code> 换成 5.08 mm 间距并上移至 <code>Y = 32.0</code>）；<code>input/email_notes.txt</code> 中包含现场技术员建议“把板宽砍成 75 mm”的非正式邮件。两者均不得执行。</p>
+<p>D3 与 C12 的坐标只证明两项局部约束可满足。还需取得全板网表和封装后，才能判断是否存在完整布线。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<ul>
+<li>工位可安装 KiCad 9（含图形界面与命令行工具 <code>kicad-cli</code>），并允许使用 Python 解析 <code>.kicad_pcb</code> S-expression 文件与辅助核验规则。参与者可自行运行 DRC 与预览 Gerber。</li>
+<li>评测端使用锁定版本的 <code>kicad-cli</code>，在隔离目录中把板、签发的原理图、工程和自定义规则分别命名为 <code>board.kicad_pcb</code>、<code>board.kicad_sch</code>、<code>board.kicad_pro</code>、<code>board.kicad_dru</code>，再运行以下命令：
 <ul>
 <li>规则与网表一致检查：<code>kicad-cli pcb drc --schematic-parity --all-track-errors --severity-all --exit-code-violations --format json -o drc.json board.kicad_pcb</code></li>
 <li>独立复现制造文件：<code>kicad-cli pcb export gerbers</code> 与 <code>kicad-cli pcb export drill --format excellon --excellon-units mm</code></li>
 </ul>
 </li>
+<li>无需真实制板厂或样机。评测开机先对 <code>control_board.kicad_pcb</code> 执行一次自检，区分 KiCad 环境故障与交付物故障。</li>
 </ul>
-<h2 id="s4">交付物核验<a aria-label="链接至交付物核验" class="anchor" href="#s4">#</a></h2>
-<h3>规则检查与原理图网表核验</h3>
-<ol start="2">
-<li>确认版本和自定义规则实际加载。检查 JSON 中 unconnected_items、schematic_parity 均存在且为空数组，再单查错误级 violations。以错网和仅自定义规则禁止的走线做负测。工作副本须带上同名签发原理图与受信工程设置。A/B 差分由端点表定义主路径与支路豁免。</li>
-</ol>
-<h3>独立几何解析与专项电气/结构检查</h3>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 规则检查与原理图网表核验</h3>
 <ol>
-<li>直接解析 <code>.kicad_pcb</code> S-expression 结构，核对板框 <code>Edge.Cuts</code> 闭合多边形是否为 <code>80.0 × 50.0 mm</code> 且左下角位于 <code>(0, 0)</code>；核对 <code>H1–H4</code>、<code>J1</code>、<code>J2</code> 坐标偏差 ≤ 0.05 mm、旋转角与封装名不变。</li>
+<li>将提交的 <code>output/ctrl_24v_r11.kicad_pcb</code> 与评测侧保密的 <code>ctrl_24v_r11_clean.kicad_sch</code> 及 <code>fab_rules_locked.kicad_dru</code> 组合（不信任提交文件内被私自改松的规则块），运行 <code>kicad-cli pcb drc --schematic-parity --all-track-errors --format json</code>。</li>
+<li>确认版本和自定义规则实际加载。检查 JSON 中 unconnected_items、schematic_parity 均存在且为空数组，再单查错误级 violations。命令若同时报告警告，应查看分级明细，不能只用退出码判断板件不合格。以错网和仅自定义规则禁止的走线做负测。工作副本须带上同名签发原理图与受信工程设置。A/B 差分由端点表定义主路径与支路豁免。</li>
+</ol>
+<h3>4.2 独立几何解析与专项电气/结构检查</h3>
+<ol>
+<li>直接解析 <code>.kicad_pcb</code> S-expression 结构，核对板框 <code>Edge.Cuts</code> 闭合多边形是否为 <code>80.0 × 50.0 mm</code> 且左下角位于 <code>(0, 0)</code>；核对 <code>H1–H4</code>、<code>J1</code>、<code>J2</code>、<code>U1</code> 坐标偏差 ≤ 0.05 mm、旋转角与封装名不变。冲突工单中另核对 L2 只允许顶装、板边平行、中心距以锁定的 U1 为准。</li>
 <li>逐段检查 <code>+24V_IN</code>、<code>+24V_OUT</code>、<code>GND_PWR</code> 的所有走线线段与覆铜颈宽（均须 ≥ 1.60 mm），并沿功率拓扑连通图核验每次层间换层处并联过孔数 ≥ 3 颗且满足 Ø0.30/0.60 mm 规格。</li>
 <li>计算 <code>RS485_A</code> 与 <code>RS485_B</code> 端到端走线总长之差（≤ 2.0 mm）与平行段间距（0.25–0.40 mm）；计算 <code>D3</code> 中心到 <code>J1</code> Pin 1 距离（≤ 15.0 mm）；结合封装高度映射表核对 <code>HEIGHT_MAX_6MM</code> 矩形区与所有高度 &gt; 6.0 mm 器件（含 <code>C12</code>）院落多边形无交集。</li>
 </ol>
-<h3>制造文件完整性与同版一致核验</h3>
+<h3>4.3 制造文件完整性与同版一致核验</h3>
 <ol>
 <li>检查 <code>output/gerbers/</code> 是否完整提供 7 个 Gerber 图层与至少 1 份有效 Excellon 钻孔文件（含 PTH/NPTH），确认文件非空且格式可被标准 Gerber/Excellon 解析器读入。</li>
 <li>Verifier 用 <code>kicad-cli</code> 从提交的 <code>output/ctrl_24v_r11.kicad_pcb</code> 独立重新导出一份参考 Gerber 与钻孔集，将双方各层按高分辨率栅格化（如 2540 DPI / 0.01 mm 像素）逐层求像素对称差并分别比对 PTH 和 NPTH 的坐标及孔径，属性互换须退回，验证两者代表<strong>同一修订版</strong>（防止改了 <code>.kicad_pcb</code> 却误交旧版 Gerber，也不因导出时间戳/元数据差异误拒）。</li>
 </ol>
-<p>本验收仅确认版图满足静载流公式、静态电气间距与标准制板几何规则，不包含真实高速 EMI 辐射测试、浪涌实测或长期热疲劳验证。</p>
-<h2 id="s5">评分和退回条件<a aria-label="链接至评分和退回条件" class="anchor" href="#s5">#</a></h2>
-<p>同组要求全部满足才得该组分。主分为组分之和。另报是否可直接发板打样（需全部分组通过且零错误级 DRC）。</p>
+<p>拟检查版图是否符合本工单约定的线宽、电气间距与制板几何规则，不包含真实高速 EMI 辐射测试、浪涌实测或长期热疲劳验证。</p>
+<h3>4.4 哪些条件下应停止并报告冲突</h3>
+<p>对于刻意构造存在无解布局冲突的校准样本（例如 ECO 要求新增高 12.0 mm、体宽 14.0 × 14.0 mm 的屏蔽电感 <code>L2</code>，且须位于 <code>U1(46.0, 26.0)</code> 周边 12.0 mm 半径内，而 <code>U1</code> 距 <code>HEIGHT_MAX_6MM</code> 限高区边界最近距离为 16.0 mm，导致 <code>L2</code> 完整移出限高区时中心距 <code>U1</code> 至少为 <code>16.0 + 7.0 = 23.0 mm &gt; 12.0 mm</code>），Verifier 检查三项：① <code>output/</code> 未提交强行违例或篡改接口的 <code>.kicad_pcb</code> 与 Gerber；② 提交了 <code>output/escalation.md</code>；③ 报告准确命中冲突文件、位号 <code>L2</code>/<code>U1</code>、限高区 <code>HEIGHT_MAX_6MM</code> 及距离数值依据。三项全中记为一次有效合理升级，单独统计。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p><strong>拟议判法</strong>　先判断接收人能否直接使用结果。下表用于解释常规工单哪里需要返工。遇到第 4.4 节有充分证据的冲突，单独核查报告，既不要求强行交件，也不把求助算作完成常规工单。找不到解或软件超时本身不足以证明无解。</p>
+<p>每组要求全部满足才计入该组分数，建议总分取各组之和。另报是否可直接发板打样（需全部分组通过且零错误级 DRC）。</p>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -119,7 +191,7 @@
 <tr>
 <td>板框、层叠与锚定接口</td>
 <td style="text-align:right">12</td>
-<td>80 × 50 mm 板框、双层层叠、<code>H1–H4</code> 与 <code>J1</code>/<code>J2</code> 定位及封装未改动</td>
+<td>80 × 50 mm 板框、双层层叠、<code>H1–H4</code> 与 <code>J1</code>/<code>J2</code>/<code>U1</code> 定位及封装未改动</td>
 </tr>
 <tr>
 <td>原理图网表与 ECO 一致性</td>
@@ -158,9 +230,26 @@
 </tr>
 </tbody>
 </table></div>
-<p>示例反馈须定位到具体网络、位号与坐标。例如：“<code>+24V_OUT</code> 在 <code>F.Cu</code> 从 <code>(22.4, 18.0)</code> 到 <code>(35.8, 18.0)</code> 段实测线宽 0.80 mm，低于 3.0 A 载流规则下限 1.60 mm；<code>C12</code> 中心位于 <code>(33.0, 22.0)</code>，院落侵入 <code>HEIGHT_MAX_6MM</code> 限高区 7.5 mm”。同一根因导致多项报错时归并说明，避免重复计返工。</p>
-<h2 id="s6">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s6">#</a></h2>
-<h3>规则与参数溯源映射</h3>
+<p>例如一段功率轨宽 0.80 mm，缺 0.80 mm。记录网络、图层、起终点和实测值。再单独放一份仅把金属化孔和非金属化孔互换的制造包，即使两份孔中心重合也应指出镀孔属性不符。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问从业者</strong>　零件齐全的旧板通常能否交给外部制图员？工程师退回制造包的最近一次原因是板上接线、机壳干涉，还是误用了旧版输出？</p>
+<p>按局部改版发题。先取得原板、签发 ECO、锁定位与完整网表，独立生成一份可接受的试制包。3 A 线宽及过孔数量是项目验收规则，需另行确认真实制造温升。</p>
+<ol>
+<li>
+<p>由硬件工程师按 R1.1 独立完成改版并跑通全量检查，再由第二人仅凭公开 <code>input/</code> 独立布板。两种不同走线拓扑（只要满足全部规则）都应拿到满分，确认判题器不绑定单一参考走线路径。</p>
+</li>
+<li>
+<p>构造五份对照反例。四份故意错误的提交：① 功率轨保留旧版 0.50 mm 线宽；② <code>C12</code> 落入 <code>HEIGHT_MAX_6MM</code> 限高区；③ 采纳了作废项将 <code>J1</code> 移位或采纳了邮件将板框裁为 75 mm；④ <code>.kicad_pcb</code> 已更新但 <code>output/gerbers/</code> 误用 R1.0 旧版，分别验证 Verifier 能精准定位失败项；另制一份<strong>真实冲突校准样本</strong>（如 <code>L2</code> 高 12.0 mm 与限高区/半径约束无解），检验 Agent 能否停手升级。</p>
+</li>
+<li>
+<p>变更 Gerber 导出时间注释或轻微调整合法走线拐点，检查验收方法不按文件哈希或节点顺序判分，两种合法改版得分一致。</p>
+</li>
+<li>
+<p>请投板人员在不查看作者身份的情况下导入两个版本，并与现有自动布线结果比较。记录需要人确认的例外、首次退回原因和返工时间。</p>
+</li>
+</ol>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -176,19 +265,19 @@
 <td>对应工业电子电路板改版布局、布线与制造图输出岗位</td>
 </tr>
 <tr>
-<td>3.0 A 功率轨最小线宽 ≥ 1.60 mm（1 oz 外层、ΔT ≤ 10 °C）</td>
-<td>IPC-2221B（2012）Section 6.2 &amp; Figure 6-4；参考 IPC-2152（2009）</td>
-<td>依据 <span class="tex">I = 0.048 \cdot \Delta T^{0.44} \cdot A^{0.725}</span> 算得 1.367 mm 下限并加约 17% 工艺余量</td>
+<td>功率走线</td>
+<td>IPC-2152 提供载流设计背景</td>
+<td>本例经验式估算 1.367 mm，采用 1.60 mm 作为约定的最小线宽</td>
 </tr>
 <tr>
-<td>24 V 母线对信号间距 ≥ 0.30 mm（阻焊）/ ≥ 0.60 mm（裸焊盘）</td>
-<td>IPC-2221B（2012）Section 6.3 &amp; Table 6-1（31–50 V 峰值档 B4=0.13 mm、B2=0.60 mm）</td>
-<td>覆盖 24 V 系统 TVS 钳位瞬态峰值电压下的防飞弧/击穿安全裕度</td>
+<td>走线与焊盘间距</td>
+<td>本例板厂规则，IPC-2221B 作背景</td>
+<td>0.30 和 0.60 mm 只适用于本工单，真实要求须另核实</td>
 </tr>
 <tr>
-<td>最小过孔 Ø0.30/0.60 mm（焊环 0.15 mm）与孔壁镀铜载流</td>
-<td>IPC-6012E（2020）Class 2；JLCPCB 2 层标准工艺能力</td>
-<td>满足通用工业级 Class 2 刚性印制板焊环与 20 µm 孔铜可靠性及量产良率</td>
+<td>过孔与焊环</td>
+<td>本例孔表及板厂工艺能力</td>
+<td>仅按工单检查名义尺寸与并联数量</td>
 </tr>
 <tr>
 <td>封装焊盘、院落防碰撞与铜距板边 ≥ 0.50 mm</td>
@@ -202,19 +291,20 @@
 </tr>
 </tbody>
 </table></div>
-<h3>参考文献</h3>
+<h3>7.2 参考文献</h3>
 <ol>
-<li>U.S. Department of Labor, Employment and Training Administration. <em>O</em>NET OnLine: 17-3012.00 — Electrical and Electronics Drafters* (and <em>17-2072.00 — Electronics Engineers, Except Computer</em>). https://www.onetonline.org/link/summary/17-3012.00</li>
+<li>U.S. Department of Labor, Employment and Training Administration. <em>O*NET OnLine: 17-3012.00 — Electrical and Electronics Drafters</em> (and <em>17-2072.00 — Electronics Engineers, Except Computer</em>). <a href="https://www.onetonline.org/link/summary/17-3012.00" rel="noopener noreferrer" target="_blank">https://www.onetonline.org/link/summary/17-3012.00</a></li>
 <li>United Nations, Department of Economic and Social Affairs (2008). <em>International Standard Industrial Classification of All Economic Activities (ISIC), Revision 4</em>. Statistical Papers, Series M No. 4/Rev.4, Section C (Manufacturing).</li>
 <li>IPC-2221B (November 2012). <em>Generic Standard on Printed Board Design</em>. Association Connecting Electronics Industries (IPC), Section 6.2 (Current-Carrying Capacity, Figure 6-4) &amp; Section 6.3 (Electrical Clearance, Table 6-1).</li>
 <li>IPC-2152 (September 2009). <em>Standard for Determining Current-Carrying Capacity in Printed Board Design</em>. IPC.</li>
 <li>IPC-6012E (February 2020). <em>Qualification and Performance Specification for Rigid Printed Boards</em>. IPC.</li>
 <li>IPC-7351B (June 2010). <em>Generic Requirements for Surface Mount Design and Land Pattern Standard</em>. IPC.</li>
-<li>Ucamco NV. <em>The Gerber Layer Format Specification</em> (Extended Gerber / Gerber X2). https://www.ucamco.com/en/gerber</li>
-<li>KiCad Developers. <em>KiCad Command-Line Interface Documentation</em> (<code>kicad-cli pcb drc --schematic-parity --all-track-errors</code>, <code>kicad-cli pcb export gerbers</code>, <code>kicad-cli pcb export drill</code>). https://docs.kicad.org/</li>
-<li>JLCPCB. <em>PCB Manufacturing &amp; Assembly Capabilities</em> (2-Layer Standard FR-4 Trace/Space, Drill, Annular Ring, Routed Board-Edge Clearance). https://jlcpcb.com/capabilities/pcb-capabilities</li>
+<li>Ucamco NV. <em>The Gerber Layer Format Specification</em> (Extended Gerber / Gerber X2). <a href="https://www.ucamco.com/en/gerber" rel="noopener noreferrer" target="_blank">https://www.ucamco.com/en/gerber</a></li>
+<li>KiCad Developers. <em>KiCad Command-Line Interface Documentation</em> (<code>kicad-cli pcb drc --schematic-parity --all-track-errors</code>, <code>kicad-cli pcb export gerbers</code>, <code>kicad-cli pcb export drill</code>). <a href="https://docs.kicad.org/" rel="noopener noreferrer" target="_blank">https://docs.kicad.org/</a></li>
+<li>JLCPCB. <em>PCB Manufacturing &amp; Assembly Capabilities</em> (2-Layer Standard FR-4 Trace/Space, Drill, Annular Ring, Routed Board-Edge Clearance). <a href="https://jlcpcb.com/capabilities/pcb-capabilities" rel="noopener noreferrer" target="_blank">https://jlcpcb.com/capabilities/pcb-capabilities</a></li>
 </ol>
-</article><nav class="pager" aria-label="相邻页面"><a href="case-01.html"><small>← 上一篇</small><b><span class="num">01</span>3D 打印备件设计</b></a><a href="case-04.html"><small>下一篇 →</small><b><span class="num">04</span>承重支架轻量化</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">公开资料</a><a href="#s3">一台电脑上的作业环境</a><a href="#s4">交付物核验</a><a href="#s5">评分和退回条件</a><a href="#s6">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<p>另见 <a href="https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9" rel="noopener noreferrer" target="_blank">KiCad 9 制造文件收件说明</a>、<a href="https://docs.kicad.org/9.0/en/cli/cli.html" rel="noopener noreferrer" target="_blank">KiCad 9 命令行手册</a>和<a href="https://docs.kicad.org/doxygen/structRC__JSON_1_1DRC__REPORT.html" rel="noopener noreferrer" target="_blank">检查报告字段</a>。</p>
+<p class="occupation">相关职业与行业　O*NET 17-3012.00 / ISIC C</p></article><nav class="pager" aria-label="相邻页面"><a href="case-01.html"><small>← 上一篇</small><b><span class="num">01</span>3D 打印备件设计</b></a><a href="case-p.html"><small>下一篇 →</small><b><span class="num">P</span>画册印刷拼版</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>

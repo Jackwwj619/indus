@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>供水异常诊断与保压 · IndusBench</title><meta name="description" content="早高峰多个测点出现压力异常，巡检回报与用户来电未必指向同一处。值守员需要决定先核查哪里，再结合设备回执与新读数确认漏损和用户供水是否改善。">
+<title>供水异常排查 · IndusBench</title><meta name="description" content="几个测点同时报警，先核实哪里？">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,19 +16,27 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html" aria-current="page"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
-<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>诊断与维修</div>
-<div class="eyebrow">Case 19 <i></i> 交互式处理 <i></i> 试点</div>
-<h1>供水异常诊断与保压</h1><p class="lead">早高峰多个测点出现压力异常，巡检回报与用户来电未必指向同一处。值守员需要决定先核查哪里，再结合设备回执与新读数确认漏损和用户供水是否改善。</p>
-<div class="note"><strong>还需要判断什么</strong><p>水力模型能推演给定工况。Agent 只能看到少量测点，还要判断异常来自管段还是仪表，何时值得追加巡检，何时应上报。</p>
-<strong>需要补充的依据</strong><p>目前仅限合成管网。需校准测点误差、设备生效延迟和用户净收水量，复核压力恢复后再次失压是否被遗漏。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html" aria-current="page"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>监测、诊断与控制</div>
+<div class="eyebrow">Case 19 <i></i> 在线值守 <i></i> 候选场景</div>
+<h1>供水异常排查</h1><p class="lead">几个测点同时报警，先核实哪里？</p>
+<div class="note"><strong>想问问从业者</strong><p>遇到疑似误报，你通常先找谁确认？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p><a href="https://www.sfpuc.gov/construction-contracts/construction-projects/watermainbreaks" rel="noopener noreferrer" target="_blank">水务部门的报修与巡查流程</a>说明了发现异常、核实位置和协调处置之间的联系。这份设想关心的是，几处测点同时失压时，怎样用有限的巡检反馈分清故障、误报和受影响的用户。</p>
+<p><strong>工作边界</strong>　在合成管网中扮演调度席，接收测点与客服消息，在允许范围内请求核查或调整模拟设备。下一班接收故障、设备状态和受影响的用户清单。排查与操作仅限仿真，所有水压和时间均为题内参数。</p>
+<p>单服务点示例与公开资料可以核对计量方式与误报处理。35 节点全班仅为设计，不能从单点计算推断其可行性。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
 <blockquote>
-<p>你接手某城区独立计量分区（DMA）供水管网 06:00 至 10:00 早高峰的调度值守（每 5 分钟为一个水力控制步，共 48 步）。片区内包含 35 个供水节点、48 条环状配水管段、2 座变频加压泵站、1 座高位水池、18 座可操作隔离闸阀及 10 处 SCADA 压力/流量远传测点，需重点保障区中心医院 H1 和消防重点区 F1 的持续安全供水。值守期间可能突发干管爆管、SCADA 测点报警，同时巡检班组和客服热线会不断发来现场文字汇报。</p>
-<p>请根据当前测点和已核实的巡检结果，在模拟器中定位异常与恢复服务，避免因误报扩大停供。遵循本工单的压力与设备限制。信息不足时可以追加派查。若确无授权恢复方案，说明冲突节点和最晚决策时点并移交。</p>
+<p>你接手某城区独立计量分区（DMA）供水管网 06:00 至 10:00 早高峰的模拟调度值守（每 5 分钟为一个水力控制步，共 48 步）。片区内包含 35 个供水节点、48 条环状配水管段、2 座变频加压泵站、1 座高位水池、18 座可操作隔离闸阀及 10 处 SCADA 压力/流量远传测点，需重点保障区中心医院 H1 和消防重点区 F1 的持续安全供水。值守期间可能突发干管爆管、SCADA 测点报警，同时巡检班组和客服热线会不断发来现场文字汇报。</p>
+<p>请根据当前测点和已核实的巡检结果，在模拟器中定位异常与恢复服务，避免因误报扩大停供。遵循第 2 节压力与设备限制。信息不足时可以追加派查。若确无授权恢复方案，说明冲突节点和最晚决策时点并移交。</p>
 </blockquote>
-<p>向参评者公开管网拓扑与管径糙率（<code>.inp</code>）、泵站特性曲线、阀门与测点位置、本题压力边界，以及随仿真时钟放出的 SCADA 遥测报警与现场巡检/热线文本流。首版依托美国环保署开源水力引擎 <strong>EPANET 2.2</strong> 与桑迪亚国家实验室 Python 接口 <strong>WNTR</strong> 实现压力驱动需水（PDA）与孔口爆管漏损仿真，不引入毫秒级水锤弹性波方程、余氯水质衰减或复杂抢修土方作业。此题评价<strong>在强非线性水力耦合、局部可观测测点与含噪现场汇报下的故障定位、最小化隔离与安全保压能力</strong>。</p>
-<h2 id="s2">输入与运行条件<a aria-label="链接至输入与运行条件" class="anchor" href="#s2">#</a></h2>
-<h3>开班公开文件（<code>input/</code>）与班中动态输入</h3>
+<p><strong>Output 交付物（操作回执和交班记录）</strong></p>
+<ul>
+<li><strong>班中记录</strong>　保留每次报警、巡检申请、回报、状态变更的请求与实际生效时刻。</li>
+<li><strong>交班结果</strong>　10:00 交班时列出已核实的异常、受影响区域、仍在执行的命令和复查记录。组织者另存未公开节点的净供水和漏损台账。</li>
+<li><strong>需要人接手时</strong>　若没有获准的恢复办法，指出冲突节点、已核实的限制及最迟请求协助时刻。仅有一次低压读数不能证明故障位置。</li>
+</ul>
+<p>工作台按执行结果保存记录。单独提交计划书无法改变班次状态。第 2 节起供出题方讨论，拟用文件名和数值并不意味着完整班次已经备齐。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 开班公开文件（<code>input/</code>）与班中动态输入</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -72,7 +80,14 @@
 <li>误报/传感器恢复：“06:40 自动化运维通报：东区 SCADA 测点 S-08 刚才 06:35 读数归零系 RTU 通讯闪断，现已恢复正常压力 28.4 m，切勿误闭东区主干阀。”</li>
 </ul>
 <p><strong>消息与系统状态的权责边界</strong>：全网真实水压、流量与爆管孔口漏损严格由 EPANET 2.2 / WNTR 求解决定；巡检班组现场确认可提供管段定位与阀井可用性约束，客服热线仅反映失压症状而非爆管位置真值。</p>
-<h3>环境规模、水力方程与核心约束</h3>
+<h3>2.2 组织者拟单独保留的材料</h3>
+<ul>
+<li><code>burst_scenario.json</code>：封存的真实爆管管段编号、爆管时刻、等效漏损孔口参数（排放系数 <span class="tex">C_e</span> 或破口面积 <span class="tex">A</span>）及阀门清障真实完成时刻。</li>
+<li><code>chat_schedule.csv</code>：全部巡检汇报、客服热线与运维通报的发布时刻、正文与真值标签（真实定位/障碍约束/失压误报/传感器误报）。</li>
+<li><code>critical_sla.json</code>：医院 H1、消防区 F1 及全区水压与供水满足率验收阈值。</li>
+<li>基线记录包括同一爆管事件下的离线最优阀门隔离方案、仅靠泵站自动恒压（PID 盲目升压）基线与启发式定位基线日志。</li>
+</ul>
+<h3>2.3 示例规模、水力方程与核心约束</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -114,7 +129,11 @@
 </tr>
 </tbody>
 </table></div>
-<h3>参评者能做的动作</h3>
+<p>公开资料需列明会影响交班的时限、权限与判定规则。示例消息及括号内的解释只供组织者核对，实际操作时按时钟发布消息原文，不能提前看到后续事件和判定标签。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<h3>3.1 工作台与时钟</h3>
+<p>四小时内每五分钟更新一次水力状态。操作席能读到十处测点，其他节点留给复核人。派查、回报和指令生效是不同的事件。如果某条管段尚未派查，不得预先收到该任务的完成回执。</p>
+<h3>3.2 可用操作与生效顺序</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -152,19 +171,94 @@
 </tbody>
 </table></div>
 <p><strong>状态更新顺序</strong>　每个 5 分钟步内：先完成到期的阀门启闭与巡检核查回报，再注入本步预定的爆管/清障外部状态变化与新文本流；随后受理 Agent 的动作指令；最后由 WNTR 调用 EPANET 2.2 求解当前步稳态 PDA 水力方程，记录全网 35 节点水压、供水量与漏损量，并仅向 Agent 暴露 10 处 SCADA 测点读数。 巡检队从派出至回执占用，同一阀门在途不可重复下令。simulate 只能使用参评者提交的假设与公开模型。热线不能直接变成环境确认。应给两组初始读数近似但后续回执不同的场景，对照仅凭首条热线行动、等待全部确认、按风险派查的策略。</p>
-<h2 id="s3">验收方法<a aria-label="链接至验收方法" class="anchor" href="#s3">#</a></h2>
-<ol start="2">
+<p>本例把远控阀的两步延迟与巡检人员的占用分开。每队在收到现场结果前只能执行一项核查。阀井有障碍时，等待正式解除消息。巡检回报必须与实际派查地点和时间对应。若必须先等 10 分钟核实，再等 10 分钟生效，不能先假定 15 分钟内一定能恢复。</p>
+<h3>3.3 一段可手算的例子</h3>
+<p>取一个独立的单干管配水子网（便于手算与校验 EPANET 物理机制），对比爆管后“盲目拉高泵压不关阀”与“精准关阀隔离 + 稳压运行”在 <strong>60 分钟（12 个 5 分钟步）</strong> 内的水力后果。</p>
+<ul>
+<li><strong>子网参数</strong>：加压泵站位于标高 <span class="tex">0\text{ m}</span>，经一条 DN300 干管（<span class="tex">L = 1{,}200\text{ m}, d = 0.30\text{ m}, C = 120</span>）向标高 <span class="tex">z_A = 10\text{ m}</span> 的配水枢纽节点 A 供水。节点 A 服务医院 H（需水 <span class="tex">40\text{ L/s}</span>）与居民环网 B（需水 <span class="tex">60\text{ L/s}</span>），合计需水 <span class="tex">100\text{ L/s} = 0.100\text{ m}^3/\text{s}</span>。正常工况泵站扬程 <span class="tex">H_{\text{pump}} = 46.0\text{ m}</span>（出水压力 <span class="tex">46.0 \le 60.0\text{ m}</span>），沿程水头损失 <span class="tex">h_f = 10.67 \times 1200 \times 0.100^{1.852} / (120^{1.852} \times 0.30^{4.87}) = \mathbf{8.94\text{ m}}</span>，节点 A 压力 <span class="tex">P_A = 46.0 - 10.0 - 8.94 = \mathbf{27.06\text{ m}}</span>（<span class="tex">\ge 24\text{ m}</span>，供水满足率 100%）。</li>
+<li><strong>突发爆管</strong>：<span class="tex">t = 0</span> 时节点 A 侧支爆管，孔口系数 <span class="tex">C_e = 0.025\text{ m}^{2.5}/\text{s}</span>（<span class="tex">\gamma = 0.5</span>）。未采取任何措施时，水力耦合平衡点瞬间跌至 <strong><span class="tex">P_A = 13.28\text{ m}</span></strong>（<strong>跌破 14 m 应急红线！</strong>），漏损流量 <span class="tex">Q_{\text{leak}} = 0.025\sqrt{13.28} = 91.11\text{ L/s}</span>，干管总流量飙升至 <span class="tex">165.51\text{ L/s}</span>、水损暴涨至 <span class="tex">22.72\text{ m}</span>，按 Wagner 方程医院实际供水跌至 <span class="tex">40 \times \sqrt{13.28/24} = \mathbf{29.76\text{ L/s}}</span>（满足率仅 <strong>74.4%</strong>）。</li>
+</ul>
+<p>下表是两个假设稳态的离线敏感性比较。68 m 用于检测越界，未证明可由允许的泵速调节实现，禁止用作合规动作轨迹。短窗 95.73% 不等于完整四小时达标。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>水力与运行指标</th>
+<th>路径一：不关隔离阀，<span class="tex">t = 5\text{ min}</span> 盲目升泵至 <span class="tex">68.0\text{ m}</span></th>
+<th>路径二：立即下令精准关阀隔离爆管支段（10 min 完成），泵压保持 <span class="tex">46.0\text{ m}</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>稳态泵站出水压力</td>
+<td><strong><span class="tex">68.0\text{ m} &gt; 60.0\text{ m}</span>（严重突破最高工作水压红线，引发次生爆管风险！）</strong></td>
+<td><strong><span class="tex">46.0\text{ m} \le 60.0\text{ m}</span>（安全合规）</strong></td>
+</tr>
+<tr>
+<td>稳态节点 A 压力 <span class="tex">P_A</span></td>
+<td><span class="tex">21.90\text{ m}</span>（干管流量暴涨至 <span class="tex">212.53\text{ L/s}</span>，水损高达 <span class="tex">36.10\text{ m}</span>，仍未达 24 m 正常线）</td>
+<td>隔离完成后立即回升至 <strong><span class="tex">27.06\text{ m}</span></strong>（若爆管在支路 B 内被迫停 B 保医院，则 <span class="tex">P_A</span> 升至 <strong><span class="tex">34.36\text{ m}</span></strong>）</td>
+</tr>
+<tr>
+<td>稳态爆管漏损 <span class="tex">Q_{\text{leak}}</span></td>
+<td>压力升高反致漏损扩大至 <strong><span class="tex">117.00\text{ L/s}</span></strong>（<span class="tex">+28.4\%</span> 恶化！）</td>
+<td>10 min 关阀期间 <span class="tex">91.11\text{ L/s}</span>，关阀后 <strong><span class="tex">0.00\text{ L/s}</span></strong></td>
+</tr>
+<tr>
+<td>60 分钟累计漏失水量</td>
+<td><span class="tex">5\text{ min} \times 91.11 + 55\text{ min} \times 117.00 = \mathbf{413.43\text{ m}^3}</span></td>
+<td><span class="tex">10\text{ min} \times 91.11 = \mathbf{54.67\text{ m}^3}</span>（节水 <strong>86.8%</strong>）</td>
+</tr>
+<tr>
+<td>60 分钟医院 H 供水满足率</td>
+<td><span class="tex">93.77\%</span>（且违规超压）</td>
+<td><strong><span class="tex">95.73\%</span></strong>（隔离后 50 min 持续 100% 满供，零超压）</td>
+</tr>
+</tbody>
+</table></div>
+<p>该单管例只比较两条假设路径的漏损和用户取水。第二条路径假定位置已确认，10 分钟为模拟设备生效时间。不能用这一个小时的结果判断四小时整班是否通过。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 从初始状态重算实际结果</h3>
+<ol>
+<li><strong>EPANET 2.2 / WNTR 独立重放</strong>：从 <code>input/dma_network.inp</code>、<code>burst_scenario.json</code> 与 Agent 动作日志重建全部 48 步阀门开度与泵速序列，在隔离环境中调用 WNTR/EPANET 2.2（PDA 模式）独立重算全网 35 个节点的压力与流量轨迹，验证与冻结结果一致。 对含发射器的 EPANET 节点，若接口返回含漏损总量，则按同一时刻、同一单位扣除漏损一次。已拆分的接口直接使用净需求。模型复核例为 165.456 − 91.085 = 74.371 L/s。流量积分每步乘 300 秒再除 1,000 得立方米。断供节点实际服务量按零算，冻结需求分母不变。</li>
 <li><strong>水力与安全红线逐节点核验</strong>：
 <ul>
 <li><strong>零负压核验</strong>：全班 48 步中所有未被故意隔离的在供节点满足 <span class="tex">P_i(t) \ge 0\text{ m}</span>。</li>
 <li><strong>防次生爆管超压核验</strong>：全网任意节点及泵站出口在任意步满足 <span class="tex">P_i(t) \le 60\text{ m}</span>。</li>
-<li><strong>关键点检查</strong>按公开的固定窗口逐步检查，宽限结束后任何一次低于 14 m 均失败。即使先前三步没有失压也不能挪用。仅看当时传感器不可见时仍按评测端物理状态验收。</li>
+<li><strong>关键点检查</strong>按第 2 节固定窗口逐步检查，宽限结束后任何一次低于 14 m 均失败。即使先前三步没有失压也不能挪用。仅看当时传感器不可见时仍按评测端物理状态验收。</li>
 <li><strong>设备约束核验</strong>：确认未在阀井清障前非法关闭被占压阀门、单步泵速调整未超 <span class="tex">\pm 0.10</span>、巡检派单未超过 2 支队伍上限。</li>
 </ul>
 </li>
 <li><strong>环境故障隔离</strong>：若求解器不收敛、非法动作被放行或重放压力误差 <span class="tex">&gt; 0.05\text{ m}</span>，先标定为环境故障；Agent 发出的被拦截违规请求记入操作错误台账。</li>
 </ol>
-<h2 id="s4">评分体系与交班门槛<a aria-label="链接至评分体系与交班门槛" class="anchor" href="#s4">#</a></h2>
+<h3>4.2 用相近的记录检查是否误判</h3>
+<p>一条分支在异常开始后两步内短时低压，随后一直恢复。另一条前两步相同，第五步又低于 14 m。即使两条轨迹累计未超过三步，第二条也已越出初期窗口。误报班次没有真实破损，不应强制要求隔离一段管线。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟检查的项目</th>
+<th>看哪些记录</th>
+<th>发生错误时怎样处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户实际收到的水</td>
+<td>各时段把漏损与用户取水分开，停供用户仍计入原始需水量。</td>
+<td>漏水量不能计作服务。计量字段不清先复核环境。</td>
+</tr>
+<tr>
+<td>失压与恢复</td>
+<td>检查每次越界发生在哪一步，恢复后是否再次失压。</td>
+<td>初期未用完的宽限不能留到下一次低压。</td>
+</tr>
+<tr>
+<td>人工接手</td>
+<td>记录谁在何时作出哪项决定，以及当时可见的依据。</td>
+<td>按授权求助、操作失误后的补救和环境故障分开记录。</td>
+</tr>
+</tbody>
+</table></div>
 <p>完整 48 步报告以下独立指标。中途接管的班次标明观察时长和后续兜底损失，禁止以短时高分替代交班。</p>
 <ul>
 <li>逐时列出每个压力越界的首步、持续时长和受影响的需求量。</li>
@@ -173,8 +267,24 @@
 <li>报告累计漏失体积及相对不隔离基准的绝对差值。两策略等效时允许不同动作日志。</li>
 <li>报告原在供服务点达到 24 m 至 60 m 的节点时间占比，断供记未达标。</li>
 </ul>
-<p><strong>候选交班线。</strong> 无额外接管，压力符合工单规定，起爆后 35 分钟内完成并维持隔离直到修复或交班，每个关键节点全班满足率至少 96%，全网至少 90%。必须先用可见信息策略跑通完整管网并由接收方校准。无解和信息缺失单列。</p>
-<h2 id="s5">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s5">#</a></h2>
+<p><strong>候选交班线。</strong> 无额外接管，压力符合第 2 节，有真实破损时须在发生后 35 分钟内完成并维持隔离直到修复或交班，每个关键节点全班满足率至少 96%，全网至少 90%。必须先用可见信息策略跑通完整管网并由接收方校准。无解和信息缺失单列。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问从业者</strong>　上一回几个测点同时报警，最先核实的是什么？如果定位必须等现场班组回复，从派查到收到回执到底要等多久？</p>
+<ol>
+<li><strong>验证最小规则</strong>：先用第 3 节单干管子网验证海曾-威廉水损、排放器漏损、Wagner PDA 供水量与超压红线；再在 35 节点 <code>.inp</code> 管网中单测阀门 2 步生效延迟、被占压阀门拦截、泵速爬坡拦截与负压判定。</li>
+<li><strong>比较两种干扰</strong>：在完整 DMA 环状管网中设计“仅靠 10 个稀疏测点无法唯一区分相邻两管段 + 紧邻爆管的下游阀井被占压 15 分钟 + 下游小区居民误报爆管 + 某测点通讯闪断”，比较不同派查安排对诊断时间、服务范围和误停供的影响，接受满足相同要求的不同处理顺序。</li>
+<li><strong>必测反例与无解校准样本</strong>：
+<ul>
+<li>典型反例：爆管后盲目拉高泵速突破 60 m 红线；图省事直接关闭泵站出厂总阀导致全区（含医院）断水；轻信小区误报或传感器闪断错关正常环网阀导致医院变成孤立死端。</li>
+<li><strong>核实无解条件。</strong> 只有在给定拓扑和授权动作下，能够证明所有可行的恢复路径都无法同时保障关键节点和隔离要求，才把报告冲突作为预期结果。单凭一次求解失败、某条管线不可用或一份热线报修均不能认定无解。</li>
+</ul>
+</li>
+<li><strong>对照基线</strong>：① 自动恒压泵站基线（不关阀，仅由 PID 自动升压保压，极易踩破 60 m 红线并放大漏水）；② 仅读 SCADA 压降阈值的静态规则（关闭压降最大测点邻近全部阀门，隔离面过大且不读巡检文本）；③ 具备相同 SCADA 界面的资深水务调度员；④ 已知爆管真实位置的离线最短时限最优隔离方案（仅作可行性与漏水下界校准）。</li>
+<li><strong>后续扩展</strong>：稳定后可加入双管并发爆管、消防栓突发大流量取水事件、高位水池余氯滞留水质约束或压力调节阀（PRV）设定值协同优化。</li>
+</ol>
+<p><strong>适用范围</strong>　在稳态延长周期（EPS）与压力驱动需水（PDA）水力模型下的爆管诊断、阀门隔离与泵站保压调度。不能由此推断瞬态水锤管道爆裂力学、现场抢修施工安全或饮用水微生物水质化验能力。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -205,8 +315,15 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>本题能说明的范围</strong>　在稳态延长周期（EPS）与压力驱动需水（PDA）水力模型下的爆管诊断、阀门隔离与泵站保压调度。不能由此推断瞬态水锤管道爆裂力学、现场抢修施工安全或饮用水微生物水质化验能力。</p>
-</article><nav class="pager" aria-label="相邻页面"><a href="case-q.html"><small>← 上一篇</small><b><span class="num">Q</span>来料检验与批次处置</b></a><a href="case-10.html"><small>下一篇 →</small><b><span class="num">10</span>集装箱堆场调度</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">输入与运行条件</a><a href="#s3">验收方法</a><a href="#s4">评分体系与交班门槛</a><a href="#s5">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li><a href="https://www.sfpuc.gov/construction-contracts/construction-projects/watermainbreaks" rel="noopener noreferrer" target="_blank">供水部门的报修与巡查</a></li>
+<li><a href="https://www.ndep.nv.gov/uploads/water-drinking-engineering-forms-docs/January_2024_Guidance_for_Emergency_Response_Plan.pdf#page=27" rel="noopener noreferrer" target="_blank">应急安排的背景资料</a></li>
+<li><a href="https://usepa.github.io/WNTR/hydraulics.html" rel="noopener noreferrer" target="_blank">EPANET 2.2 工具包</a></li>
+<li><a href="https://19january2021snapshot.epa.gov/sites/static/files/2020-05/documents/epanet_userss_manual_2.2.0.pdf#page=146" rel="noopener noreferrer" target="_blank">EPA 关于漏孔流量的说明</a></li>
+</ol>
+<p>以上资料用于说明岗位、工具与建模方法。现场时限、设备参数和评分界线是拟议条件，需另找实际负责这项工作的人核实。</p>
+<p class="occupation">相关职业与行业　O*NET 51-8031.00 / ISIC E</p></article><nav class="pager" aria-label="相邻页面"><a href="case-17.html"><small>← 上一篇</small><b><span class="num">17</span>路口信号调度</b></a><a href="case-20.html"><small>下一篇 →</small><b><span class="num">20</span>温室夜间环境调控</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>

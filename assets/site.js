@@ -86,17 +86,21 @@ document.addEventListener('keydown',e=>{
   if(modal.open||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();search()}
 });
+const jump=$('.jump');
+if(jump)jump.addEventListener('click',e=>{
+  if(e.target.closest('a'))jump.open=false;
+});
 if($('#group')){
-  const group=$('#group'),state=$('#state');
+  const group=$('#group'),mode=$('#mode');
   function filter(){
     let count=0;
     for(const a of all('.entry')){
-      a.hidden=(group.value&&group.value!==a.dataset.group)||(state.value&&state.value!==a.dataset.state);
+      a.hidden=(group.value&&group.value!==a.dataset.group)||(mode.value&&mode.value!==a.dataset.mode);
       if(!a.hidden)count++;
     }
     $('#count').textContent=count+' 项';$('#empty').hidden=count>0;position();
   }
-  group.onchange=state.onchange=filter;
-  $('#reset').onclick=()=>{group.value=state.value='';filter()};
+  group.onchange=mode.onchange=filter;
+  $('#reset').onclick=()=>{group.value=mode.value='';filter()};
   addEventListener('pageshow',filter);
 }

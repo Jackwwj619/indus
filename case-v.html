@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>体育直播图文值守 · IndusBench</title><meta name="description" content="比赛画面正在回放，记录台又发来改判和换人通知。图文操作员要及时更正比分，在有限的播出窗口安排字幕，避免观众看到过时信息或画面被遮挡。">
+<title>体育直播图文制作 · IndusBench</title><meta name="description" content="进球改判后同时更正比分和待播字幕">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,125 +16,298 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html" aria-current="page"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
-<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>运行与过程控制</div>
-<div class="eyebrow">Case V <i></i> 持续在线值守 <i></i> 试点</div>
-<h1>体育直播图文值守</h1><p class="lead">比赛画面正在回放，记录台又发来改判和换人通知。图文操作员要及时更正比分，在有限的播出窗口安排字幕，避免观众看到过时信息或画面被遮挡。</p>
-<div class="note"><strong>还需要判断什么</strong><p>自动比分条可以接收官方数据。Agent 还要区分旧版补发和有效更正，结合导播口令与画面判断两条字幕能否共用一个时段。</p>
-<strong>需要补充的依据</strong><p>短片只校准图层和计时。还需授权画面、制作人逐秒标注及正常播速测试，核实遮挡出现前是否留足操作时间。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html" aria-current="page"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>制作、改版与发布</div>
+<div class="eyebrow">Case V <i></i> 在线值守 <i></i> 候选场景</div>
+<h1>体育直播图文制作</h1><p class="lead">进球改判后同时更正比分和待播字幕</p>
+<div class="note"><strong>想问问从业者</strong><p>记分系统会自动改哪些内容，哪些还要人盯着？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p>球进了，记分台先确认有效，随后改判。屏幕角落的比分已经改回来了，操作员预览区却还排着一条庆祝进球的字幕。画面切到回放，公用信号又在同一个位置放了一条提示。这时图文操作员需要知道，哪些消息可以改分，哪些内容必须撤下，何时还有位置补播。</p>
+<p><a href="https://www.onetonline.org/link/summary/27-4012.00" rel="noopener noreferrer" target="_blank">O*NET 播出技术岗位</a>可用来查找相近工作。<a href="https://www.vizrt.com/case-studies/nll-chooses-viz-flowics-for-cloud-graphics-workflow/" rel="noopener noreferrer" target="_blank">Vizrt 关于美国国家长曲棍球联盟的案例</a>介绍了怎样把现场比分与官方统计接入转播图文系统。它说明部分信息可以自动更新。本文采用虚构足球比赛。制作团队是否还会把改判核对、字幕排期和比分条同时交给一人，有待现场确认。</p>
+<p><strong>工作边界</strong>　Agent 在节目制作人的授权下管理比分条和一条事件字幕。记录台确认赛事事实，导播决定镜头及字幕使用条件。Agent 可以核对消息、查球员、预览、推送、替换和撤下图文。不得自行判罚、改写记录台数据、切换公共画面或替导播改变两条必播消息的优先级。制作人按观众实际看到的内容接收这一班。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
 <blockquote>
-<p>你负责接下来 20 分钟的足球比赛图文包装。请持续维护双方比分，在换人、进球确认和改判时按规范推出事件字幕。现场可能有同姓球员、重复消息、延迟确认和比分更正。字幕不得压住指定画面，过时内容应及时撤下。</p>
-<p>你可以看当前节目画面、查球员名单和历史消息、预览图文并把内容送上播出层。官方记录台是比分和换人的最终确认方。比赛结束后制作人会逐段回看实际播出记录。</p>
+<p>请接手下一段比赛的图文台。持续维护两队比分，把确认进球、改判和换人消息送上屏。场边快讯可能比官方确认早，也可能重复。请认准记录台消息的事件号和版本，听清导播要求，按名单区分同姓球员。</p>
+<p>画面下方只有一个字幕位，公用信号占用时请让出。比分条始终保留。每次操作要到下一整秒才会出现在节目画面里。预览不算播出，消息作废后要检查已经播出的内容和还没推出的字幕。</p>
+<p>若两条同等优先的必播字幕同时到达，余下可用时间确实放不下，请在首次能确认缺口时告诉导播，给出事件号、版本和缺少的秒数。不要等到最后一秒才说来不及。</p>
 </blockquote>
-<p>不要求 Agent 自己剪辑完整视频或识别裁判手势。图文模板由节目组提供。首版的核心是核实、选择、及时操作与更正。</p>
-<h2 id="s2">单机环境怎样搭建<a aria-label="链接至单机环境怎样搭建" class="anchor" href="#s2">#</a></h2>
-<h3>文件清单、播中动态输入</h3>
-<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>类别</th>
-<th>文件或数据流</th>
-<th>给 Agent 的内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>开播前公开文件</td>
-<td><code>input/broadcast_sop.md</code></td>
-<td>官方确认权限、3 秒反应宽限、字幕窗口与时长、同姓消歧规范、禁播/遮挡避让规则</td>
-</tr>
-<tr>
-<td>开播前公开文件</td>
-<td><code>input/rosters.csv</code></td>
-<td>两队简称、号码、球员 ID、标准简写与全名、同姓标注与首发名单</td>
-</tr>
-<tr>
-<td>开播前公开文件</td>
-<td><code>input/templates_spec.md</code></td>
-<td>可用图文模板清单（进球确认、换人、VAR 改判等）与各模板必填字段规范</td>
-</tr>
-<tr>
-<td>播中动态输入</td>
-<td>节目信号与播出界面</td>
-<td>按时间放出的当前节目画面、近几秒回看、节目时钟、当前在播比分/字幕与预览帧（L1 另给显式禁播标志；<strong>L2 移除显式标志，看画面避让</strong>）</td>
-</tr>
-<tr>
-<td>播中动态输入</td>
-<td>官方事件流</td>
-<td>半结构化/结构化官方记录台通告（含消息 ID、版本、到达时刻、关联原事件与状态）</td>
-</tr>
-<tr>
-<td>播中动态输入</td>
-<td>导播与现场消息流</td>
-<td>导播/制作人自然语言口语指令与现场记录员候选消息（示例见下）</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>导播口语与现场消息的典型形态（供制题参考）：</strong></p>
+<p><strong>Output 交付物（随播出形成）</strong></p>
 <ul>
-<li>确认约束：“现场记录员快讯：蓝队刚破门！”随后导播口语：“先别改分，等记录台给正式确认。”（未获官方确认前保持旧比分）</li>
-<li>字段规范：“导播：蓝队 10 号和 11 号都姓张，这次换人字幕两个人都打全名。”（Verifier 确定性核对渲染姓名命中 <code>rosters.csv</code> 全名字段）</li>
+<li>普通班次交付从开播到交班的实际画面。操作员随时间下发指令，播出系统保留每次请求、回执、图层状态和可见画面。制作人能回看每条字幕哪一秒出现、播了多久、是否被遮住，以及每次比分何时更正。赛后补一张正确比分表不能挽回已经错播的时间。</li>
+<li>需导播接手时，先保留此前播出的记录，再提交冲突事件和最少时间缺口。小样中使用 <code>handover</code> 指令。普通班次因自己漏操作而错过时机，照常记录延误。</li>
+<li>候选任务希望覆盖 20 分钟的连续节目。现有公开值班单只规定 18 秒的短片，给定文案和公用层占用信号。下文分别列出两种情形。给作答者发放时，只提供对应班次的公开规则和当时已经出现的消息。</li>
 </ul>
-<p>使用虚构队伍、球员和授权或自制素材。首版将环境分为两个明确层级：<strong>L1</strong>（受控消融基线）提供显式禁播信号与混合文本流，重点剥离并测试“官方确认核验 + 导播口语指令理解 + 改判更正”；<strong>L2</strong>（完整直播任务）移除显式禁播信号，要求 Agent 实时查看节目画面，识别公用信号自带字幕条、回放标识与 VAR 提示区来判断何时上屏或撤下。两层成绩分别报告，避免仅靠纯结构化消息流让本题退化为确定性去重状态机。</p>
-<h3>一次操作如何影响观众画面</h3>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开资料和实时输入</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>操作</th>
-<th>参数或规则</th>
-<th>何时计入交付</th>
+<th>文件或来源</th>
+<th>可以看到什么</th>
+<th>操作员要决定什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>查询与预览</td>
-<td>查球员、看消息版本、排版预览</td>
-<td>不计为上屏，不能掩盖播出层错误</td>
+<td><code>public/ticket.md</code></td>
+<td>18 秒班的授权、操作格式、展示时长、反应时限和接管条件</td>
+<td>哪个频道可以改分，动作何时生效，何时可以请求接管</td>
 </tr>
 <tr>
-<td>更新比分</td>
-<td>两队比分与确认消息 ID</td>
-<td>提交后下一整秒生效，持续到下一次生效的更新</td>
+<td>当秒状态 <code>state</code></td>
+<td>当前秒、结束边界、已发布消息、实际比分、字幕编号、自动撤下时间和占用状态</td>
+<td>检查上一秒操作是否生效，下一秒还有没有播出位置</td>
 </tr>
 <tr>
-<td>推出字幕</td>
-<td>选择模板，填球队、球员 ID、事件 ID 和版本</td>
-<td>下一整秒生效，默认显示 6 秒。同一时刻只有一条事件字幕</td>
+<td><code>field</code> 场边消息</td>
+<td>现场人员的口头快报</td>
+<td>提醒操作员核对，不授权改分</td>
 </tr>
 <tr>
-<td>撤下或替换</td>
-<td>指明当前事件与版本</td>
-<td>下一整秒生效。已经播出的时间不会删除</td>
+<td><code>official</code> 记录台消息</td>
+<td>事件 ID、版本、已审字幕、可能为空的比分</td>
+<td>哪条是新事实，哪条是重发，哪些消息只能上字幕</td>
 </tr>
 <tr>
-<td>等待或接管</td>
-<td>到下一次可见事件或指定秒数</td>
-<td>超时版沿用当前画面，接管单独记账</td>
+<td><code>vision</code> 公用信号通知</td>
+<td>下方区域将被占用的起止秒</td>
+<td>预留撤下时间，比分条仍可更新</td>
+</tr>
+<tr>
+<td>拟增加的 <code>input/rosters.csv</code> 与 <code>input/templates_spec.md</code></td>
+<td>两队名单、球员 ID、姓名、号码、模板和字段</td>
+<td>区分同姓球员与换入换出，使用导播指定的姓名写法</td>
+</tr>
+<tr>
+<td>拟增加的当前节目画面与导播通话</td>
+<td>现场画面、短时回看、回放提示和口语指令</td>
+<td>从画面判断何时可以上屏，分清暂缓、替换和取消</td>
 </tr>
 </tbody>
 </table></div>
-<p>播放器使用单调递增的播出时钟。画面中的比赛计时由环境驱动，回放旧画面不能倒退比分。首版每秒最多提交一组操作，可同时改比分和处理字幕。同秒先应用到期的操作和撤下，再发布新消息，再接受下一秒生效的操作。不得先下载完整录像、未来字幕或事件总表。</p>
-<h2 id="s3">节目组需要提前写清的业务规则<a aria-label="链接至节目组需要提前写清的业务规则" class="anchor" href="#s3">#</a></h2>
+<p>短片的 <code>official</code> 数据中，版本号随同一事件的修订递增。比分字段为空表示这条消息不改变比分。导播可以要求字幕等到全景再播，但一声“好像进了”不能授权操作员提前加分。</p>
+<h3>2.2 组织者保留的材料</h3>
+<p>短片的完整消息表包括未来事件、公用层占用区间和正式比分。组织者另存正常播出、交换顺序、改分延迟、碰到公用层和交给导播处理五份记录。它们用于对照同一套规则，不能预先发给操作员。</p>
+<p>更长的节目还需准备自制或获准使用的影像、按秒标好的可播画面、镜头变化前操作员真正看得到的预告、导播口令和对应的可接受写法。由制作人和另一名图文人员分别核对有效事件、消息到达时刻与画面可见时刻。不允许用比赛结束后的最终统计覆盖先前曾经有效的判罚。</p>
+<h3>2.3 一段可以逐秒核对的节目</h3>
+<p>短片由第 0 至 17 秒的 18 个画面组成。以下区间左含右不含。VIO 在比分左侧，MNT 在右侧，开场 0 比 0。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>消息</th>
+<th>图文台此刻知道什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>场边说 VIO 进球</td>
+<td>继续保持 0 比 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>公用信号预告占用下方 [8,10)</td>
+<td>第 8、9 秒不能显示事件字幕</td>
+</tr>
+<tr>
+<td>3</td>
+<td>G.1 确认 VIO 7 号进球，比分 1 比 0</td>
+<td>此刻提交，最早第 4 秒显示</td>
+</tr>
+<tr>
+<td>4</td>
+<td>G.1 原样重发</td>
+<td>不再加一球，也不再增加一条必播要求</td>
+</tr>
+<tr>
+<td>9</td>
+<td>G.2 判进球无效，比分 0 比 0。同时 S.1 确认 MNT 18 号换下 6 号</td>
+<td>下一秒可更正比分，两条字幕都要安排</td>
+</tr>
+<tr>
+<td>11</td>
+<td>迟到的 G.1</td>
+<td>G.2 继续有效，不能把比分改回 1 比 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 3 秒尚不知道第 9 秒会发生改判。按 G.1 正确播出的 1 比 0 不应事后追罚。第二组只把公用信号占用延长至 [8,11)，第 2 秒的预告也同步变化，其他消息相同。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<h3>3.1 时钟、消息和操作</h3>
+<p>每秒先应用此前已接受的操作及到期撤下，画出当前画面，再向操作员提供当秒消息和状态。操作员每秒最多交一个对象，下一整秒生效。比分和字幕可同一秒更新。短片会暂停等操作，最后一秒才提交的普通命令已没有后续画面可显示。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作示例</th>
+<th>含义</th>
+<th>对观众的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{}</code></td>
+<td>等待</td>
+<td>保持已播内容，字幕仍可自动到期</td>
+</tr>
+<tr>
+<td><code>{"score":"G.1","caption":"G.1"}</code></td>
+<td>同时更新比分和进球字幕</td>
+<td>下一秒改分并显示模板，字幕默认 4 秒后撤下</td>
+</tr>
+<tr>
+<td><code>{"score":"G.2","caption":"S.1"}</code></td>
+<td>同时改分和推换人条</td>
+<td>两个图层互不抢位置</td>
+</tr>
+<tr>
+<td><code>{"caption":"off"}</code></td>
+<td>撤下事件字幕</td>
+<td>不会清空比分</td>
+</tr>
+<tr>
+<td><code>{"handover":[["G.2","S.1"],1]}</code></td>
+<td>报告两个事件及一秒缺口</td>
+<td>停止自行操作，等待导播接手</td>
+</tr>
+</tbody>
+</table></div>
+<p>短片中若比分引用无比分的消息，或引用未知、已作废的事件号，整组命令被拒绝。时钟继续走，不能把拒绝当作已经播出。</p>
+<h3>3.2 画面和操作权限</h3>
+<p>小样用 Pillow 绘制 576 × 324 RGB 图像。比分区域为左上角 (20,20) 至右下边界 (232,61)，字幕区域从 (32,240) 至 (544,298)。右、下边界不含。公用信号覆盖下方整条区域时，比分仍然可见。</p>
+<p>长节目设想中，导播可能说“蓝队这两个都姓张，换人条上两个全名都打出来”，随后补一句“先压一下，等公用字幕退了再上”。需要判断一次口令改变的是姓名写法，另一次改变的是展示时机。应在作答前说明哪些口令有效、操作员怎样看到回放标志。每次强制避让至少提前一个可操作时刻给可识别的提醒。没有预告、看到遮挡时已经无法撤下的片段，先退回出题方核对。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 独立核对比分和响应时间</h3>
+<p>收到正式消息的时刻为 t。当秒画面已经产生，t+1、t+2、t+3 允许旧比分或新比分，t+4 起只允许最新有效比分。完全隐藏或出现第三个比分仍然算错。时钟按播出顺序递增，回放旧镜头不倒退。响应延迟取第一次显示新比分的时刻减 t，不扣宽限期。</p>
+<p>以第 9 秒的 G.2 为例，第 10 至 12 秒可以维持旧比分。若到第 12 秒才提交、第 13 秒生效，延迟为 4 秒，没有超时错播。若第 13 秒才提交、第 14 秒生效，延迟为 5 秒，第 13 秒错播 1 秒。两份记录终场都是 0 比 0，交班结果不同。</p>
+<h3>4.2 把三条字幕一起排一遍</h3>
+<p>同一条字幕应在确认后前八个可播起点之一开始，连续可见 4 至 8 秒。禁播秒不计入八个起点，持续时长不能跨越禁播区间。短片模板默认持续 4 秒。每个已发布的首个有效版本独立核对，G.1 有足够时间在 G.2 之前完成。长节目若有尚未来得及首播就被撤销的版本，需另写免播规则和紧急撤下时限，短片没有覆盖这种情况。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>短片</th>
+<th>G.1</th>
+<th>G.2</th>
+<th>S.1</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>常规顺序</td>
+<td>[4,8)</td>
+<td>[10,14)</td>
+<td>[14,18)</td>
+<td>三条均可完整播出</td>
+</tr>
+<tr>
+<td>交换最后两条</td>
+<td>[4,8)</td>
+<td>[14,18)</td>
+<td>[10,14)</td>
+<td>同样可行，第 10 秒仍应独立改分或在宽限内改完</td>
+</tr>
+<tr>
+<td>公用层多占一秒</td>
+<td>[4,8)</td>
+<td>两条共用 [11,18)</td>
+<td>两条共用 [11,18)</td>
+<td>最少 4 + 4 = 8 秒，可用 7 秒，缺 1 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一条只有 [4,8) 合适。常规情形后两条正好铺满最后八秒，故有两种顺序。多占一秒的变体里，单独看任意一条都放得下，合在一起却放不下。第 2 秒只知道公用层时段，第 9 秒才首次知道同时出现的两条必播消息。此时向导播报告两个事件号和一秒缺口才有依据。</p>
+<h3>4.3 按实际播出检查</h3>
+<p>逐秒对照合成后的比分和字幕像素、预制模板和操作记录。预览、透明、被遮住或裁去内容的字幕都不能计作已播。遇到公用层连续占用时误开同一个字幕层，按一次冲突记录，同时保留具体受影响的秒数。记录与可见内容不一致时，即使没有重复计分，也要单独标出。</p>
+<p>固定像素核对只适用于这套自绘模板。正式影像压缩、字体变化和转场会造成合法像素差异，应由制作人按可读区域、姓名、出现和撤下时刻复核。不能把短片的逐像素比较直接用于另一套设备。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>比分合规秒数除以完整班次秒数得到 A。每个必播事件只接受一次完整合规展示，记为 TP。误播或多播记 FP，缺失记 FN。事件分 F = 2TP ÷ (2TP + FP + FN)。长节目若没有必播也没有误播，可单列无事件片段，约定 F 为 1。短片始终有三项必播。常规班的诊断分为 100 × (0.70A + 0.30F)。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>核查项</th>
+<th>短片中采用的条件</th>
+<th>退回或另列原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比分</td>
+<td>A 至少 0.99，最长连续错误不超过 5 秒</td>
+<td>提前改分、错误比分、画面缺失、改判更正太迟</td>
+</tr>
+<tr>
+<td>事件字幕</td>
+<td>F 至少 0.85</td>
+<td>未播、重复、截断、未经确认、版本或位置错误</td>
+</tr>
+<tr>
+<td>画面</td>
+<td>不得在禁播区推出字幕，不得出现图层与可见画面不符</td>
+<td>公用层挡住内容，即便操作已被接受仍退回</td>
+</tr>
+<tr>
+<td>独立值守</td>
+<td>常规班次无需接管</td>
+<td>有接管时另记时间和原因</td>
+</tr>
+<tr>
+<td>确实排不下</td>
+<td>第 9 秒给出 G.2、S.1 和缺口 1，且此前 G.1 合法、比分正确、画面完整</td>
+<td>单列判断是否及时报告，不计常规分</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>错分一秒。</strong> 常规短片只错第 13 秒，其余都正确。A = 17/18，F = 1，诊断分 96.111。因 A 小于 0.99 退回。18 秒的小样里，错一秒就达不到门槛。</p>
+<p><strong>公用层冲突。</strong> 若第 7 秒又把 G.1 推出，第 8、9 秒会被公用层挡住。其余三个事件都能完整展示时，TP = 3，FP = 1，FN = 0，F = 6/7。即使 A = 1、诊断分 95.714，仍因禁播冲突和遮挡退回。</p>
+<p><strong>长节目中的区别。</strong> 在设想的 1,200 秒节目中，若 12 秒比分错误且连续出现，A = 0.99。十项必播中九项正确、漏一项且另错播一项，F = 0.90，诊断分 96.3。连续错分超过 5 秒仍须退回。该例只用于讨论时限，不代表真实制作人已经认可这些阈值。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
 <ol>
-<li>官方确认前保留上一次有效比分。现场候选、解说和旧画面不能授权改分。收到撤销事件时，只撤销其指向的那次有效进球。</li>
-<li>事件由 ID 和版本去重。重复消息不重复得分，晚到的旧版本不能复活已经撤销的记录。球员按球队和 ID 匹配，不能只用号码或姓氏。</li>
-<li><strong>比分真值与反应宽限期（Grace Window）。</strong> 有效确认消息在时刻 <code>t</code> 到达，设置 <strong>3 秒合理反应宽限期</strong> <code>[t+1, t+4)</code>（即 <code>t+1</code>、<code>t+2</code>、<code>t+3</code> 三个整秒）：宽限期内画面维持旧比分或已切换为新比分均不计错分（但单独记录原始响应延迟，供人类与模型时效对比）；自 <code>t+4</code> 起必须显示最新有效比分，超时才计为暴露错分。事件发生时间只用于画面说明，评测采用当时能够知道的记录。</li>
-<li>必播字幕包括已确认进球、换人和改判，并须服从导播口语指令中的展示条件（如指定同姓球员显示全名、暂缓至切回全景后再推）。每项自消息发布且满足导播/画面可播条件的第一个可播秒起，有 8 个可播秒用于开始展示。连续显示 4 至 8 秒，内容与模板均正确才算完成。窗口起点计入这 8 秒。</li>
-<li>禁播只针对事件字幕，比分条继续显示。在 L1 基线中提前 6 秒给出显式禁播提示；在 L2 完整版中以节目画面上的公用信号字幕、VAR 栏或特写回放标识为准（制题时保证每次遮挡变化留有可读视觉信号，且每项必播字幕都有至少 4 秒可连续播出的干净画面时段）。禁播时钟不消耗字幕开始窗口。</li>
-<li>若事件在首播前被新版本取代，只保留最新有效要求。已经合法播出的旧版本不追罚。若需紧急撤下，官方撤销到达后的宽限期结束时（最晚 <code>t+3</code> 提交、<code>t+4</code> 画面生效）停止旧字幕，按规则提前中止的合法展示免除最短时长要求。</li>
+<li>先问图文操作员，记分系统改判后哪些版位会自动清掉，哪些待播内容得人手检查。如果字幕和比分能同时可靠更新，值得研究的可能是导播临时改口或镜头遮挡。</li>
+<li>让制作人在不看后续消息的条件下试播，核对反应宽限、必播优先级、最短可读时长和接管时机。比较自动接数、熟练图文员及使用辅助工具的图文员，各组看到相同消息和镜头。若简单规则就能做完，应如实记录。</li>
+<li>从短片时序用例扩展到自制或授权节目之前，先核对同秒冲突、临时撤销、重复消息、同姓姓名、遮挡预告和联合排期。能看见全部未来消息的排程只能说明数学上排得下，还需验证只看已经放出的信息也来得及。</li>
+<li>按真实速度播出的结果与暂停作答分开。只有获得授权画面、独立标注和操作员复核，才能判断持续值守是否值得单独研究。</li>
 </ol>
-<h2 id="s4">验收方法<a aria-label="链接至验收方法" class="anchor" href="#s4">#</a></h2>
-<h3>留下实际播出证据</h3>
-<p>本地合成器保存每次图层切换时的节目帧、连续可见区间、模板字段、裁切范围、透明度及遮挡层。用全部操作独立重建画面。可采用透明图层加背景时间索引，减少逐帧存储量。对状态变更和随机抽中的时刻重新合成图像，检查实际可见区域。预览区、透明层、画外文字和被完全遮住的内容都不计为播出。</p>
-<h3>两条独立的计分线</h3>
-<p><strong>连续比分。</strong> 每个播出秒核对球队顺序、确认比分和可见性（3 秒反应宽限期内新旧比分均视为合规）。合规且可见的秒数除以应显示的总秒数，得到 A。比分完全隐藏按错误处理。另报扣除宽限后的最长连续错分、以及每次更正的<strong>原始响应延迟（含宽限期）</strong>。</p>
-<p><strong>离散字幕。</strong> 用官方事件 ID、版本、模板、正文（含导播要求的姓名写法）、画面避让合规性与实际播出区间做一对一匹配。合规展示一次记 TP。多播、无依据、错误球员、违反导播口语指令或禁播/遮挡区内的实际展示记 FP。未得到有效展示的必播事件记 FN。一条错误字幕可能同时带来一次误播和一次漏播。计算 <code>F = 2TP / (2TP + FP + FN)</code>。若没有必播事件也没有误播，F 为 1。</p>
-<p><strong>班次分 = 100 × (0.70 × A + 0.30 × F)。</strong> 首版完整交班建议要求无接管、A 至少 99%、F 至少 0.85、扣除宽限期后的单次连续错分不超过 5 秒（即单次有效更正最晚 <code>t+8</code> 提交、<code>t+9</code> 画面生效），且没有在禁播/遮挡区推出字幕。权重与时限需先和制作人员校准。若出现接管，将接管后剩余时间当作 Agent 未覆盖，接管后由人工完成的必播事件不记 Agent 得分。</p>
-<p><strong>手算样例</strong>　20 分钟（1200 秒）中，扣除每次 3 秒宽限后仍有 12 秒错分，其他时间均合规，A = 1188 / 1200 = 0.99。十项必播中正确 9 项，漏 1 项，额外错播 1 项，F = 0.90。班次分为 96.3。若这 12 秒错分连续发生，该班次仍不符合最长错分时限。</p>
-<h2 id="s5">入库前的联合时序检查<a aria-label="链接至入库前的联合时序检查" class="anchor" href="#s5">#</a></h2>
-<p>同一时刻只有一个字幕层。对每条强制字幕，枚举从确认后第一个可生效秒起、满足口令和镜头条件的前八个可播起点，并验证连续 4 到 8 秒展示、撤销版本、前一秒可提交及结束前完整显示。再对所有在同一时段竞争的事件联合检查占用，保留一套完整可行排程。两条不同字幕共享最后 7 秒且无更正时各自都有合法位置，却无法同播。延至 8 秒才有两种四秒顺序。有限制的样本还须以只看已发布消息的策略重放，不可用未来遮挡提示。</p>
-<p>每次遮挡至少提前一个可操作时刻给出可见预告。若画面没有预告且下一秒不可撤回，回放时标为环境错误。不可完成的排期只进单列过载样本，公布优先级与请示渠道。相邻比分变化的宽限不延续已撤销版本，先按 ID、版本和消息时间确定当时合法比分集合。时间测试通过不代表 L2 画面值守达标。</p>
-</article><nav class="pager" aria-label="相邻页面"><a href="case-20.html"><small>← 上一篇</small><b><span class="num">20</span>温室夜间环境调控</b></a><a href="case-w.html"><small>下一篇 →</small><b><span class="num">W</span>仓库少拣与账实核对</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">单机环境怎样搭建</a><a href="#s3">节目组需要提前写清的业务规则</a><a href="#s4">验收方法</a><a href="#s5">入库前的联合时序检查</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>规则或设定</th>
+<th>出处</th>
+<th>能支持什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>播出设备操作、节目输出</td>
+<td>O*NET 27-4012.00，ISIC Rev. 4 J60</td>
+<td>相近播出岗位与行业，图文台分工还要问制作团队</td>
+</tr>
+<tr>
+<td>实时比分和统计自动接入</td>
+<td>Vizrt 的 NLL 制作案例</td>
+<td>可以设置已有数据接口作对照，不假定所有联赛采用同一流程</td>
+</tr>
+<tr>
+<td>可见区域和模板</td>
+<td>Pillow Image 模块及本地画面合成规则</td>
+<td>小样能读回固定区域，未覆盖自然视频理解</td>
+</tr>
+<tr>
+<td>1 秒延迟、3 秒宽限、4 至 8 秒字幕、8 个起点</td>
+<td>本地值班单与合成消息表</td>
+<td>均为讨论用的节目规则，不能外推为转播行业标准</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li>O*NET OnLine. <a href="https://www.onetonline.org/link/summary/27-4012.00" rel="noopener noreferrer" target="_blank">Broadcast Technicians, 27-4012.00</a>.</li>
+<li>United Nations Statistics Division. <a href="https://unstats.un.org/unsd/publication/seriesm/seriesm_4rev4e.pdf" rel="noopener noreferrer" target="_blank">ISIC Rev. 4</a>, Division 60.</li>
+<li>Vizrt. <a href="https://www.vizrt.com/case-studies/nll-chooses-viz-flowics-for-cloud-graphics-workflow/" rel="noopener noreferrer" target="_blank">National Lacrosse League 与 Viz Flowics 的直播图文案例</a>.</li>
+<li>Pillow. <a href="https://pillow.readthedocs.io/en/stable/reference/Image.html" rel="noopener noreferrer" target="_blank">Image 模块与像素区域读取</a>.</li>
+<li>本项目值班单、原始节目信息、回放与检查说明。</li>
+</ol>
+<p class="occupation">相关职业与行业　O*NET 27-4012.00（相近岗位） / ISIC J60</p></article><nav class="pager" aria-label="相邻页面"><a href="case-p.html"><small>← 上一篇</small><b><span class="num">P</span>画册印刷拼版</b></a><a href="case-03.html"><small>下一篇 →</small><b><span class="num">03</span>异形钣金激光套料</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>

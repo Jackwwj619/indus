@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>场景如何分类 · IndusBench</title><meta name="description" content="第一步先看受托人对什么结果负责。再记录交接方式、行业和所需能力。这样可以比较同一行业中的不同工作，也能识别换了行业但判断方式相似的场景。">
+<title>这些工作怎么分？ · IndusBench</title><meta name="description" content="餐厅出餐和车间排产，听上去离得很远。可一边是骑手提前到了，一边是客户突然插了急单。两个人都得决定，手上的活哪些能挪、哪些必须先做。">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,66 +16,202 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html" aria-current="page">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
-<main id="main"><article><div class="intro"><div class="eyebrow">Taxonomy</div></div><h1>场景如何分类</h1><p class="lead">第一步先看受托人对什么结果负责。再记录交接方式、行业和所需能力。这样可以比较同一行业中的不同工作，也能识别换了行业但判断方式相似的场景。</p><h2 id="s1">七类职业工作活动<a aria-label="链接至七类职业工作活动" class="anchor" href="#s1">#</a></h2>
-<p>这是本轮选题研究采用的候选分类。每个场景按首要责任归入一个主类，其他活动可以同时出现。跨越多个决策主体的城市治理另列为策略沙盘。</p>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html" aria-current="page">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="intro"><div class="eyebrow">Taxonomy</div></div><h1>这些工作怎么分？</h1><p class="lead">餐厅出餐和车间排产，听上去离得很远。可一边是骑手提前到了，一边是客户突然插了急单。两个人都得决定，手上的活哪些能挪、哪些必须先做。</p><details class="jump"><summary>本页目录</summary><nav><a href="#s1">图纸或稿件改了一处，还有哪里要跟着改？</a><a href="#s2">方案看起来可行，实际做起来会遇到什么麻烦？</a><a href="#s3">好几件事撞在一起，先安排哪一件？</a><a href="#s4">记录和眼前的情况对不上，先查哪里？</a><a href="#s5">情况一直在变，什么时候需要人来调整？</a><a href="#s6">范围太大，能不能换个更具体的问法？</a></nav></details><p><a href="catalog.html">场景目录</a>按工作内容和交付方式筛选。一次交付的 12 个场景可以拿着交件复查，比如照着装车图逐站模拟卸货。在线值守的 12 个场景还要回看过程，比如裁判改判后，观众看了多久的错误比分。</p>
+<p>下面把 24 个场景按想请教的问题放在一起。看看哪些场景用到了相似的判断，哪些还得进一步缩小范围。</p>
+<h2 id="s1">图纸或稿件改了一处，还有哪里要跟着改？<a aria-label="链接至图纸或稿件改了一处，还有哪里要跟着改？" class="anchor" href="#s1">#</a></h2>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>工作活动</th>
-<th>核心责任</th>
-<th>场景示例</th>
+<th>场景</th>
+<th>遇到什么事</th>
+<th>想问问从业者</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>工程设计与制作</td>
-<td>把修订要求落实为可用成品</td>
-<td><a href="case-01.html">打印备件</a>、<a href="case-02.html">控制板改版</a></td>
+<td><a href="case-01.html">01 3D 打印替换件</a></td>
+<td>机器换了轴，旧图上哪些尺寸得跟着改？</td>
+<td>上次重画备件时，你拿到了哪些资料，哪些尺寸得去现场量？</td>
 </tr>
 <tr>
-<td>工艺规划与准备</td>
-<td>安排生产、安装或装卸的可行顺序</td>
-<td><a href="case-03.html">钣金套料</a>、<a href="case-07.html">多站配载</a></td>
+<td><a href="case-02.html">02 电路板改版</a></td>
+<td>换了大功率部件，怎么改电路板才能继续用旧机壳？</td>
+<td>零件的位置能不能动，通常由谁定？</td>
 </tr>
 <tr>
-<td>检验与质量保证</td>
-<td>核实证据，判断产品是否符合要求</td>
-<td><a href="case-q.html">来料检验</a></td>
+<td><a href="case-05.html">05 办公室改图</a></td>
+<td>挪了一面隔墙，哪些门会被挡住，哪条通道会变窄？</td>
+<td>上次改图后，有什么通行问题是软件没发现的？</td>
 </tr>
 <tr>
-<td>诊断与维修</td>
-<td>定位异常，恢复服务并确认效果</td>
-<td><a href="case-19.html">供水诊断</a></td>
+<td><a href="case-06.html">06 屋顶光伏</a></td>
+<td>屋顶加了排风井，挪动光伏板后，原来的接线方案还能用吗？</td>
+<td>现场谁负责同时核对位置和接线？</td>
 </tr>
 <tr>
-<td>调度与协调</td>
-<td>协调人员、设备、物料、队列与时间</td>
-<td><a href="case-10.html">堆场调度</a>、<a href="case-13.html">车间排产</a></td>
-</tr>
-<tr>
-<td>运行与过程控制</td>
-<td>监测变化，保持系统在允许的工况中运行</td>
-<td><a href="case-18.html">储能快充</a>、<a href="case-20.html">温室夜间调控</a></td>
-</tr>
-<tr>
-<td>变更与异常管理</td>
-<td>处理超出日常流程的差异并恢复记录一致</td>
-<td><a href="case-w.html">仓库少拣</a></td>
+<td><a href="case-p.html">P 画册临时改页</a></td>
+<td>客户在付印前换了两页，怎么找出印刷文件里所有该换的地方？</td>
+<td>最近一次出现新旧稿混用，问题出在哪一步？</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="s2">三种交接方式<a aria-label="链接至三种交接方式" class="anchor" href="#s2">#</a></h2>
-<p><strong>一次性交付</strong>　提交前可以在工作区内试算。以最后交给接收人的第一份正式文件为准。即使下游需要模拟整条卸货路线，<a href="case-07.html">配载计划</a>仍属于一次性交付。</p>
-<p><strong>交互式处理</strong>　围绕一次异常追问、查证和处置。例如按样品号请求复测，或根据报警派查后等待回执。重点是追加信息改变了什么决定。</p>
-<p><strong>持续在线值守</strong>　操作逐步生效，直到约定交班点都要维持有效状态。不能靠结束时修正的比分消除<a href="case-v.html">播出期间的错误</a>。</p>
-<p>以上是工作研究视角。现有合成试点保留一次交付、在线值守两条统计轨道。交互式处理在试点中按动作是否当场改变系统状态归入相应轨道，待岗位走查后评估是否独立计分。</p>
-<h2 id="s3">行业与能力标签<a aria-label="链接至行业与能力标签" class="anchor" href="#s3">#</a></h2>
-<p>行业及职业可参照 <a href="https://www.onetonline.org/find/descriptor/browse/4.A/" rel="noopener noreferrer" target="_blank">O*NET 工作活动</a>和<a href="https://unstats.un.org/unsd/classifications/Econ/isic" rel="noopener noreferrer" target="_blank">联合国 ISIC 行业分类</a>。本研究的七类活动是候选分析框架，两套标准不直接定义这七类。</p>
-<p>能力标签可多选，包括多模态感知、工具操作、空间推理、多源核验、长期规划、主动获取信息、因果诊断、动态决策、错误恢复与合理升级。软件名称、行业广度和工具复杂度都不足以单独说明某种能力已被覆盖。</p>
-<h2 id="s4">接下来还缺什么<a aria-label="链接至接下来还缺什么" class="anchor" href="#s4">#</a></h2>
-<p>现有场景集中于空间约束和调度优化。下一轮值得走查设备报警排障、工业视觉复核、缺陷批次追溯、工程变更切入生产、三坐标测量复核、维修验收和仪表漂移核查。只有掌握真实工作流和可复核的验收依据之后，才决定是否增加独立题位。</p>
+<h2 id="s2">方案看起来可行，实际做起来会遇到什么麻烦？<a aria-label="链接至方案看起来可行，实际做起来会遇到什么麻烦？" class="anchor" href="#s2">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>遇到什么事</th>
+<th>想问问从业者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-03.html">03 钢板切割</a></td>
+<td>按这张图切，前面几刀会不会让后面的零件失去支撑？</td>
+<td>排好零件后，车间还会因为什么退回图纸？</td>
+</tr>
+<tr>
+<td><a href="case-04.html">04 支架减重</a></td>
+<td>想把支架做轻一点，哪些地方可以减薄又不影响安装和承重？</td>
+<td>上一次改轻支架时，哪个条件让你放弃了原来的改法？</td>
+</tr>
+<tr>
+<td><a href="case-07.html">07 冷藏车装货</a></td>
+<td>第二站临时加了货，怎么摆才能让第一站的货先卸下来？</td>
+<td>上一次装车时临时改了摆法，是因为什么？</td>
+</tr>
+<tr>
+<td><a href="case-08.html">08 办公楼节能改造</a></td>
+<td>墙、屋顶和窗户都要改。剩下的预算花在玻璃还是遮阳上？</td>
+<td>做决定时，你能拿到哪些分楼层的用电记录？</td>
+</tr>
+<tr>
+<td><a href="case-09.html">09 街区基站选址</a></td>
+<td>几根灯杆不准用了，换个位置还能补上信号盲区吗？</td>
+<td>怎么分清是方案没找好，还是确实没有合适的位置？</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">好几件事撞在一起，先安排哪一件？<a aria-label="链接至好几件事撞在一起，先安排哪一件？" class="anchor" href="#s3">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>遇到什么事</th>
+<th>想问问从业者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-10.html">10 集装箱堆场调度</a></td>
+<td>换班时还有箱子没搬完，突然来了急单，先搬哪一箱？</td>
+<td>接班时，你怎么查哪些箱子已经搬了，哪些还在等？</td>
+</tr>
+<tr>
+<td><a href="case-11.html">11 航班延误后的安排</a></td>
+<td>飞机晚到了，后续航班怎么调，哪些旅客需要改签？</td>
+<td>调飞机和给旅客改签通常由同一个人负责吗？</td>
+</tr>
+<tr>
+<td><a href="case-12.html">12 生鲜跨仓调货</a></td>
+<td>送货的路封了，从哪个仓库调货才来得及在过期前卖掉？</td>
+<td>你能查到每批货的保质期和预计到店时间吗？</td>
+</tr>
+<tr>
+<td><a href="case-13.html">13 车间排产</a></td>
+<td>急单刚来，铣床又坏了。哪些工件该等，哪些该换机器？</td>
+<td>上次临时改计划时，软件给的安排为什么还要人改？</td>
+</tr>
+<tr>
+<td><a href="case-14.html">14 医院检查室排期</a></td>
+<td>两项已排好的检查撞了时间，谁可以换房间或改约？</td>
+<td>你从哪里知道哪几个预约不能动？</td>
+</tr>
+<tr>
+<td><a href="case-15.html">15 餐厅出餐</a></td>
+<td>店里有一桌客人在等菜，外卖骑手又提前到了，先做哪一道？</td>
+<td>为了让一桌菜一起上，后厨平时会怎么调顺序？</td>
+</tr>
+<tr>
+<td><a href="case-18.html">18 园区车辆充电</a></td>
+<td>几辆车一起到站，电不够同时快充，先给谁充？</td>
+<td>你通常提前多久知道每辆车下一趟什么时候走？</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s4">记录和眼前的情况对不上，先查哪里？<a aria-label="链接至记录和眼前的情况对不上，先查哪里？" class="anchor" href="#s4">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>遇到什么事</th>
+<th>想问问从业者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-w.html">W 仓库少拣</a></td>
+<td>订单要发 10 件，只找到 6 件，还要再派人去取吗？</td>
+<td>上一次货架上少了货，你先查了哪条记录？</td>
+</tr>
+<tr>
+<td><a href="case-q.html">Q 来料检验</a></td>
+<td>两批零件同时到货，一条尺寸不合格的记录影响哪一批？</td>
+<td>样品标签和收货单对不上时，你通常怎么查？</td>
+</tr>
+<tr>
+<td><a href="case-19.html">19 供水异常排查</a></td>
+<td>多个测点同时报警，哪里最值得先去查？</td>
+<td>遇到疑似误报，你通常先找谁确认？</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5">情况一直在变，什么时候需要人来调整？<a aria-label="链接至情况一直在变，什么时候需要人来调整？" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>遇到什么事</th>
+<th>想问问从业者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-17.html">17 路口拥堵</a></td>
+<td>一个路口放行快了，会不会把车堵到下一个路口？</td>
+<td>信号灯会自动调节时，哪些情况还要值班员介入？</td>
+</tr>
+<tr>
+<td><a href="case-20.html">20 温室夜间调温</a></td>
+<td>刚开过暖气，读数还在降，该等一等还是再调一次？</td>
+<td>上次控制器让你半夜起床查看，是出了什么事？</td>
+</tr>
+<tr>
+<td><a href="case-v.html">V 体育直播字幕</a></td>
+<td>裁判改判时，正在播的比分和准备播的字幕要怎么改？</td>
+<td>记分系统会自动改哪些内容，哪些还要人盯着？</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">范围太大，能不能换个更具体的问法？<a aria-label="链接至范围太大，能不能换个更具体的问法？" class="anchor" href="#s6">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>遇到什么事</th>
+<th>想问问从业者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-16.html">16 新城区配套工程协调</a></td>
+<td>一批住户推迟入住，哪些配套工程要跟着改期？</td>
+<td>哪些日期能直接改，哪些要重新约施工方和物业？</td>
+</tr>
+</tbody>
+</table></div>
 </article><nav class="pager" aria-label="相邻页面"><a href="index.html"><small>← 上一篇</small><b>研究概览</b></a><a href="selection.html"><small>下一篇 →</small><b>选题与验证</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">七类职业工作活动</a><a href="#s2">三种交接方式</a><a href="#s3">行业与能力标签</a><a href="#s4">接下来还缺什么</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">图纸或稿件改了一处，还有哪里要跟着改？</a><a href="#s2">方案看起来可行，实际做起来会遇到什么麻烦？</a><a href="#s3">好几件事撞在一起，先安排哪一件？</a><a href="#s4">记录和眼前的情况对不上，先查哪里？</a><a href="#s5">情况一直在变，什么时候需要人来调整？</a><a href="#s6">范围太大，能不能换个更具体的问法？</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>

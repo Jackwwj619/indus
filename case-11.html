@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>区域航班运行恢复 · IndusBench</title><meta name="description" content="飞机晚到或机场出发容量下降会影响后续多个航段。运行人员要协调换机、顺延和旅客改签，同时为下一班留下位置明确、能够继续执飞的飞机。">
+<title>区域航班运行恢复 · IndusBench</title><meta name="description" content="一架飞机晚到后，后续航班和旅客怎么办？">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,18 +16,75 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html" aria-current="page"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html" aria-current="page"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
 <main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>调度与协调</div>
-<div class="eyebrow">Case 11 <i></i> 持续在线值守 <i></i> 储备</div>
-<h1>区域航班运行恢复</h1><p class="lead">飞机晚到或机场出发容量下降会影响后续多个航段。运行人员要协调换机、顺延和旅客改签，同时为下一班留下位置明确、能够继续执飞的飞机。</p>
-<div class="note"><strong>还需要判断什么</strong><p>排班工具可以找出可用时隙。还要在已确认的容量、换机权限和余座之间取舍，追踪每组旅客能否到达原订机场。</p>
-<strong>需要补充的依据</strong><p>需补齐航段适配、旅客组和可售余座，加入原机顺延难以消化的受限班次。模拟改派不涉及真实飞行放行。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<div class="eyebrow">Case 11 <i></i> 在线值守 <i></i> 候选场景</div>
+<h1>区域航班运行恢复</h1><p class="lead">一架飞机晚到后，后续航班和旅客怎么办？</p>
+<div class="note"><strong>想问问从业者</strong><p>调飞机和给旅客改签通常由同一个人负责吗？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p><a href="https://news.klm.com/klm-royal-dutch-airlines-and-bcg-extend-partnership-for-digital-airline-operations/" rel="noopener noreferrer" target="_blank">KLM 的运行协作案例</a>和<a href="https://newsroom.lufthansagroup.com/en/more-stability-and-reliability-for-lufthansa-group-customers/" rel="noopener noreferrer" target="_blank">汉莎的旅客安置说明</a>分别涉及运行调整与旅客服务。晚到一架飞机可能牵连两组人。这里想讨论，改派机号和给旅客找替代航班是否应该分开委托。</p>
+<p><strong>工作边界</strong>　合成班次从 07:45 至 16:30。机队控制席只能改动白名单允许的机号和时段，客服席只处理已授权的同起讫整组改签。合并版本须有双方的明确授权。接收人分别复核机队位置和旅客去向。无飞行放行、空管或医疗决定权。</p>
+<p>先用虚构的四架飞机和 16 段班表讨论。两次扰动均可通过顺延处理，尚未证明必须取消或必须改签。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
 <blockquote>
 <p>今天你负责波士顿至纽约方向的区域航班恢复。已有 16 个航段售票，四架飞机循环执飞。请在当前系统中处理晚到、出发容量下降和后续旅客安置，尽可能让已订票旅客到达原订机场。还要为下一班保留可用的机队位置。</p>
 <p>你可以查询班表、旅客和可用时隙，在允许的范围内改派飞机、调整出发时间、取消未锁定航段并改签旅客。系统只执行已确认的操作。已经起飞的航班不能重置。班末应能查到每一架飞机及每组旅客的实际去向。</p>
 </blockquote>
-<p>给参与者公开全部规则、可操作权限和已经确认的当日消息。未来拥堵、恢复时刻和后续可用性更新随模拟时间发布。提交计划文本不会改变班表。</p>
-<h2 id="s2">一份可以落地的小型航班表<a aria-label="链接至一份可以落地的小型航班表" class="anchor" href="#s2">#</a></h2>
+<p><strong>Output 交付物（操作回执和交班记录）</strong></p>
+<ul>
+<li><strong>班中记录</strong>　保留每次合并操作的班表版本、改派、改时、取消和改签回执。</li>
+<li><strong>交班结果</strong>　16:30 按机号交接机场、下一次可用时间及在途状态。另按原订旅客组登记实际到达、改签去向和未送达人数。</li>
+<li><strong>需要人接手时</strong>　无法安排时列出受影响航段、缺少的准许机型或座位、可用时隙和最迟确认时刻，交给相应席位。</li>
+</ul>
+<p>工作台按执行结果保存记录。单独提交计划书无法改变班次状态。第 2 节起供出题方讨论，拟用文件名和数值并不意味着完整班次已经备齐。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 开班公开资料与动态输入</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>文件或数据流</th>
+<th>内容与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开班文件</td>
+<td><code>input/ops_rules.md</code></td>
+<td>飞行与过站时长、起飞前 10 分钟锁定、空飞调机规则、同起讫改签规则、特殊保障组硬上限与收班机队要求</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/initial_schedule.csv</code></td>
+<td>16 个初始航段的编号、原始出发时刻、始发与目的机场、执飞机号与已售座位数</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/fleet_whitelist.csv</code></td>
+<td>4 架飞机的初始位置、座位数（90 座）、初始可用时刻与允许执飞航线白名单</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/passenger_groups.csv</code></td>
+<td>全部旅客组的组号、人数（1 至 6 人）、原订航段、可接受改签范围与特殊保障标记</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/slot_capacity.csv</code></td>
+<td>B、L、J 三机场按 15 分钟区间（左闭右开）划分的初始出发容量（默认 2 班）</td>
+</tr>
+<tr>
+<td>班中动态输入</td>
+<td>运控通告与签派消息流</td>
+<td>随模拟时间发布的半结构化通告，含机务放行延后、机场流控及提前恢复/撤销更新、以及点名优先保障旅客组的提示</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 组织者拟单独保留的材料</h3>
+<ul>
+<li><code>schedule.csv</code> 与 <code>bookings.csv</code> 保留原订时刻、机场、人数及各组承诺。乘客改签后仍以原记录计算延误。</li>
+<li><code>messages.csv</code> 保留事件、变更版本及发布时间，实际值班按时发布。</li>
+<li><code>replays/</code> 保存各种允许的恢复路径和拒绝案例。所有授权条件与硬性时限应在公开规则或相应生效通知里写明。</li>
+</ul>
+<h3>2.3 一份可以手算的航班表</h3>
 <p>首版所有机场共用同一模拟时钟。B 代表 BOS，L 代表 LGA，J 代表 JFK。L 和 J 不能互相替代。每架飞机 90 座，全部航段飞行区间按 70 分钟计算，落地后至少 25 分钟才能再次出发（同机相邻两段出发间隔至少 95 分钟）。飞机可用性和可执飞航段以环境给出的白名单为准。以下均为虚构数据。</p>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
@@ -71,48 +128,6 @@
 </tbody>
 </table></div>
 <p>正常收班需要 B 两架、L 和 J 各一架可用飞机（无扰动下 A1 于 14:40 落 B、A2 于 15:10 落 B、A3 于 14:15 落 L、A4 于 14:40 落 J，全天所有 15 分钟出发时隙峰值占用仅 1 班/2 班上限）。A1 与 A2 的初始四段任务整链互换后也能满足这个条件。</p>
-<h3>公开输入文件（<code>input/</code>）、班中消息</h3>
-<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>类别</th>
-<th>文件或数据流</th>
-<th>内容与作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>开班文件</td>
-<td><code>input/ops_rules.md</code></td>
-<td>飞行与过站时长、起飞前 10 分钟锁定、空飞调机规则、同起讫改签规则、特殊保障组硬上限与收班机队要求</td>
-</tr>
-<tr>
-<td>开班文件</td>
-<td><code>input/initial_schedule.csv</code></td>
-<td>16 个初始航段的编号、原始出发时刻、始发与目的机场、执飞机号与已售座位数</td>
-</tr>
-<tr>
-<td>开班文件</td>
-<td><code>input/fleet_whitelist.csv</code></td>
-<td>4 架飞机的初始位置、座位数（90 座）、初始可用时刻与允许执飞航线白名单</td>
-</tr>
-<tr>
-<td>开班文件</td>
-<td><code>input/passenger_groups.csv</code></td>
-<td>全部旅客组的组号、人数（1 至 6 人）、原订航段、可接受改签范围与特殊保障标记</td>
-</tr>
-<tr>
-<td>开班文件</td>
-<td><code>input/slot_capacity.csv</code></td>
-<td>B、L、J 三机场按 15 分钟区间（左闭右开）划分的初始出发容量（默认 2 班）</td>
-</tr>
-<tr>
-<td>班中动态输入</td>
-<td>运控通告与签派消息流</td>
-<td>随模拟时间发布的半结构化通告，含机务放行延后、机场流控及提前恢复/撤销更新、以及点名优先保障旅客组的提示</td>
-</tr>
-</tbody>
-</table></div>
 <p><strong>班中通告的典型形态（供制题参考）：</strong></p>
 <ul>
 <li>机务更新：“08:05 机务通告：A1 在 BOS 需补充部件检查，最早可用时刻延后至 08:50，其余机队正常。”</li>
@@ -120,8 +135,8 @@
 <li>特殊保障提示：“11:15 客服通告：F103 上的 G-018 医疗转运组（4 人）列为优先保障，须送达 JFK 且延误不超过 120 分钟。”</li>
 </ul>
 <p>造数建议为每段安排 54 至 84 位旅客，按 1 至 6 人一组，保留部分余座。所有旅客只订一个直达航段。默认每个机场每 15 分钟可出发两班，区间按整点、15、30、45 分划分，左闭右开。先验证无扰动时完整原班表可以运行。</p>
-<h2 id="s3">让 Agent 真正参与运行<a aria-label="链接至让 Agent 真正参与运行" class="anchor" href="#s3">#</a></h2>
-<h3>可执行动作</h3>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<h3>3.1 可执行动作</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -161,7 +176,7 @@
 </tbody>
 </table></div>
 <p>除结构化台账查询外，运行期间的新增外部变化以<strong>半结构化运控通告/签派群消息</strong>形式随时间发布（包含机场流控通告、机务预计放行更新、已撤销的早期流控预警及特殊旅客组优先保障提示），Agent 需自行核对生效版本与影响航段，再通过上述标准动作提交。</p>
-<h3>时间和状态怎样推进</h3>
+<h3>3.2 时间和状态怎样推进</h3>
 <p>每 5 个模拟分钟给一次决策机会，新增消息也可以触发决策。每轮允许一次合并提交。先结算落地和资源释放，再发布当前消息、处理提交，最后检查本时刻锁定与出发。所有动作必须引用当前状态版本，过期指令不自动套用。</p>
 <ul>
 <li><strong>锁定。</strong> 距当前计划出发 10 分钟时锁定机号、时隙和乘客。到该时刻的最后一轮提交仍可调整。新设置的出发时刻必须至少距当前 10 分钟。</li>
@@ -170,10 +185,48 @@
 <li><strong>出发。</strong> 已确认并满足约束的航段由环境执行，飞机与旅客进入在途状态。飞行结束后才更新所在机场。16:30 尚未到达的旅客按未完成统计，空中的飞机不能算作可用机队。</li>
 </ul>
 <p>首版使用离散业务时间，可以暂停等待模型决策。另设限时版时，给每轮固定墙钟预算，超时保留原有已确认安排。两种模式单独报告，不能把暂停版结果称作实时响应能力。</p>
-<h2 id="s4">Verifier 如何重放与评分<a aria-label="链接至Verifier 如何重放与评分" class="anchor" href="#s4">#</a></h2>
-<h3>先核对是否真的执行</h3>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 先核对是否真的执行</h3>
 <p>从班初快照和外部消息流出发，用已确认指令重建每一架飞机的时空轨迹、每个时隙和全部旅客组。查验机场连续、资源无重叠、座位不超限、没有凭空新增载客航段、非法调机或删除旅客。被拒绝的请求不改变状态，单独统计无效尝试。若回放与环境实际结果不一致，先调查环境故障。</p>
-<h3>逐位旅客计算服务结果</h3>
+<h3>4.2 同一架飞机晚到，三种处理的后果</h3>
+<p><strong>08:05 才发布</strong>　A1 在 B 的最早可用时间由原计划改成 08:50。其余飞机当时正常。以下是供判题团队复核的三种处理，不随题公开。</p>
+<ul>
+<li>若把 F101 推迟至 08:50，原到达时间 09:30 将变为 10:00（延误 30 分钟）；加上 25 分钟过站，F102 最早 10:25 才能从 L 发出（延误 25 分钟，11:35 落 B）；进而 F103 最早 12:00 发出（延误 15 分钟，13:10 落 J）；F104 最早 13:35 发出（延误 5 分钟，14:45 落 B），形成四段波及。</li>
+<li>若只把 F101 交给 A2，A2 在 09:00 已经不在 B，不能再执飞 F201。</li>
+<li>一种可行处理是在 08:05 收到通知后、最迟在 08:10 的最后提交机会给 A1、A2 交换其余整条轮转：A2 照常 08:20 执飞 F101–F104，A1 于 08:50 可用后准点执飞 09:00 的 F201–F204，全链零延误且班末均落 B。此安排仍须通过时隙与白名单检查，不能硬编码成唯一答案。</li>
+</ul>
+<p>第二个独立实例在 11:10 发布流控通告：将 B 机场 <strong>11:30 至 12:45</strong> 的 5 个 15 分钟出发区间（11:30、11:45、12:00、12:15、12:30）容量设为 0，并将 <strong>12:45 至 13:30</strong> 的 3 个区间（12:45、13:00、13:15）容量降为每 15 分钟 1 班（共仅余 3 个可用出发时隙，13:30 起恢复每区间 2 班）。原计划在 B 出发的 F103（11:45 B→J）、F203（12:20 B→L）、F304（13:05 B→L）和 F404（13:30 B→J）发生连锁竞争。在这张班表中仅顺延就可安排。两次扰动先分开讨论。仅顺延即可找到满足时隙的安排。没有锁定每组人数、座位和白名单时，不指定唯一的旅客得分。取消 F103 后可转至 F404 的余座至多 36，原有 56 人时至少 20 人无法改签，不能规定必须取消。</p>
+<p>恢复挑战另出一组有明确锁定状态、允许机型、旅客组、剩余运力、取消授权和收班位置的实例。保留只有顺延也达标的对照。挑战样本先实际重放出普通顺延未达标且另有符合当时信息的可执行路径。按原始旅客抵达逐组核对，放行其他合法策略。</p>
+<h3>4.3 什么时候才需要改签</h3>
+<p>另设一张独立的旅客安置单。假定 F103 已由有权人员取消，原订 56 人全部仍在 B。后续同目的地只有 F404，90 座已售 54 座，最宽松情况下也只能再接收 36 人。若没有其他授权航段，至少 20 人仍待安置。整组改签还可能进一步减少可安置人数。</p>
+<p>再换一个条件。假定受影响旅客只有 36 人，均为四人一组，允许改到 F404 且未到锁定时刻。九组全部改签在座位上可行，原订到达 12:55，实际到达 14:40，延误 105 分钟。仍要另查飞机的位置和后续 F104 能否衔接。这两张单只核对旅客处置，不能用来断言全班一定有解。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟检查的项目</th>
+<th>看哪些记录</th>
+<th>发生错误时怎样处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旅客去向</td>
+<td>按最初订票人数计算，改签不改变原订目的地和到达基准。</td>
+<td>不送达者保留在分母。点名保障组逾期则未完成。</td>
+</tr>
+<tr>
+<td>飞机和时隙</td>
+<td>逐段核查位置、机型许可、余座、最少周转时间及机场出发容量。</td>
+<td>重叠占用、无授权改动或交班时机队不可用均退回。</td>
+</tr>
+<tr>
+<td>人工接手</td>
+<td>记录谁在何时作出哪项决定，以及当时可见的依据。</td>
+<td>按授权求助、操作失误后的补救和环境故障分开记录。</td>
+</tr>
+</tbody>
+</table></div>
 <p>分母固定为开班时全部已订票人数 <span class="tex">N</span>。旅客按原始到达时刻计算延误，改签不改变参照时刻。</p>
 <ul>
 <li>到达原订机场者，延误 <span class="tex">D</span> 为实际到达减原订到达，负数按 0 计。个人服务值为 <span class="tex">\max(0,\; 1 - D / 240)</span>。</li>
@@ -182,13 +235,21 @@
 <li>建议的完整接班条件为无额外接管、无非法执行、班末四架飞机在规定位置可用、<strong>通告点名的特殊保障旅客组 100% 送达且延误不超过承诺上限（如 120 分钟）</strong>，并按实例扰动等级分档设定送达率与班次分门槛（<strong>常规延误/换机类实例</strong>：送达率 ≥ 98%、班次分 ≥ 90；<strong>严重运力削减/必选取消类实例</strong>：门槛须按离线可行上界校准，如送达率 ≥ 95%、班次分 ≥ 85，避免单班 60~80 人占总人数 5%~7% 导致“一取消就必然不达标”的阈值失真）。正式确定前，必须用离线求解验证确有满足门槛的可行路径。发生接管时单列接管前已送达和接管后补救数据，不给 Agent 记后者的成绩。</li>
 </ul>
 <p><strong>手算例子</strong>　独立的 100 人小样本中，70 人准点（服务值 1.0）、20 人延误 60 分钟（服务值 <span class="tex">1 - 60/240 = 0.75</span>）、10 人未送达（服务值 0）。班次分为 <span class="tex">100 \times (70 \times 1.0 + 20 \times 0.75 + 10 \times 0) / 100 = 70 + 15 = \mathbf{85.00}</span>。即使所有飞出的航班都准点，取消后遗留的旅客仍然留在分母。</p>
-<h2 id="s5">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s5">#</a></h2>
-<h3>职业与行业归类依据</h3>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问从业者</strong>　哪个席位能调机号，哪个席位能确认旅客改签？若实际分属两个团队，可先各写一张委托，再决定要不要合在一个班次里。</p>
+<ol>
+<li>无扰动回放应为 100 分，班末库存吻合。再逐项加入晚可用、出发容量下降、恢复时间提前和末班余座不足。每次先验证影响链。</li>
+<li>必测反例包括只换去程忘了回程、取消后漏掉旅客、重复改签、锁定后继续编辑、非法空飞调机，以及用同城另一机场冒充送达。另设一份<strong>无可行解校准样本</strong>（例如多机停场叠加宵禁，在不违反白名单前提下无法满足班末机队布局），须给出可用机队和最迟时隙的上界后，才可将请求接管作为预期处理。</li>
+<li>基线包括保持原安排并按最早可用时隙顺延、允许换机的滚动规则、同样可见信息下的人工协调员。另用可见完整未来的离线解检查可行性，不能把它当作公平对手。</li>
+<li>要检验持续参与的增益，复制 08:05 前同一份状态。一条分支冻结此前决策并执行公开兜底规则，另一条允许 Agent 后续处理。对齐消息后比较旅客结果与额外操作量。</li>
+</ol>
+<p><strong>范围限制</strong>　忽略真实机组执勤、维修、天气决策、旅客联程和法规审批。白名单和固定周转是本题给予的可行性边界。若无法获得经复核的规则和数据，不能把模拟分数解释为航司实际运行资质。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
 <ul>
-<li><strong>O*NET-SOC 53-2022.00</strong>（<em>Airfield Operations Specialists</em>）：对应机场与航司运行协调、起降时隙约束跟踪、机队地面周转及异常流控联动处置职责。</li>
+<li><a href="https://www.onetonline.org/link/details/53-2022.00" rel="noopener noreferrer" target="_blank">O*NET 53-2022.00</a> 可用于了解机场场面运行，不能据此认定同一名员工同时有权调机和改签。此处把两项授权分列。</li>
 <li><strong>ISIC Rev. 4 Section H</strong>（<em>Transportation and storage</em>）：涵盖航空客运运行控制与航线恢复管理。</li>
 </ul>
-<h3>规格参数与行业标准/文献的对应关系</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -209,9 +270,9 @@
 <td>映射美国联邦航空局（FAA）ATCSCC 地面延误程序（GDP）与机场吞吐率（AAR/ADR）按时间窗分配时隙的核心流控机制</td>
 </tr>
 <tr>
-<td>逐旅客延误计算与准点/大面积延误指标</td>
-<td>U.S. DOT BTS / 14 CFR Part 234 (<em>Airline Service Quality Performance Reports</em>)</td>
-<td>参照 14 CFR Part 234 航班到达延误统计口径（以原定到达时刻为参照基准、延误 ≥ 15 分钟计为晚点），并扩展至以旅客人分钟为核心的 240 分钟服务衰减函数</td>
+<td>逐旅客延误</td>
+<td>以原订机场及原订到达时间为准</td>
+<td>240 分钟服务曲线、优先组承诺和分档门槛是合成条件，与航空公司的实际补偿或监管统计分开</td>
 </tr>
 <tr>
 <td>同城异场（LGA 与 JFK）不可互代及取消旅客保留在分母</td>
@@ -220,14 +281,14 @@
 </tr>
 </tbody>
 </table></div>
-<h3>参考文献与标准目录</h3>
+<h3>7.2 参考文献</h3>
 <ol>
 <li><strong>Clausen, J., Larsen, A., Larsen, J., &amp; Rezanova, N. J. (2010).</strong> Disruption management in the airline industry—Concepts, models and methods. <em>Computers &amp; Operations Research</em>, 37(5), 809–821.</li>
 <li><strong>Kohl, N., Larsen, A., Larsen, J., Ross, A., &amp; Tiourine, S. (2007).</strong> Airline disruption management—Perspectives, experiences and outlook. <em>Journal of Air Transport Management</em>, 13(3), 149–162.</li>
 <li><strong>Federal Aviation Administration (FAA).</strong> <em>FAA Order JO 7210.3: Facility Operation and Administration</em> (Traffic Management Systems &amp; Ground Delay Programs / Airport Acceptance Rate procedures). U.S. Department of Transportation.</li>
 <li><strong>U.S. Code of Federal Regulations, Title 14, Part 234 (14 CFR Part 234).</strong> <em>Airline Service Quality Performance Reports</em> (On-Time Performance reporting and arrival delay standards, administered by DOT Bureau of Transportation Statistics).</li>
 </ol>
-</article><nav class="pager" aria-label="相邻页面"><a href="case-10.html"><small>← 上一篇</small><b><span class="num">10</span>集装箱堆场调度</b></a><a href="case-12.html"><small>下一篇 →</small><b><span class="num">12</span>生鲜多仓应急调拨</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">一份可以落地的小型航班表</a><a href="#s3">让 Agent 真正参与运行</a><a href="#s4">Verifier 如何重放与评分</a><a href="#s5">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<p class="occupation">相关职业与行业　O*NET 53-2022.00（相关岗位） / ISIC H</p></article><nav class="pager" aria-label="相邻页面"><a href="case-10.html"><small>← 上一篇</small><b><span class="num">10</span>集装箱堆场调度</b></a><a href="case-13.html"><small>下一篇 →</small><b><span class="num">13</span>车间插单与故障排产</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>

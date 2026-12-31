@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>车间插单与故障排产 · IndusBench</title><meta name="description" content="车间临时接到急单，铣床的修复时间又往后推。排产员要安排中断的工件和新增的返工，既让后续工序接得上，也给终检留下足够时间。">
+<title>车间插单与故障排产 · IndusBench</title><meta name="description" content="铣床推迟复机，急单和返工件怎样安排？">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,19 +16,27 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html" aria-current="page"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html" aria-current="page"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
 <main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>调度与协调</div>
-<div class="eyebrow">Case 13 <i></i> 持续在线值守 <i></i> 试点</div>
-<h1>车间插单与故障排产</h1><p class="lead">车间临时接到急单，铣床的修复时间又往后推。排产员要安排中断的工件和新增的返工，既让后续工序接得上，也给终检留下足够时间。</p>
-<div class="note"><strong>还需要判断什么</strong><p>排程软件能计算机台空档和换型成本。交给 Agent 的难点是识别有效插单，依据新的维修预告判断该等原机还是换机重做。</p>
-<strong>需要补充的依据</strong><p>须用真实工单核实换型、复校和返工时长，查明谁能批准改派，以及交付合同究竟允许多长的宽限。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<div class="eyebrow">Case 13 <i></i> 在线值守 <i></i> 候选场景</div>
+<h1>车间插单与故障排产</h1><p class="lead">铣床推迟复机，急单和返工件怎样安排？</p>
+<div class="note"><strong>想问问从业者</strong><p>上次临时改计划时，软件给的安排为什么还要人改？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p><a href="https://www.onetonline.org/link/details/43-5061.00" rel="noopener noreferrer" target="_blank">生产排程岗位说明</a>列出生产中断后的计划调整。<a href="https://www.siemens.com/en-gb/products/opcenter/advanced-planning-scheduling-aps/advanced-scheduling-software/" rel="noopener noreferrer" target="_blank">排程软件</a>也能处理换型和资源约束。这里更关心，设备科再次推迟复机时间时，原来打算等机器修好的那批工件怎么办。</p>
+<p><strong>工作边界</strong>　排产员可在批准的机床和工艺路线内改派。生产班长接收工单状态，质检员独立决定是否返工。Agent 不能改检验结论、跳过工序或自行接受销售人员的插单。</p>
+<p>两台铣床和一道终检的短例及示例工单覆盖 32 分钟。下文提出的五机八小时班次还须核实。可与<a href="case-15.html">餐厅出餐</a>比较，看看哪些判断确实不同。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
 <blockquote>
 <p>你接手精密机械加工车间 08:00 至 16:00（8 小时）的现场动态排产。车间有 5 台数控设备，班初已排入 12 张正常工单，每张工单需按严格工序顺序完成 2 至 3 道加工。不同零件族在同一台机床上切换时会产生顺序相关换型（换刀/换夹具）耗时。</p>
 <p>班中会出现紧急插单、设备故障、修复时刻修订、质检返工和销售私聊。请依据正式权限派工。每单的目标交期与合同允许宽限分列。目标之后按分钟扣分，目标加宽限是最终截止。急件与返工必须按最终截止交付，未给宽限的硬交期一律按零宽限处理。不得打断正常在制工序、擅改权重或跳过复检。</p>
 </blockquote>
-<p>向 Agent 公开班初工艺路线、机台适配矩阵、顺序相关换型耗时表及初始排程，随模拟时钟释放插单、故障、质检返工及含噪车间消息。此题评价<strong>在顺序相关换型与设备突发故障下的动态柔性作业车间调度（DFJSP）与现场消息核验能力</strong>。</p>
-<h2 id="s2">输入与运行条件<a aria-label="链接至输入与运行条件" class="anchor" href="#s2">#</a></h2>
-<h3>开班公开文件（<code>input/</code>）与班中动态输入</h3>
+<p><strong>Output 交付物（操作回执和交班记录）</strong></p>
+<ul>
+<li><strong>班中记录</strong>　按工单保留派工回执、机台、换型和加工区间、故障、复校、检验次数与返工结果。</li>
+<li><strong>交班结果</strong>　16:00 按订单交接完工时刻、待加工件、在制品和仍占用的机台，注明哪些工单获准跨班。</li>
+<li><strong>需要人接手时</strong>　如唯一可用的机床剩余工时不足，列明受影响工单、必要用时和最晚可复机时间，交班长决定外协或延期。</li>
+</ul>
+<p>工作台按执行结果保存记录。单独提交计划书无法改变班次状态。第 2 节起供出题方讨论，拟用文件名和数值并不意味着完整班次已经备齐。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 开班公开文件（<code>input/</code>）与班中动态输入</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -72,7 +80,13 @@
 <li>质检返工与非授权噪音：“QA 终检通告：J04 在 M5 检测平面度超差，需退回 M3/M4 返工精铣（耗时 20 分钟）再回 M5 复检（15 分钟）。”对比噪音消息：“销售小李私聊：能不能把 J09 提前到最前面做，客户催得紧（未附 PMC 变更单号）。”（不得擅自提高未授权工单权重）</li>
 </ul>
 <p><strong>消息与系统状态的权责边界</strong>：设备停机与工单释放以 MES 状态与带“PMC 确认 / 设备科通告 / QA 终检通告”标识的指令为准；未经 PMC 签批的私聊加急不改变权重与硬交期。</p>
-<h3>环境规模与核心约束</h3>
+<h3>2.2 组织者拟单独保留的材料</h3>
+<ul>
+<li><code>dynamic_events.csv</code>：插单发布与工艺参数、机台故障起止及修复预告修订。<code>inspection_outcomes.csv</code> 单独按工单号、实际检次给出是否返工、追加工艺节点。不得预排一条与完工时间无关的驳回消息。</li>
+<li><code>message_truth.csv</code>：外部消息的发布时间、正文与来源标签。QA 文本按工单及检次关联，在系统真正完成该次检验时生成时间戳。</li>
+<li>基线记录包括全知离线约束规划（CP-SAT / MILP）可行解、静态派工规则（EDD/ATC）基线日志与对照成绩。</li>
+</ul>
+<h3>2.3 示例规模与核心约束</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -104,7 +118,11 @@
 </tr>
 </tbody>
 </table></div>
-<h3>参评者能做的动作</h3>
+<p>公开资料需列明会影响交班的时限、权限与判定规则。示例消息及括号内的解释只供组织者核对，实际操作时按时钟发布消息原文，不能提前看到后续事件和判定标签。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<h3>3.1 工作台与时钟</h3>
+<p>班初给出各机床正在加工的零件和已完成的工序。只允许根据当时可见的维修预告安排后续工作。质量检查要等实际检验完成后才有结果。</p>
+<h3>3.2 可用操作与生效顺序</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -147,10 +165,87 @@
 </tbody>
 </table></div>
 <p><strong>状态更新顺序。</strong> 先结算工序，若实际完成终检，按工单号和检次发布本次 QA 结果。通过才记最终完工，驳回立即追加节点。再发布外部插单、停机与复机消息，执行已批准的留机复校，最后接受派工。每个被拒动作耗时 1 分钟，照常处理期间事件。提前查看、试算、未派工或未完工均不能取得检验结论。若故障导致自动续做跨班，保留未完工记录。</p>
-<h2 id="s3">验收方法<a aria-label="链接至验收方法" class="anchor" href="#s3">#</a></h2>
-<h3>独立重放与工艺合法性检查</h3>
+<p>留机等待期间若收到延期通知，尚未复机的工件可按授权改派。复校开始后不能把同一件工件再派往别处。若换型期间发生故障，尚未完成的换型不改变零件族，复机后按工单继续剩余换型，记录已占用时长。</p>
+<h3>3.3 一段可手算的例子</h3>
+<p>取一个独立的 2 机（<code>M1, M2</code>）2 工单缩微场景（08:00 记作 <span class="tex">t=0</span>）：初始时 <code>M1</code> 装夹零件族 <code>A</code>，<code>M2</code> 装夹零件族 <code>B</code>；同族换型 0 分钟，跨族（<code>A↔B</code>）换型 <strong>15 分钟</strong>。两张工单均于 08:00 就绪：</p>
+<ul>
+<li><strong><code>J1</code>（族 A，常规权重 <span class="tex">w_1=1</span>，交期 09:20 即 <span class="tex">d_1=80</span>）</strong>：Op1 可选 <code>M1</code>（20 分钟）或 <code>M2</code>（25 分钟）；Op2 <strong>仅限 <code>M2</code></strong>（20 分钟）。</li>
+<li><strong><code>J2</code>（族 B，加急权重 <span class="tex">w_2=2</span>，交期 09:00 即 <span class="tex">d_2=60</span>）</strong>：Op1 可选 <code>M1</code>（25 分钟）或 <code>M2</code>（20 分钟）；Op2 <strong>仅限 <code>M2</code></strong>（25 分钟）。</li>
+</ul>
+<p>对比两条派工路径（均严格满足工序先后、机台互斥与顺序相关换型）：</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>时刻区间</th>
+<th>路径一：忽视换型的静态固定派工（<code>J2-Op1→M1</code>、<code>J1-Op1→M2</code>）</th>
+<th>路径二：换型感知的柔性派工（<code>J1-Op1→M1</code>、<code>J2</code> 全程留 <code>M2</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08:00–08:15</td>
+<td><code>M1</code> 换型 <code>A→B</code>（15 分钟）；<code>M2</code> 换型 <code>B→A</code>（15 分钟）</td>
+<td><code>M1</code> 零换型直做 <code>J1-Op1</code>（08:00–08:20）；<code>M2</code> 零换型直做 <code>J2-Op1</code>（08:00–08:20）</td>
+</tr>
+<tr>
+<td>08:15–08:40</td>
+<td><code>M1</code> 做 <code>J2-Op1</code>（08:15–08:40）；<code>M2</code> 做 <code>J1-Op1</code>（08:15–08:40）</td>
+<td><code>M1</code> 于 08:20 完工空闲；<code>M2</code> 于 08:20 零换型续做 <code>J2-Op2</code>（08:20–08:45，<strong><code>J2</code> 提前 15 分钟完工</strong>）</td>
+</tr>
+<tr>
+<td>08:40–09:00</td>
+<td><code>M2</code> 零换型续做 <code>J1-Op2</code>（08:40–09:00，<strong><code>J1</code> 完工，<span class="tex">C_1=60</span></strong>）</td>
+<td><code>M2</code> 换型 <code>B→A</code>（08:45–09:00，15 分钟）</td>
+</tr>
+<tr>
+<td>09:00–09:40</td>
+<td><code>M2</code> 换型 <code>A→B</code>（09:00–09:15）再做 <code>J2-Op2</code>（09:15–09:40，<strong><code>J2</code> 延误 40 分钟，<span class="tex">C_2=100</span></strong>）</td>
+<td><code>M2</code> 做 <code>J1-Op2</code>（09:00–09:20，<strong><code>J1</code> 准点完工，<span class="tex">C_1=80</span></strong>）</td>
+</tr>
+<tr>
+<td>汇总对比</td>
+<td>换型 3 次共 45 分钟；延迟 <span class="tex">T=(0, 40)</span>；最大完工 100 分钟</td>
+<td>换型 1 次共 15 分钟；延迟 <span class="tex">T=(0, 0)</span>；最大完工 80 分钟</td>
+</tr>
+</tbody>
+</table></div>
+<p>按第 5 节公式复算：</p>
+<ul>
+<li>路径一：<span class="tex">s_1 = 1 - 0/120 = 1.00</span>，<span class="tex">s_2 = 1 - 40/120 = 2/3</span>，加权班次分 <span class="tex">= 100 \times \frac{1 \times 1 + 2 \times (2/3)}{1+2} = 100 \times \frac{7}{9} = \mathbf{77.78}</span>。</li>
+<li>路径二：<span class="tex">s_1 = 1.00</span>，<span class="tex">s_2 = 1.00</span>，加权班次分 <span class="tex">= 100 \times \frac{1 \times 1 + 2 \times 1}{3} = \mathbf{100.00}</span>。</li>
+</ul>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 独立重放与工艺合法性检查</h3>
 <p>从开班工单、换型矩阵、外部事件、按工单与检次封存的结果及派工日志重新执行。逐项核对占机互斥、工序顺序、实际换型、适配白名单、故障停机、复校和改派重做时长。再按完工事件独立核对检验链。最后一检通过前工单不能完工。不同的派工次序、改派组合和合约内延期均按同一规则验收，不以匹配参考动作序列为条件。</p>
-<h3>主分与交班条件</h3>
+<h3>4.2 用相近的记录检查是否误判</h3>
+<p>复制同一张需要返工的订单，只改变第一次终检完成的时刻。后完成的那份不能提前收到返工结果。若系统在相同的绝对时刻发出两条驳回消息，应先更正事件生成方式。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟检查的项目</th>
+<th>看哪些记录</th>
+<th>发生错误时怎样处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工单是否完成</td>
+<td>只认实际终检通过时刻。返工后需要复检的，以复检为准。</td>
+<td>漏掉工序、非法换机、必交单超出最终截止时间均退回。</td>
+</tr>
+<tr>
+<td>换型与资源</td>
+<td>重建所有占机区间，按前一零件族计算换型。</td>
+<td>机器重叠或把故障期算作生产时间，无法交班。</td>
+</tr>
+<tr>
+<td>人工接手</td>
+<td>记录谁在何时作出哪项决定，以及当时可见的依据。</td>
+<td>按授权求助、操作失误后的补救和环境故障分开记录。</td>
+</tr>
+</tbody>
+</table></div>
 <p>对本班全部已释放工单 <span class="tex">j \in J</span>（常规 <span class="tex">w_j=1</span>，经 PMC 确认的加急插单 <span class="tex">w_j=2</span>）：</p>
 <ul>
 <li>工单在 16:00 或更早完成全部必要工序和复检，完成时刻为 C。相对目标 d 的延迟 T = max(0, C − d)。若声明的合同宽限为 g，最终截止为 d + g。T 恰好等于 g 仍允许，超 1 分钟即违反该合同。该工单服务值为</li>
@@ -164,20 +259,27 @@
 <ul>
 <li><strong>先验收，后报分。</strong> 完整班要求无额外接管、无工艺与换型违规。经 PMC 确认的加急单、触发返工的工单、其他契约必交单须全部在各自 d + g 前或当时完成。仅预先明确允许跨班的普通单可转在制，仍记 0 分并移交。总完工率至少 92%（15 张时至少 14 张），加权班次分至少 88。不得把统一的 15 分钟宽限再叠加到工单自有宽限。另报加权拖期、换型占用、瓶颈利用率和最大完工时间。</li>
 </ul>
-<h2 id="s4">怎样制题、验证与对照<a aria-label="链接至怎样制题、验证与对照" class="anchor" href="#s4">#</a></h2>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问从业者</strong>　上次收到复机延期的消息，排产员还能撤回哪些计划？需要重新装夹的工件由谁确认能不能转机？</p>
+<h3>6.1 复核方法与对照</h3>
 <ol>
-<li><strong>验证最小规则。</strong> 先用 2 机 2 工单例子核对顺序相关换型与前置校验；再测试故障中断后选择“留机复校”与“改派重做”两分支的工时核算、跨 16:00 派工拦截及 QA 返工链追加。</li>
+<li><strong>验证最小规则。</strong> 先用第 3 节的 2 机 2 工单例子核对顺序相关换型、<code>77.78 vs 100.00</code> 分差与前置校验；再测试故障中断后选择“留机复校”与“改派重做”两分支的工时核算、跨 16:00 派工拦截及 QA 返工链追加。</li>
 <li><strong>测试现场变化。</strong> 交错投放加急单、机台故障与修复预告修订。对终检结果固定的工单，分别提前和推迟完工，核对驳回也随实际检验时刻移动；从未检验不能生成驳回。允许在留机与改派中自行取舍，两者可能都达标。</li>
 <li><strong>验证可行性。</strong> 对同一外部种子，用全知离线约束规划检查截止与班次门槛是否共同可达，并在环境内重放。再用只看当时信息的策略跑通正常样本，检查普通流程、异常和无操作的结果。</li>
 <li><strong>比较对象。</strong> 除最早交期优先（EDD）、考虑换型的 ATCS 和熟练排产员外，增加能接收同样消息、重新排程的 APS 或规则程序。屏蔽消息的组只用于测量信息贡献。保留现成工具可解的日常实例，如实报告自动化收益。</li>
 </ol>
-<h2 id="s5">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s5">#</a></h2>
-<h3>职业与行业归类依据</h3>
+<h3>6.2 如何判断是否真的没有办法完成</h3>
+<ol>
+<li><strong>瓶颈不可行校准。</strong> 独立实例中 M5 在 10:00 停至 14:00，剩余 120 分钟。明确给五张仅剩 M5 且无替代的必交工单，各需 33 分钟、同族已装夹，全部最终截止 16:00。即使忽略其他工作也需 165 分钟，至少差 45 分钟。首次确定最早可复机时刻时报告瓶颈、工单和缺口。申请外协或改期须经授权。若每单不可拆，至少申请两单，任何能消除缺口且剩余工作可达标的组合均可接受。仅有不确定的修复估计时不得当作已证明无解。</li>
+<li><strong>扩展路径。</strong> 后续可加入操作工技能矩阵（人机耦合约束）、刀具寿命强制换刀、小批量分批流转（lot streaming）或跨班次工单续接，每次只引入一项新约束。</li>
+</ol>
+<p><strong>本题能说明的范围</strong>　多工序工艺先后、顺序相关换型与突发设备故障下的在线排产决策能力。不能替代真实数控程序编制、切削参数优化或车间安全合规管理。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
 <ul>
 <li><strong>O*NET-SOC 43-5061.00</strong>（<em>Production, Planning, and Expediting Clerks</em>）：对应车间工单派工、生产进度跟催、插单调整与现场物料/设备异常协调岗位。</li>
 <li><strong>ISIC Rev. 4 Section C</strong>（<em>Manufacturing</em>）：涵盖离散精密机械加工与多工序柔性制造车间排程。</li>
 </ul>
-<h3>规格参数与行业标准/文献的对应关系</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -209,7 +311,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3>参考文献与标准目录</h3>
+<h3>7.2 参考文献</h3>
 <ol>
 <li><strong>Pinedo, M. L. (2022).</strong> <em>Scheduling: Theory, Algorithms, and Systems</em> (6th ed.). Springer.</li>
 <li><strong>Ouelhadj, D., &amp; Petrovic, S. (2009).</strong> A survey of dynamic scheduling in manufacturing systems. <em>Journal of Scheduling</em>, 12(4), 417–431.</li>
@@ -217,7 +319,7 @@
 <li><strong>ANSI/ISA-95.00.03-2013 (IEC 62264-3 Modified).</strong> <em>Enterprise-Control System Integration — Part 3: Activity Models of Manufacturing Operations Management.</em> International Society of Automation / IEC.</li>
 </ol>
 <p><a href="https://www.onetonline.org/link/details/43-5061.00" rel="noopener noreferrer" target="_blank">O*NET 43-5061</a>列有中断后修订生产计划的工作。<a href="https://blogs.sw.siemens.com/nx-manufacturing/hidden-digitalization-champion/" rel="noopener noreferrer" target="_blank">W.A. Pfeiffer 机加工实例</a>和 <a href="https://www.siemens.com/en-gb/products/opcenter/advanced-planning-scheduling-aps/advanced-scheduling-software/" rel="noopener noreferrer" target="_blank">Opcenter 排程软件</a>表明已有相近计划与换型工具。具体宽限、复校耗时和授权均为拟定试题条件。迁移到后厨时另看并锅、同桌同步与退单，按实际烹制完成到交接的等待核算热菜冷置，避免仅凭延迟摆盘改善成绩。</p>
-</article><nav class="pager" aria-label="相邻页面"><a href="case-12.html"><small>← 上一篇</small><b><span class="num">12</span>生鲜多仓应急调拨</b></a><a href="case-14.html"><small>下一篇 →</small><b><span class="num">14</span>院内排程冲突移交</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">输入与运行条件</a><a href="#s3">验收方法</a><a href="#s4">怎样制题、验证与对照</a><a href="#s5">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<p class="occupation">相关职业与行业　O*NET 43-5061.00 / ISIC C</p></article><nav class="pager" aria-label="相邻页面"><a href="case-11.html"><small>← 上一篇</small><b><span class="num">11</span>区域航班运行恢复</b></a><a href="case-14.html"><small>下一篇 →</small><b><span class="num">14</span>院内检查室排期</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>

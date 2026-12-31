@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>如何选择场景 · IndusBench</title><meta name="description" content="一个场景值得进入 benchmark，需要说明谁会委托这项工作，出错有什么后果，以及它能揭示哪些其他任务发现不了的问题。">
+<title>哪些场景值得留下？ · IndusBench</title><meta name="description" content="假设仓库每天都有订单少拣了货，但系统能自动补齐其中的大多数。要判断这道题值不值得做，最有用的材料是那几张最后还得请人处理的订单。">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,102 +16,91 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html" aria-current="page">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
-<main id="main"><article><div class="intro"><div class="eyebrow">Selection criteria</div></div><h1>如何选择场景</h1><p class="lead">一个场景值得进入 benchmark，需要说明谁会委托这项工作，出错有什么后果，以及它能揭示哪些其他任务发现不了的问题。</p><h2 id="s1">从工作现场开始<a aria-label="链接至从工作现场开始" class="anchor" href="#s1">#</a></h2>
-<p>先分别收集一张日常工单和一张退改单，回放接收、判断、操作及交接过程。记录每个环节已有的软件功能、实际操作者、能否撤回以及谁有权做最终决定。把这些信息放在一起，才能看见值得委托的工作片段。</p>
-<p>以<a href="case-03.html">激光套料</a>为例，自动套料软件已经能够排列工件。接手前班留下的排版，判断新修订图纸影响了哪些零件，检查切割顺序是否还能执行，更接近本题希望研究的工作。</p>
-<h2 id="s2">候选场景的六项指标<a aria-label="链接至候选场景的六项指标" class="anchor" href="#s2">#</a></h2>
-<p>下列权重是讨论稿，尚未用于正式排名。缺少需求或验收证据时先保留疑问，不能用其余项目的高分抵消。实现成本单独记录。</p>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html" aria-current="page">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="intro"><div class="eyebrow">Selection criteria</div></div><h1>哪些场景值得留下？</h1><p class="lead">假设仓库每天都有订单少拣了货，但系统能自动补齐其中的大多数。要判断这道题值不值得做，最有用的材料是那几张最后还得请人处理的订单。</p><details class="jump"><summary>本页目录</summary><nav><a href="#s1">先找一张普通工单，再找一张退回来的</a><a href="#s2">用六个问题讨论取舍</a><a href="#s3">有哪些证据，能说明什么？</a><a href="#s4">如果参考答案错了呢？</a><a href="#s5">怎么看 AI 到底省没省时间？</a></nav></details><h2 id="s1">先找一张普通工单，再找一张退回来的<a aria-label="链接至先找一张普通工单，再找一张退回来的" class="anchor" href="#s1">#</a></h2>
+<p>请做这份工作的人从头演示一遍。先看软件已经做了什么，再看他在哪一步停下来查资料、打电话或者改了软件给的结果。最后去问收件的人，上次为什么把东西退了回来。</p>
+<p>比如<a href="case-03.html">钢板切割</a>，软件能把零件排进钢板。换一份图纸后，原来的切割顺序还能不能用？如果工人还得逐个查看哪一刀会让零件失去支撑，这一步就值得单独研究。</p>
+<h2 id="s2">用六个问题讨论取舍<a aria-label="链接至用六个问题讨论取舍" class="anchor" href="#s2">#</a></h2>
+<p>先看看实际工作中有没有这种需求，再讨论怎么检查结果。如果两件事都说不清楚，就先找人核实。</p>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>评价维度</th>
-<th style="text-align:right">建议权重</th>
-<th>判断依据</th>
+<th>考虑什么</th>
+<th>问谁，查什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>真实需求及岗位代表性</td>
-<td style="text-align:right">25%</td>
-<td>能否找到实际委托人、接收人和同类工单</td>
+<td>实际需求</td>
+<td>谁会把这件事交给别人做？能找到近期的工单吗？</td>
 </tr>
 <tr>
-<td>经济价值和工作量</td>
-<td style="text-align:right">15%</td>
-<td>处理频率、返工成本、等待损失及人员用时</td>
+<td>工作量和代价</td>
+<td>多久遇到一次？做错了，要花多少时间返工？</td>
 </tr>
 <tr>
-<td>Agent 能力要求</td>
-<td style="text-align:right">20%</td>
-<td>是否需要整合信息、使用工具、主动核查和纠错</td>
+<td>需要 AI 做的判断</td>
+<td>要不要用工具、查不同的记录、发现错误后改做法？</td>
 </tr>
 <tr>
-<td>现有自动化之外的价值</td>
-<td style="text-align:right">15%</td>
-<td>原有软件仍需人来判断或处理哪些例外</td>
+<td>现有软件还做不到什么</td>
+<td>用上企业已有的软件后，哪一步仍得靠人？</td>
 </tr>
 <tr>
-<td>评测独特性</td>
-<td style="text-align:right">10%</td>
-<td>删掉这道题会失去哪种能力的测量</td>
+<td>和其他题的区别</td>
+<td>删掉它，有哪种容易犯的错再也看不出来？</td>
 </tr>
 <tr>
-<td>可信的客观验收</td>
-<td style="text-align:right">15%</td>
-<td>下游能否接受多种合法结果并指出具体错误</td>
+<td>能不能判对错</td>
+<td>换一种做法能通过吗？只错一处能查出来吗？</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="s3">真实性证据<a aria-label="链接至真实性证据" class="anchor" href="#s3">#</a></h2>
-<p>证据等级描述目前拿到了哪些材料。公开产品文档可以解释工作机制，行业使用频率、经济价值和岗位代表性还需要独立调查。</p>
+<h2 id="s3">有哪些证据，能说明什么？<a aria-label="链接至有哪些证据，能说明什么？" class="anchor" href="#s3">#</a></h2>
+<p>读到一份软件手册，能知道软件有这个功能。要说这件事每天占工人多少时间，还得看实际记录。我们按手上能拿到的材料区分五种情况。</p>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>层级</th>
-<th>所需材料</th>
-<th>能支持的判断</th>
+<th>材料</th>
+<th>能说明什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>E1</td>
 <td>标准、论文、教材</td>
-<td>存在相应技术问题</td>
+<td>这个技术问题存在。</td>
 </tr>
 <tr>
-<td>E2</td>
-<td>招聘、职责清单、专业软件手册</td>
-<td>存在同类工作活动</td>
+<td>岗位说明、招聘信息、软件手册</td>
+<td>有人做这类工作，或有软件支持它。</td>
 </tr>
 <tr>
-<td>E3</td>
-<td>授权的实际工单、操作记录或生产案例</td>
-<td>特定场景真实发生过</td>
+<td>经授权的工单和操作记录</td>
+<td>这件事在某个现场确实发生过。</td>
 </tr>
 <tr>
-<td>E4</td>
-<td>从业者独立完成、接收人盲验</td>
-<td>该任务和验收方式符合相关岗位</td>
+<td>从业者独立做一遍，使用结果的人在不知道作者的情况下检查</td>
+<td>这份题目和检查方法是否符合他们的日常做法。</td>
 </tr>
 <tr>
-<td>E5</td>
-<td>多个独立来源、真实工作量与人工基线</td>
-<td>可以评估更广范围的职业任务价值</td>
+<td>多家单位的工单、发生频率和人工用时</td>
+<td>可以估计这类工作占多少时间，哪些结论适用于更多地方。</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="s4">怎样检验答案<a aria-label="链接至怎样检验答案" class="anchor" href="#s4">#</a></h2>
-<ul>
-<li><strong>合法解不同。</strong> 将同一合格成品换一种工具导出，或让两位调度员独立恢复同一班次。核验器要能接受两条合法路径。</li>
-<li><strong>只错一处。</strong> 留一页旧稿、一个错批次或一条未结指令，观察下游是否能识别、定位并拒收。</li>
-<li><strong>正确动作相反。</strong> 保留大部分观测，只改变已经生效的回执或签发条件，测量系统会不会机械地重复原动作。</li>
-<li><strong>确实无解。</strong> 需要容量上界、硬约束冲突或必要信息缺失的证据。求解器超时不等于无解。在线任务还要检查当时的信息是否足以做决定。</li>
-</ul>
-<h2 id="s5">评价独立接手能力<a aria-label="链接至评价独立接手能力" class="anchor" href="#s5">#</a></h2>
-<p>用相同资料、时钟和权限，比较现有自动化、熟练人员、使用相同工具的 Agent 和人机协作。分别报告首次可用率、无人接管达标班次率、正确升级、误升级、漏升级和人工分钟。正常签批与额外接管分开计时。</p>
-<p>完整工单或整班是统计单位。相同工单换参数的变体留在同一组，按零件族、客户或场站划分留出集。暂停交互和按实际耗时运行的结果分开。不同岗位的原始业务损失不直接相加。</p>
+<h2 id="s4">如果参考答案错了呢？<a aria-label="链接至如果参考答案错了呢？" class="anchor" href="#s4">#</a></h2>
+<ol>
+<li>请另一位熟手独立做一遍。<a href="case-07.html">装车</a>有两种摆法都能按要求卸货，程序就该让两种都通过。</li>
+<li>故意只改错一处。把<a href="case-p.html">画册</a>里的一页换回旧稿，看看检查程序能不能指出哪页错了。</li>
+<li>改一条会影响决定的记录。比如<a href="case-w.html">仓库</a>已经派了人去取货，再派一次就错了。</li>
+<li>有人说无解，就请他拿出依据。比如把所有允许建设的站点都算上，信号仍然达不到要求。软件算到超时，只能说明它没来得及算完。</li>
+</ol>
+<p>只要发现参考答案有错、合格的做法被拒绝，或做决定时根本看不到必要信息，这份题就先查清原因，再决定要不要用。</p>
+<h2 id="s5">怎么看 AI 到底省没省时间？<a aria-label="链接至怎么看 AI 到底省没省时间？" class="anchor" href="#s5">#</a></h2>
+<p>让熟练员工、AI 和使用 AI 的员工分别做同一件事，给他们相同的资料、时间和权限。再看看只用现有软件能做到哪一步。</p>
+<p>一本画册算一份工作，一个班次也只算一次。分别记录交来的文件有多少能直接用，有多少班次无需别人接手就能完成。平常就要签字的时间、额外检查的时间、替 AI 返工的时间分开记。</p>
+<p>还要单看哪些事按规定必须找主管。该请示时请示、明明能做却交回去、自己出错才找人补救，三种情况分开统计。</p>
 </article><nav class="pager" aria-label="相邻页面"><a href="taxonomy.html"><small>← 上一篇</small><b>分类框架</b></a><a href="catalog.html"><small>下一篇 →</small><b>场景目录</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">从工作现场开始</a><a href="#s2">候选场景的六项指标</a><a href="#s3">真实性证据</a><a href="#s4">怎样检验答案</a><a href="#s5">评价独立接手能力</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">先找一张普通工单，再找一张退回来的</a><a href="#s2">用六个问题讨论取舍</a><a href="#s3">有哪些证据，能说明什么？</a><a href="#s4">如果参考答案错了呢？</a><a href="#s5">怎么看 AI 到底省没省时间？</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>

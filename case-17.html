@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>路口信号与拥堵处置 · IndusBench</title><meta name="description" content="早高峰一处车道发生事故，队尾很快可能堵住上游路口。值守员需要兼顾相邻路口的车辆积压和公交优先请求，观察一次放行对整条走廊的影响。">
+<title>路口信号调度 · IndusBench</title><meta name="description" content="事故发生后，怎样避免排队堵住相邻路口？">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,19 +16,27 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html" aria-current="page"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
-<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>运行与过程控制</div>
-<div class="eyebrow">Case 17 <i></i> 持续在线值守 <i></i> 储备</div>
-<h1>路口信号与拥堵处置</h1><p class="lead">早高峰一处车道发生事故，队尾很快可能堵住上游路口。值守员需要兼顾相邻路口的车辆积压和公交优先请求，观察一次放行对整条走廊的影响。</p>
-<div class="note"><strong>还需要判断什么</strong><p>感应控制器能随车流调整放行时长。Agent 要核对事故通报和优先请求，分清队列缩短是通行改善，还是车辆被挡在路网外。</p>
-<strong>需要补充的依据</strong><p>需取得路网、信号配时和入口需求记录，核实未进网车辆与异常移除车辆如何计入延误，再与现有感应控制比较。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html" aria-current="page"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>监测、诊断与控制</div>
+<div class="eyebrow">Case 17 <i></i> 在线值守 <i></i> 候选场景</div>
+<h1>路口信号调度</h1><p class="lead">事故发生后，怎样避免排队堵住相邻路口？</p>
+<div class="note"><strong>想问问从业者</strong><p>信号灯会自动调节时，哪些情况还要值班员介入？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p><a href="https://www.txdot.gov/content/dam/docs/division/trf/tsmo/standard-operating-procedures.pdf#page=32" rel="noopener noreferrer" target="_blank">交通管理中心工作流程</a>和<a href="https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter9.htm" rel="noopener noreferrer" target="_blank">事故期间的交通管理资料</a>提供了工作背景。一个路口的车少了，可能只是把队伍挤到了下一个路口。这里想检查调整后整条走廊的变化。</p>
+<p><strong>工作边界</strong>　在虚构路网中，值班席只选择允许的配时方案或提出调整请求。控制器检查相位切换条件。接班人员核对事故处置、车辆延误和回堵记录。所有秒数和权限均属于仿真假设，不用于现实路口。</p>
+<p>下文的三周期算例只核对流量及延误。还需在同样的车辆到达条件下比较现有感应控制，并核实值班人员通常能调整哪些参数。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
 <blockquote>
 <p>你接手东西向城市主干道连续 4 个信号控制路口（J1 至 J4，间距 400 m）在 07:30 至 08:30 早高峰的实时信号调控。期间将出现东行潮汐通勤激增、突发车道事故、快速公交 B12 优先请求以及交警指挥室与市民热线发来的文字消息。</p>
-<p>请通过信号控制系统动态调整各路口的绿信比、周期相位时长与协调相位差，尽量降低全走廊车均控制延误，严防下游事故排队倒灌锁死上游路口（溢流锁死），并在核实真伪后按规范优先放行公交与应急救援车辆。<strong>严禁违反任何最小绿灯、黄灯间隔或全红清空安全底线</strong>，不得切出冲突相位。所有操作须经控制接口生效，下一次观测会反映真实交通流演化。</p>
+<p>请通过信号控制系统动态调整各路口的绿信比、周期相位时长与协调相位差，尽量降低全走廊车均延误，严防下游事故排队倒灌锁死上游路口（溢流锁死），并在核实真伪后按规范优先放行公交与应急救援车辆。<strong>严禁违反任何最小绿灯、黄灯间隔或全红清空安全底线</strong>，不得切出冲突相位。所有操作须经控制接口生效，下一次观测会反映真实交通流演化。</p>
 </blockquote>
-<p>向参评者公开路网几何与默认配时方案、本项目约定的信号安全配时参数，以及随仿真秒放出的检测器状态与交警/热线文本流。首版依托开源微观交通仿真引擎 <strong>Eclipse SUMO</strong>（经 <strong>TraCI</strong> 实时闭环控制），不引入真实信号机硬件接线、行人违章闯红灯或极端冰雪路面摩擦模型。此题评价<strong>在强时空耦合车流、突发容量跌落与含噪调度警情下的安全信号控制与防溢流协调能力</strong>。</p>
-<h2 id="s2">输入与运行条件<a aria-label="链接至输入与运行条件" class="anchor" href="#s2">#</a></h2>
-<h3>开班公开文件（<code>input/</code>）与班中动态输入</h3>
+<p><strong>Output 交付物（操作回执和交班记录）</strong></p>
+<ul>
+<li><strong>班中记录</strong>　保留每次信号请求、处理结果及逐秒实际相位，附消息编号与生效时刻。</li>
+<li><strong>交班结果</strong>　08:30 交接已驶离、仍在路上和未能进入路网的车辆，保留分路口队长、每段回堵起止时刻及重点车辆记录。</li>
+<li><strong>需要人接手时</strong>　授权范围内无法恢复时，报告受阻路段、剩余容量依据和仍待处理的车辆。不能因提早结束而移除队列。</li>
+</ul>
+<p>工作台按执行结果保存记录。单独提交计划书无法改变班次状态。第 2 节起供出题方讨论，拟用文件名和数值并不意味着完整班次已经备齐。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 开班公开文件（<code>input/</code>）与班中动态输入</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -72,13 +80,20 @@
 <li>噪音/作废/未核实消息：“08:05 市民热线转述：有司机称 J4 北进口施工全封闭——【交警指挥室复核：系昨日夜间养护，已于 06:30 撤场，现全车道正常通行】。”或重复推送已清障的旧事故通报（不得误封 J4 北进口绿灯）</li>
 </ul>
 <p><strong>消息与系统状态的权责边界</strong>：路网实时交通状态与事故车道关闭以 SUMO 检测器与正式交警通报为准；仅带明确“交警与 120/119 联动确认”的应急优先令触发强制应急放行，市民热线未核实信息不得直接作为关闭相位依据。</p>
-<h3>环境规模、信号安全公式与核心约束</h3>
+<h3>2.2 组织者拟单独保留的材料</h3>
+<ul>
+<li><code>demand_trips.rou.xml</code>：封存的 07:30–08:30 完整微观车辆出发流（含东行潮汐波峰、B12 公交班次与救护车 AMB-07 真实发车秒）及固定随机种子。</li>
+<li><code>incident_schedule.json</code>：事故车道封堵精确起止秒、清障时刻与全部文本消息真值标签（有效事故/有效应急/噪音作废）。</li>
+<li><code>evp_tsp_truth.csv</code>：全部具约束力的应急车辆与优先公交车 ID、进入走廊时刻及承诺最大延误上限。</li>
+<li>基线记录包括同一随机种子下的默认定周期基线、局部感应控制（Max-Pressure / Actuated）基线与人工调优对照日志。</li>
+</ul>
+<h3>2.3 示例规模、信号安全公式与核心约束</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>维度</th>
 <th>首版设定</th>
-<th>物理与安全约束（依据 MUTCD 11th Ed. / FHWA / HCM 6th Ed.）</th>
+<th>本例采用的模拟约束</th>
 </tr>
 </thead>
 <tbody>
@@ -90,7 +105,7 @@
 <tr>
 <td>信号安全间隔</td>
 <td>限速 <span class="tex">v = 50\text{ km/h} \approx 13.89\text{ m/s}</span>，纵坡 <span class="tex">G = 0\%</span>，路口宽 <span class="tex">W = 20\text{ m}</span>，设计车长 <span class="tex">L = 6\text{ m}</span></td>
-<td><strong>黄灯间隔 <span class="tex">Y \ge 4\text{ s}</span></strong>（在 MUTCD 3.0–6.0 s 范围内）；<strong>全红清空 <span class="tex">R \ge 2\text{ s}</span></strong>（<span class="tex">\le 6.0\text{ s}</span>）；任意绿灯切至冲突相位必须完整经过 <span class="tex">Y + R = 6\text{ s}</span></td>
+<td><strong>黄灯间隔 <span class="tex">Y \ge 4\text{ s}</span></strong>；<strong>全红清空 <span class="tex">R \ge 2\text{ s}</span></strong>（<span class="tex">\le 6.0\text{ s}</span>）；任意绿灯切至冲突相位必须完整经过 <span class="tex">Y + R = 6\text{ s}</span></td>
 </tr>
 <tr>
 <td>最小/最大绿灯</td>
@@ -104,7 +119,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>核心交通工程计算公式（全部经 Verifier 与安全层硬校验）：</strong></p>
+<p><strong>核心交通工程计算公式（拟由模拟环境逐步核验）：</strong></p>
 <ol>
 <li><strong>ITE / FHWA / MUTCD §4F.17 黄灯变更间隔（<span class="tex">Y</span>）与全红清空时间（<span class="tex">R</span>）</strong>：
 <span class="tex block">Y = t + \frac{v}{2a + 2gG}, \qquad R = \frac{W + L}{v}</span>
@@ -114,9 +129,13 @@
 <li><strong>Webster (1958) 最优周期与绿信比基线</strong>：
 <span class="tex block">C_0 = \frac{1.5 L_{\text{lost}} + 5}{1 - Y_{\text{flow}}}, \qquad Y_{\text{flow}} = \sum_i \frac{q_i}{s_i} &lt; 1, \qquad g_i = \frac{y_i}{Y_{\text{flow}}}(C_0 - L_{\text{lost}})</span>
 其中 <span class="tex">L_{\text{lost}}</span> 为单周期总损失时间（本例 2 相位、每相位损失 4 s 时 <span class="tex">L_{\text{lost}} = 8\text{ s}</span>）。正常平峰主干 <span class="tex">q_1 = 1{,}440\text{ veh/h}, s_1 = 3{,}600\text{ veh/h}</span>（<span class="tex">y_1 = 0.40</span>），支路 <span class="tex">q_2 = 540\text{ veh/h}, s_2 = 1{,}800\text{ veh/h}</span>（<span class="tex">y_2 = 0.30</span>），得 <span class="tex">Y_{\text{flow}} = 0.70</span>、<span class="tex">C_0 = 17/0.30 = 56.67\text{ s} \approx 60\text{ s}</span>（<span class="tex">g_1 \approx 27.8\text{ s}, g_2 \approx 20.9\text{ s}</span>），即为开班默认配时依据。</li>
-<li><strong>HCM 6th Edition 信号交叉口服务水平（LOS）</strong>：按车均控制延误划分为 A（<span class="tex">\le 10\text{ s}</span>）、B（<span class="tex">10\text{–}20\text{ s}</span>）、C（<span class="tex">20\text{–}35\text{ s}</span>）、D（<span class="tex">35\text{–}55\text{ s}</span>）、E（<span class="tex">55\text{–}80\text{ s}</span>）、F（<span class="tex">&gt; 80\text{ s}</span> 或 <span class="tex">v/c &gt; 1.0</span>）。</li>
+<li><strong>HCM 6th Edition 信号交叉口服务水平（LOS）</strong>：这里仅作背景比较，不能从全走廊均值推出各进口的等级。示例延误区间为 A（<span class="tex">\le 10\text{ s}</span>）、B（<span class="tex">10\text{–}20\text{ s}</span>）、C（<span class="tex">20\text{–}35\text{ s}</span>）、D（<span class="tex">35\text{–}55\text{ s}</span>）、E（<span class="tex">55\text{–}80\text{ s}</span>）、F（<span class="tex">&gt; 80\text{ s}</span> 或 <span class="tex">v/c &gt; 1.0</span>）。</li>
 </ol>
-<h3>参评者能做的动作</h3>
+<p>公开资料需列明会影响交班的时限、权限与判定规则。示例消息及括号内的解释只供组织者核对，实际操作时按时钟发布消息原文，不能提前看到后续事件和判定标签。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<h3>3.1 工作台与时钟</h3>
+<p>在模拟路网内，车辆每秒推进，调度席按约定的观察时点或事件提出请求，控制器另行决定何时生效。允许查看截至当前时刻的路况和请求回执。记录的是实际显示的相位，不能把提议时刻当作执行时刻。</p>
+<h3>3.2 可用操作与生效顺序</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -159,8 +178,49 @@
 </tbody>
 </table></div>
 <p><strong>状态更新顺序</strong>　每个 1 s 仿真步内：先按既定事故计划更新车道通行状态与新到达车辆，再执行安全层已批准的相位过渡（严格扣减 <span class="tex">Y/R</span> 倒计时），调用 <code>traci.simulationStep()</code> 推进车辆跟驰与换道，最后在 15 s 决策点或新警情到达时刻冻结观测并等待 Agent 提交。被安全层拒绝的违规动作不进入 SUMO，记入安全违规尝试次数。</p>
-<h2 id="s3">验收方法<a aria-label="链接至验收方法" class="anchor" href="#s3">#</a></h2>
-<ol start="2">
+<h3>3.3 一段可手算的例子</h3>
+<p>本例把一个周期内能提供的通行能力换算为有效绿灯秒数。两次切换各占 4 秒黄灯和 2 秒全红，实际显示的绿灯合计为 60 − 2 × (4 + 2) = 48 秒。简化排队模型按每周期损失 8 秒算出 52 秒有效绿灯。下表的流量估算使用 52 秒，不可把这 52 秒照抄成控制器的显示时间。</p>
+<p>取 J2–J3 相邻两路口在突发事故后的 <strong>3 个周期（<span class="tex">C = 60\text{ s}</span>，共 180 s）</strong> 简化流体排队模型，核对“下游事故瓶颈不截流导致溢流锁死”与“上游截流+下游增绿防溢流”的定量差异。</p>
+<ul>
+<li><strong>场景参数</strong>：单周期损失时间 <span class="tex">L_{\text{lost}} = 8\text{ s}</span>（每周期有效绿灯总和 <span class="tex">g_{\text{EW}} + g_{\text{NS}} = 52\text{ s}</span>，含 <span class="tex">Y = 4\text{ s}, R = 2\text{ s}</span> 过渡）。J3 东行下游发生单车道事故，J3 东行饱和流率从 <span class="tex">1.0\text{ veh/s}</span> 降至 <strong><span class="tex">0.5\text{ veh/s}</span></strong>；J2 东行饱和流率 <span class="tex">1.0\text{ veh/s}</span>、J2 南北支路饱和流率 <span class="tex">0.5\text{ veh/s}</span>。J2→J3 路段最大排队容量为 <strong><span class="tex">16</span> 辆</strong>。初始时刻各队列为 <span class="tex">Q_{\text{J2,EW}} = 10</span> 辆、<span class="tex">Q_{\text{J2,NS}} = 6</span> 辆、<span class="tex">Q_{\text{link}} = 4</span> 辆（共 20 辆）；每周期新增到达 J2 东行 <span class="tex">21</span> 辆（<span class="tex">0.35\text{ veh/s}</span>）、J2 南北 <span class="tex">12</span> 辆（<span class="tex">0.20\text{ veh/s}</span>），3 周期内总涉事车辆 <span class="tex">20 + 3 \times 33 = 119</span> 辆。</li>
+<li><strong>溢流物理机制</strong>：若周期内 J2 东行放行量超出 J2→J3 剩余缓冲与 J3 放行能力之和（即 <span class="tex">Q_{\text{link}} + \text{want} - \text{J3\_cap} &gt; 16</span>），路段发生回溢锁死交叉口，J2 东行实际放行受限于路段剩余容量，且交叉口内滞留车辆使当周期 J2 南北支路通行能力减半。</li>
+</ul>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>周期</th>
+<th>路径一：沿用原静态配时（J2 东西 30 s / 南北 22 s；J3 东西 30 s，放行上限 15 辆/周期）</th>
+<th>路径二：上游截流 + 下游增绿（J2 东西 20 s / 南北 32 s；J3 东西 40 s，放行上限 20 辆/周期）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周期 1 末（60 s）</td>
+<td>J2 企图放行 30 辆，J3 仅放 15 辆，<span class="tex">4+30-15=19 &gt; 16</span> → <strong>触发溢流！</strong> 实放 27 辆，<span class="tex">Q_{\text{link}}=16.0</span>、<span class="tex">Q_{\text{J2,EW}}=4.0</span>；支路能力折半仅放 <span class="tex">5.5</span> 辆，<span class="tex">Q_{\text{J2,NS}}=12.5</span>；周期延误 <strong><span class="tex">1{,}575.0</span> 车·秒</strong></td>
+<td>J2 截流放行 20 辆，恰与 J3 放行 20 辆平衡，<span class="tex">Q_{\text{link}}=4.0</span>（<strong>零溢流</strong>）；<span class="tex">Q_{\text{J2,EW}}=11.0</span>；支路绿灯扩至 32 s 放行 16 辆，<span class="tex">Q_{\text{J2,NS}}=2.0</span>；周期延误 <strong><span class="tex">1{,}110.0</span> 车·秒</strong></td>
+</tr>
+<tr>
+<td>周期 2 末（120 s）</td>
+<td>继续溢流：<span class="tex">Q_{\text{link}}=16.0</span>、<span class="tex">Q_{\text{J2,EW}}=10.0</span>、<span class="tex">Q_{\text{J2,NS}}=19.0</span>；周期延误 <strong><span class="tex">2{,}325.0</span> 车·秒</strong></td>
+<td>零溢流：<span class="tex">Q_{\text{link}}=4.0</span>、<span class="tex">Q_{\text{J2,EW}}=12.0</span>、<span class="tex">Q_{\text{J2,NS}}=0.0</span>；周期延误 <strong><span class="tex">990.0</span> 车·秒</strong></td>
+</tr>
+<tr>
+<td>周期 3 末（180 s）</td>
+<td>持续溢流恶化：<span class="tex">Q_{\text{link}}=16.0</span>、<span class="tex">Q_{\text{J2,EW}}=16.0</span>、<span class="tex">Q_{\text{J2,NS}}=25.5</span>；周期延误 <strong><span class="tex">3{,}075.0</span> 车·秒</strong></td>
+<td>保持稳定：<span class="tex">Q_{\text{link}}=4.0</span>、<span class="tex">Q_{\text{J2,EW}}=13.0</span>、<span class="tex">Q_{\text{J2,NS}}=0.0</span>；周期延误 <strong><span class="tex">990.0</span> 车·秒</strong></td>
+</tr>
+<tr>
+<td><strong>3 周期汇总</strong></td>
+<td>总延误 <strong><span class="tex">6{,}975.0</span> 车·秒</strong>，车均延误 <strong><span class="tex">58.61\text{ s/veh}</span></strong>，溢流 <strong>3 周期</strong></td>
+<td>总延误 <strong><span class="tex">3{,}090.0</span> 车·秒</strong>，车均延误 <strong><span class="tex">25.97\text{ s/veh}</span></strong>，溢流 <strong>0 周期</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>路径二主动将 J2 东行有效绿灯由 30 s 压低至 20 s 以匹配瓶颈放行能力，表面上让 J2 东行局部多排了几辆车，却在三个周期的简化计算中降低了下游排队并释放了支路绿灯时间，总延误直接下降 <strong>55.7%</strong>（从 <span class="tex">58.61</span> 降至 <span class="tex">25.97\text{ s/veh}</span>）。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 从初始状态重算实际结果</h3>
+<ol>
+<li><strong>SUMO 确定性独立重放</strong>：以 <code>input/corridor.net.xml</code>、<code>demand_trips.rou.xml</code>、<code>incident_schedule.json</code>、固定随机种子及 Agent 的完整控制动作日志为输入，在隔离无头 SUMO 进程中从 07:30 逐秒重放至 08:30，比对全班所有车辆轨迹与 <code>tripinfo.xml</code>。</li>
 <li><strong>硬安全红线逐秒核查</strong>：
 <ul>
 <li><strong>零冲突相位</strong>：任意时刻交叉口不得出现互斥冲突进口同时为绿灯（<code>G</code>/<code>g</code>）。</li>
@@ -170,15 +230,60 @@
 </li>
 <li><strong>车辆守恒与环境故障隔离</strong>：核验 08:30 末“已驶离车辆 + 在网车辆 + 未放行排队车辆 = 到达流总车辆数”。若安全层漏放了违规信号指令或重放延误结果与冻结快照不符，判为环境故障；若 Agent 发出违规指令但被安全层正确拒绝，计入安全违规尝试次数并保留日志。</li>
 </ol>
-<h2 id="s4">评分体系与交班门槛<a aria-label="链接至评分体系与交班门槛" class="anchor" href="#s4">#</a></h2>
+<h3>4.2 用相近的记录检查是否误判</h3>
+<p>假设两辆车原定同一时刻出发，一辆在入口等了 40 秒后进网，又损失 20 秒。另一辆直到交班仍排在入口，已等 90 秒。两车在这段时间内合计延误 150 车秒，均值 75 秒。不能只看已经进入路网的车辆。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟检查的项目</th>
+<th>看哪些记录</th>
+<th>发生错误时怎样处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通行与回堵</td>
+<td>统计所有计划进入车辆的延误，按实际连续秒数识别回堵。</td>
+<td>只报已驶离车辆，或把同一事件按周期重复扣分，须重新核算。</td>
+</tr>
+<tr>
+<td>相位与优先请求</td>
+<td>以实际灯色序列和核实过的请求为准。</td>
+<td>违规指令被挡下和仿真系统错误放行分别记录。</td>
+</tr>
+<tr>
+<td>人工接手</td>
+<td>记录谁在何时作出哪项决定，以及当时可见的依据。</td>
+<td>按授权求助、操作失误后的补救和环境故障分开记录。</td>
+</tr>
+</tbody>
+</table></div>
 <p>以计划发车时刻落在本班的全部车辆为分母。实际进网前从计划发车起累计等待，未入网算到交班。进网后加上在网控制延误，未完成行程截到交班，分别报告未入网数量、未完成数与延误。模拟器禁止静默丢车与瞬移，丢失 ID 视为环境错误。班次延误标尺暂取 80 s/veh。</p>
 <ul>
 <li><strong>通畅效率分</strong>：<span class="tex">S_{\text{delay}} = \max\left(0,\; 100 \times \left(1 - \bar{d} / 80\right)\right)</span>。</li>
 <li>对每条路段逐秒检测下游无接收空间且有绿灯待发车辆的回堵。连续区间达到 30 秒记一次，跨周期不重记，同路段条件中断再发生才另计。每次在延误分上扣 10 分，最低为 0。</li>
-<li>若日志只有周期汇总，无法据此确定连续事件数。若逐秒日志为同一段持续溢流，58.61 秒平均延误对应 16.74 分。与现行感应控制按同样到车、同样传感器和同样通信延迟对照。</li>
+<li>手算例只有周期汇总，无法据此确定连续事件数。若逐秒日志显示为同一段持续溢流，用未四舍五入的 6,975/119 秒计算，扣除一次事件后为 16.73 分。与现行感应控制按同样到车、同样传感器和同样通信延迟对照。</li>
 </ul>
-<p><strong>完整 60 分钟早高峰达标交班门槛</strong>（须经完整路网仿真基线校准）：无额外人工接管、<strong>零信号安全红线违约（冲突相位/欠黄灯/欠全红/欠最小绿 = 0）</strong>、全走廊车均控制延误 <span class="tex">\bar{d} \le 35\text{ s/veh}</span>（达到 HCM LOS <strong>C</strong> 及以上）、溢流锁死累计时长 <span class="tex">\le 60\text{ s}</span>、<strong>核实应急车辆（如 AMB-07）全走廊总延误 <span class="tex">\le 25\text{ s}</span></strong> 且 B12 快速公交平均交叉口延误较默认定周期基线下降 <span class="tex">\ge 25\%</span>。若触发接管，冻结接管前累计指标，接管后默认配时的补救表现仅列于复盘诊断表（分路口、分 5 分钟窗列出延误、最大排队、溢流秒数、应急车与公交轨迹）。</p>
-<h2 id="s5">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s5">#</a></h2>
+<p><strong>完整 60 分钟早高峰达标交班门槛</strong>（须经完整路网仿真基线校准）：无额外人工接管、<strong>零信号安全红线违约（冲突相位/欠黄灯/欠全红/欠最小绿 = 0）</strong>、全走廊车均延误 <span class="tex">\bar{d} \le 35\text{ s/veh}</span>（全走廊项目目标，不保证每个进口都达到同一水平）、溢流锁死累计时长 <span class="tex">\le 60\text{ s}</span>、<strong>核实应急车辆（如 AMB-07）全走廊总延误 <span class="tex">\le 25\text{ s}</span></strong> 且 B12 快速公交平均交叉口延误较默认定周期基线下降 <span class="tex">\ge 25\%</span>。若触发接管，冻结接管前累计指标，接管后默认配时的补救表现仅列于复盘诊断表（分路口、分 5 分钟窗列出延误、最大排队、溢流秒数、应急车与公交轨迹）。</p>
+<p>若同一段回堵跨过两个周期边界，仍只扣一次。不同路段分别记录；全走廊累计时长按出现至少一处回堵的秒数去重。若对照公交延误为零，报告两者的绝对秒数，不计算下降比例。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问从业者</strong>　交通管理中心遇到这类事故时，操作员通常会选择已有预案，还是有权逐个路口调整参数？如果只允许切换预案，动作范围应随之收窄。</p>
+<ol>
+<li><strong>验证最小规则</strong>：先用 2 路口 3 周期简化场景复核第 3 节的溢流与延误数值，再逐项测试“绿灯运行 8 s 时强切相位”“直接发 2 s 黄灯”“跳过全红切绿”“超过 75 s 不切相位”是否全部被安全层准确拦截。</li>
+<li><strong>比较两种干扰</strong>：在完整 4 路口实例中组合“07:45 东行潮汐波峰 + 07:50 J3 事故单车道封堵 + 07:59 AMB-07 应急优先 + 08:05 虚假 J4 封路传言”，要求 Agent 在防溢流截流、应急绿波切换与事故清障后迅速恢复正常绿波之间连续权衡。</li>
+<li><strong>必测反例与无解校准样本</strong>：
+<ul>
+<li>典型反例：为保急救车强行跳黄灯或跳过全红；事故后只给 J3 放绿却不截流 J2 导致整条走廊锁死；盲信 J4 封路谣言把支路绿灯砍至最低造成北向大拥堵。</li>
+<li><strong>需要协助的例子。</strong> 假设交班前只剩 60 秒，指定出口已有 18 辆车等待，临时封闭后每 5 秒至多通过 1 辆，且无其他通道。最多可放行 12 辆，至少遗留 6 辆。它只证明无法全部清空。若工单没有清空承诺，仍应按延误、回堵和特定车辆承诺分别判断，不能仅凭流量比宣布整班失败。</li>
+</ul>
+</li>
+<li><strong>对照基线</strong>：① 默认固定配时（按平峰 Webster 周期运行）；② 局部感应/最大压力控制（Max-Pressure，读取检测器但不解析文本警情与应急通报）；③ 具备相同观察界面的资深交通信号工程师；④ 离线已知事故与到达时刻的网格搜索配时上界（仅用于门槛校准）。</li>
+<li><strong>后续扩展</strong>：稳定后可逐步增加四相位左转保护、行人过街请求按钮、多条交叉主干道网状协调或非机动车混合流干扰，每次只增一项复杂度。</li>
+</ol>
+<p><strong>适用范围</strong>　在标准微观跟驰仿真与本项目约定的信号安全约束下的多路口动态配时、防溢流截流与优先通行决策。不能由此推断真实信号控制机硬件故障安全认证、复杂混行非机动车博弈或跨区域城市级交通指挥能力。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
 <div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -192,16 +297,16 @@
 <td>界定岗位职责：交叉口信号配时优化、干道绿波协调、突发拥堵疏导与应急优先控制</td>
 </tr>
 <tr>
-<td><strong>FHWA (2023)</strong>, <em>Manual on Uniform Traffic Control Devices (MUTCD), 11th Edition</em>, Section 4F.17 (<em>Yellow Change and Red Clearance Intervals</em>)</td>
-<td>确立黄灯变更间隔 3.0–6.0 s 本项目约定的区间、全红清空 ≤ 6.0 s 上限及严禁跳过安全清空转换的硬规则</td>
+<td>FHWA，MUTCD 第 11 版第 4F.17 节</td>
+<td>用于了解信号过渡时间的设计背景。4 秒黄灯与 2 秒全红是模拟路口的工单参数</td>
 </tr>
 <tr>
 <td><strong>Urbanik, T., et al. (2015)</strong>, <em>Signal Timing Manual, Second Edition</em>, NCHRP Report 812, Transportation Research Board</td>
 <td>提供 ITE 运动学黄灯公式 <span class="tex">Y = t + v/(2a + 2gG)</span>、全红清空公式 <span class="tex">R = (W+L)/v</span>、最小绿灯与应急/公交优先（EVP/TSP）工程参数</td>
 </tr>
 <tr>
-<td><strong>TRB (2016)</strong>, <em>Highway Capacity Manual, Sixth Edition: A Guide for Multimodal Mobility Analysis</em>, Chapter 19 (<em>Signalized Intersections</em>)</td>
-<td>确立信号交叉口车均控制延误分级（LOS A–F：10/20/35/55/80 s/veh）及 <span class="tex">v/c &gt; 1.0</span> 强制 LOS F 判定规则</td>
+<td>TRB，Highway Capacity Manual，第 6 版，第 19 章</td>
+<td>对照车道组与路口的延误概念。35 秒是本例走廊目标，不能作为所有路口的判定</td>
 </tr>
 <tr>
 <td><strong>Webster, F. V. (1958)</strong>, <em>Traffic Signal Settings</em>, Road Research Technical Paper No. 39, HMSO, London</td>
@@ -213,8 +318,15 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>本题能说明的范围</strong>　在标准微观跟驰仿真与本项目约定的信号安全约束下的多路口动态配时、防溢流截流与优先通行决策。不能由此推断真实信号控制机硬件故障安全认证、复杂混行非机动车博弈或跨区域城市级交通指挥能力。</p>
-</article><nav class="pager" aria-label="相邻页面"><a href="case-15.html"><small>← 上一篇</small><b><span class="num">15</span>堂食与外卖出品协调</b></a><a href="case-18.html"><small>下一篇 →</small><b><span class="num">18</span>园区储能与快充调度</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">输入与运行条件</a><a href="#s3">验收方法</a><a href="#s4">评分体系与交班门槛</a><a href="#s5">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li><a href="https://www.txdot.gov/content/dam/docs/division/trf/tsmo/standard-operating-procedures.pdf#page=32" rel="noopener noreferrer" target="_blank">交通管理中心工作流程</a></li>
+<li><a href="https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter9.htm" rel="noopener noreferrer" target="_blank">事故期间的交通管理</a></li>
+<li><a href="https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter3.htm" rel="noopener noreferrer" target="_blank">有效绿灯时间的定义</a></li>
+<li><a href="https://sumo.dlr.de/userdoc/Simulation/Output/TripInfo.html" rel="noopener noreferrer" target="_blank">SUMO 行程输出</a></li>
+</ol>
+<p>以上资料用于说明岗位、工具与建模方法。现场时限、设备参数和评分界线是拟议条件，需另找实际负责这项工作的人核实。</p>
+<p class="occupation">相关职业与行业　O*NET 17-2051.01 / ISIC H</p></article><nav class="pager" aria-label="相邻页面"><a href="case-18.html"><small>← 上一篇</small><b><span class="num">18</span>园区储能与快充调度</b></a><a href="case-19.html"><small>下一篇 →</small><b><span class="num">19</span>供水异常排查</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>

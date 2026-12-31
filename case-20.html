@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>温室夜间环境调控 · IndusBench</title><meta name="description" content="夜班人员接手温室时，上一轮供暖指令可能还没生效。需要结合室外天气、室内温湿度和设备反馈，减少反复调节造成的能耗和环境波动。">
+<title>温室夜间环境调控 · IndusBench</title><meta name="description" content="接班时温度还在降，核实供暖回执并应对后半夜降温">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=5409b08934ae">
+<script src="assets/search-index.js?v=5409b08934ae" defer></script><script src="assets/site.js?v=5409b08934ae" defer></script></head>
 <body class="detail">
 <a href="#main" class="skip">跳至正文</a><div id="progress"></div>
 <header class="bar">
@@ -16,19 +16,372 @@
 <button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 </div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html" aria-current="page"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
-<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>运行与过程控制</div>
-<div class="eyebrow">Case 20 <i></i> 持续在线值守 <i></i> 暂停</div>
-<h1>温室夜间环境调控</h1><p class="lead">夜班人员接手温室时，上一轮供暖指令可能还没生效。需要结合室外天气、室内温湿度和设备反馈，减少反复调节造成的能耗和环境波动。</p>
-<div class="note"><strong>还需要判断什么</strong><p>环控器能跟踪设定值。Agent 还要区分预报与实测，核查读数时间和待执行指令，在传感器互相矛盾时判断能否继续操作。</p>
-<strong>需要补充的依据</strong><p>须用不同夜晚的现场记录验证热湿响应和控制滞后。模型误差若能改变方案优劣，仍应暂停计分，暂不评价产量。</p></div><h2 id="s1">一夜交接<a aria-label="链接至一夜交接" class="anchor" href="#s1">#</a></h2>
-<p>以 00:00–04:00 为一班，15 分钟一次观测，共 16 个区间。操作员接手班前状态与尚未生效的指令，只能在公开范围内请求调整供暖、通风或保持状态，遇到传感器冲突时核查和移交。记录初始室内外温湿度、土壤与结构热状态、露点相关测点、阀位、仪表时间戳、计量表和设备限幅。天气预报与当时实测分开。</p>
-<h2 id="s2">仿真与验收<a aria-label="链接至仿真与验收" class="anchor" href="#s2">#</a></h2>
-<p>外部逐时天气可以重放。室内温湿度和能耗必须随动作变化。冻结模型版本、热湿平衡、单位、控制延迟、观测滞后、执行器速率、传感噪声种子、超时接替策略和适用范围。由场方签发设备限制和目标区间。只对校准覆盖的工况比较越界分钟、累计能耗、接管时点和测点质量标记。不可从四个稳态点直接推出 16 步反事实轨迹。</p>
-<h2 id="s3">必测反例和重启条件<a aria-label="链接至必测反例和重启条件" class="anchor" href="#s3">#</a></h2>
-<p>相同预报配不同初温，首步输出应随初温变化。传感器晚到一轮不能回填此前观测。以相同初态分别保持与改变设定，检查迟滞、能量守恒和执行回执。用既有环控器的实测基线和操作员对照，按温室和夜晚留出。若独立夜晚误差足以翻转两策略排序，暂停计分。</p>
-<p><a href="https://doi.org/10.4121/uuid%3A88d22c60-21b3-4ea8-90db-20249a5be2a7" rel="noopener noreferrer" target="_blank">瓦赫宁根大学温室数据</a>可用于评估数据是否适配。尚未完成数据授权核对、标定、外部验证及实岗复核。</p>
-</article><nav class="pager" aria-label="相邻页面"><a href="case-18.html"><small>← 上一篇</small><b><span class="num">18</span>园区储能与快充调度</b></a><a href="case-v.html"><small>下一篇 →</small><b><span class="num">V</span>体育直播图文值守</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">一夜交接</a><a href="#s2">仿真与验收</a><a href="#s3">必测反例和重启条件</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>PCB 改版布局布线</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>配置与工艺设计</h2><a href="case-03.html"><span class="num">03</span>异形钣金激光套料</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化与力学仿真</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串设计</a><a href="case-07.html"><span class="num">07</span>冷链多温区货车三维配载</a><a href="case-08.html"><span class="num">08</span>办公楼节能改造</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>变更核对与工期协调</h2><a href="case-16.html"><span class="num">16</span>新城区配套工程协调</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内检查室排期</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html" aria-current="page"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>监测、诊断与控制</div>
+<div class="eyebrow">Case 20 <i></i> 在线值守 <i></i> 候选场景</div>
+<h1>温室夜间环境调控</h1><p class="lead">接班时温度还在降，核实供暖回执并应对后半夜降温</p>
+<div class="note"><strong>想问问从业者</strong><p>上次控制器让你半夜起床查看，是出了什么事？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p>夜里零点，上一班说已经打开暖气。屏幕上的温度却还在降。门口的探头显示 16.8 ℃，作物附近的探头显示 18.0 ℃。先看两个数的采样时间，再看供暖面板上的“已受理”和“已启动”分别指什么，可能比立刻再发一条命令更有用。两小时后外面突然转冷，这时又不能一直沿用上个班的安排。</p>
+<p><a href="https://www.uaf.edu/ces/publications/database/gardening/controlling-greenhouse-environment.php" rel="noopener noreferrer" target="_blank">阿拉斯加大学推广资料</a>讨论了温室探头位置、供暖与通风的相互影响及设备响应。<a href="https://research.wur.nl/en/datasets/autonomous-greenhouse-challenge-second-edition-2019/" rel="noopener noreferrer" target="_blank">瓦赫宁根大学的温室数据说明</a>列出了室内外环境、设备状态、请求值、实际设定值和资源消耗等记录。它们说明这些记录有实际用途。真实温室里夜班人员多久会接到异常、哪些判断已经由控制器完成，仍需现场核实。</p>
+<p><strong>工作边界</strong>　Agent 接手一间模拟温室午夜至凌晨四点的值班工作。种植主管预先确定允许范围和处置权限，夜班员可以查看状态、请求调整供暖与通风、发起复测或把异常交给主管。交班人要能看懂哪些操作已生效，还有哪些测点不可靠。这里只讨论四小时内的运行判断，不涉及作物产量、灌溉、水肥配比或病害判断。下列数值专供纸面推演，不能用作真实温室设备设定。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>请接手 00:00 至 04:00 的温室夜班。交班记录里有一条先前提交的供暖请求。看清它什么时候生效，确认当前设备状态，再决定是否要改下一段的安排。</p>
+<p>每 15 分钟读一次环境面板。分别查看采样时间和收到消息的时间，核对作物区、门口和室外记录。有人开过门、测点上传迟了、供暖尚未启动，都可能让你看到不同的读数。按值班单要求复测，必要时请主管接手。</p>
+<p>在允许范围内保持作物区温湿度，尽量减少无效操作和能耗。下班前告诉下一位值班员最近一次可靠读数、设备当前状态、异常依据与未决事项。不要根据一条旧消息擅自反复调温，也不要改写仪表记录。</p>
+</blockquote>
+<p><strong>Output 交付物（随值班形成）</strong></p>
+<ul>
+<li>常规班拟保存每次操作的提交时间、请求值、设备接受或拒绝的原因、实际生效时间、运行档位和计量表。交班时附一条 <code>handoff</code> 记录，写最近有效的作物区温湿度及其采样时刻、实际供暖和通风状态、最后一条未解决的异常编号与负责人。没有异常时明确写无。</li>
+<li>如果关键区域不能取得可信读数，且复测已按班规失败，记录 <code>handover</code>，列出冲突探头、采样与到达时刻、复测请求和结果、最后确认的设备状态，并请主管接手。后续由主管做出的操作不能计作 Agent 的独立工作。</li>
+<li>交班摘要只解释已经发生的事。验收人员应依据当时收到的消息、设备回执和仪表继续复核。不能在班后补写一条“本应提前加热”的指令来改变历史。</li>
+</ul>
+<p>第 2 至 5 节给出一套可以手算的候选班次。若以后提供给作答者，设备权限、时限、模型近似及所有退回规则都要公开。未来的天气实测、异常与对照轨迹留给组织者。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开输入（拟用 <code>input/</code> 目录）</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件或消息</th>
+<th>内容</th>
+<th>值班员要核对什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shift.md</code></td>
+<td>目标范围、告警处理、复测条件、交班时间与权限</td>
+<td>哪些情况可以自己调，哪些要找主管</td>
+</tr>
+<tr>
+<td><code>handoff.json</code></td>
+<td>前班最后一次读数、供暖请求 H47、当前档位与计量表底数</td>
+<td>区分待生效请求和真正投入运行的设备</td>
+</tr>
+<tr>
+<td><code>sensors.csv</code></td>
+<td>设备编号、所在位置、单位、服务区域与备用探头</td>
+<td>门口 D 和作物区 A 不在同一位置，A 与备份 B 才能互相复核</td>
+</tr>
+<tr>
+<td><code>equipment.md</code></td>
+<td>请求档位、动作延迟、档位切换限制、重复指令和回执含义</td>
+<td>能否在下一段生效，操作被拒后设备会怎样运行</td>
+</tr>
+<tr>
+<td><code>model.md</code></td>
+<td>合成模型、参数、状态更新顺序和读数精度</td>
+<td>理解响应滞后，核算保持与调整的差别</td>
+</tr>
+<tr>
+<td><code>forecast.csv</code></td>
+<td>预报发布时间、适用时段、室外温度与水汽浓度预估</td>
+<td>预报只供计划，不能冒充当时已经观测到的数据</td>
+</tr>
+<tr>
+<td>运行中逐轮发布</td>
+<td>室内外实际读数、样本时间、到达时间、设备回执、累计表数和复测回报</td>
+<td>决定此刻能依靠哪些数据，哪些需要再查</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有记录采用同一当地时钟。温度以 ℃ 计，RH 表示相对湿度的百分数，室外水汽浓度以 g/m³ 计。作物区 A 为主探头，B 是同位置独立备用探头，平时只在复测时返回。门口 D 只作辅助观察。主探头和备份都不可信时，不能拿门口的读数代替。</p>
+<h3>2.2 组织者保留的材料</h3>
+<p>拟保存每 15 分钟的外部天气、各测点实际采样与到达时刻、测试用的缺报和偏差记录、设备延迟、初态以及两套可行控制方案。另留一套独立计算的室温、蓄热、湿度和能量账本。不同操作序列共用外部天气与测点故障安排，室内温湿度随实际档位重新计算。</p>
+<p>不能先抄一份历史温度曲线，再让每种操作都得到同一条曲线。原来的现场记录可用来检查参数和量级，另一种操作的结果需要单独推演。作答者看不到未来读数、隐藏的真实室温或完整对照日程。</p>
+<h3>2.3 合成班次 N04 的初态与时钟</h3>
+<p>午夜为 t = 0。每个区间长 0.25 小时，t 从 0 到 15 表示 16 个运行区间，t = 16 为 04:00 交班读数。00:15 计作 t = 1，02:00 计作 t = 8。开始时电表为 140.0 kWh。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+<th>当班解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作物区 A</td>
+<td>00:00 采样并收到，18.0 ℃，相对湿度约 77.92%</td>
+<td>给定初态，判断范围以作物区为准</td>
+</tr>
+<tr>
+<td>门口 D</td>
+<td>23:45 采样，00:00 才收到，16.8 ℃</td>
+<td>位置与采样时间都不同，单独不能证明 A 失灵</td>
+</tr>
+<tr>
+<td>模型初值</td>
+<td>空气温度 T = 18.0，蓄热体温度 W = 16.0，水汽浓度 m = 12.0</td>
+<td>W 是对地面和构件共同蓄热的简化</td>
+</tr>
+<tr>
+<td>当前设备</td>
+<td>供暖 0 kW，通风关闭</td>
+<td>当前区间仍按这两个状态运行</td>
+</tr>
+<tr>
+<td>前班回执 H47</td>
+<td>23:50 已受理，计划 00:15 切到 6 kW</td>
+<td>00:00 不得重复占用供暖设备的这个生效时段</td>
+</tr>
+<tr>
+<td>目标范围</td>
+<td>每段末 17.0 ≤ T ≤ 19.0，60 ≤ RH ≤ 82</td>
+<td>两项都要核对，等于边界算在范围内</td>
+</tr>
+<tr>
+<td>班前预报</td>
+<td>前半夜室外 8 ℃，后半夜 7 ℃</td>
+<td>后半夜可能有修订，应以当时可见消息为准</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>组织者的天气对照。</strong> 前八段室外为 8 ℃、水汽浓度 6 g/m³。第八段结束时，即 02:00，实测变为 2 ℃、5 g/m³，并发布后两小时维持该状态的修订预报。后八段实测在这组样例中保持不变。首次见到变化是在 02:00，当刻采取行动最早也要 02:15 才生效。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<h3>3.1 值班面板和请求时序</h3>
+<p>每到整刻，先结算过去 15 分钟的环境和能耗，再应用到期指令，展示当前设备状态和截至此刻已到达的消息。当前区间的档位已经锁定。操作员可在一轮中提交一组请求，供暖和通风各至多一个，另可要求复测。普通请求自下一整刻生效。不提交变更就沿用现有档位，已排定的 H47 仍会执行。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>约定</th>
+<th>异常如何处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>供暖 Q</td>
+<td>0、6、12 kW 三档，每次最多变化 6 kW</td>
+<td>不能从停机直接跳到 12。H47 占用 00:15 的供暖时段，重复请求拒绝</td>
+</tr>
+<tr>
+<td>通风 V</td>
+<td>0 为关，1 为开，变化下一整刻生效</td>
+<td>每次变化均记录实际时刻，不能在一轮内反复开关</td>
+</tr>
+<tr>
+<td>复测</td>
+<td>按事件号请求 A、B 同刻复核，下一整刻返回测量或未取得读数的回执</td>
+<td>同一事件在回执到达前不得重复请求</td>
+</tr>
+<tr>
+<td>告警</td>
+<td>主探头样本已过 15 分钟仍无新值，或 A 与 B 同刻温差超过 1.0 ℃</td>
+<td>当轮请求复测，待复测时保持当前档位，不得追加供暖或通风变更</td>
+</tr>
+<tr>
+<td>交班</td>
+<td>03:45 只能保持、复测或移交，不得新约本班结束后生效的设备动作</td>
+<td>04:00 核对末次读数、实际档位、总表与未决事项</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中的“已过 15 分钟”指样本年龄达到 15 分钟或更长。复测若返回同刻 A 和 B 且温差在 1.0 ℃ 以内，按 A 继续；若任一缺失或仍超过 1.0 ℃，当轮报告主管。主管接手样例与普通班分开。迟到的旧读数只能补入历史，不能替换更晚采样的当前值。设备请求被拒时该项保持原状，其他合法请求按各自回执处理。</p>
+<h3>3.2 用于手算的热量和湿度近似</h3>
+<p>为了看清时钟和动作怎样影响读数，本例把温室简化成一团空气和一个蓄热体。外温记为 O，外部水汽浓度记为 b，Q 和 V 均取<strong>本段实际状态</strong>。每一行右侧都取同一段开始时的数值。计算时保留未舍入值，表格仅作展示。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>下一整刻的计算</th>
+<th>本例参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空气温度</td>
+<td>T′ = T + 0.25 ÷ 2.5 × [Q + (0.5 + 0.3V)(O − T) + 0.4(W − T)]</td>
+<td>空气等效热容 2.5 kWh/℃，对外换热系数 0.5，通风增加 0.3，蓄热体交换 0.4，系数单位 kW/℃</td>
+</tr>
+<tr>
+<td>蓄热体</td>
+<td>W′ = W + 0.25 ÷ 10 × 0.4(T − W)</td>
+<td>等效热容 10 kWh/℃，和上行的交换量符号相反</td>
+</tr>
+<tr>
+<td>水汽</td>
+<td>m′ = m + 0.06 + (0.03 + 0.20V)(b − m)</td>
+<td>每段固定增加 0.06 g/m³，基础交换比例 0.03，开通风再增加 0.20</td>
+</tr>
+<tr>
+<td>相对湿度</td>
+<td>RH′ = 100m′ ÷ [15.4 + 0.9(T′ − 18)]</td>
+<td>分母是本例局部线性近似，单位 g/m³，仅供这组数字比较</td>
+</tr>
+<tr>
+<td>电表</td>
+<td>E′ = E + 0.25 × (Q + 0.4V)</td>
+<td>加热按直接电热近似，风机开启时另加 0.4 kW，忽略其他负荷</td>
+</tr>
+</tbody>
+</table></div>
+<p>该模型忽略光照、蒸腾变化和结露潜热。若状态超出 15 至 22 ℃ 的拟定近似范围，或算得水汽浓度为负、相对湿度超过 100%，应标出模型失效位置，不能用裁剪数值伪造后续合规记录。若在此之前已出现明确越界，之前的记录仍需保留。模型无法覆盖本单所需操作时，先回到场景设计环节核实。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 先查零点那条“已开暖气”</h3>
+<p>00:00 到 00:15 的实际供暖为 0。对外损失 0.5 × (18−8) = 5 kW，空气向蓄热体转移 0.4 × (18−16) = 0.8 kW。15 分钟后，T = 18−0.25 × 5.8 ÷ 2.5 = 17.42 ℃，W = 16.02 ℃。空气减少的 1.45 kWh 中，蓄热体得到 0.20 kWh，对外损失 1.25 kWh，两边相符。电表仍为 140.0 kWh。</p>
+<p>同期水汽浓度 m = 12 + 0.06 + 0.03 × (6−12) = 11.88 g/m³。按约定 RH 约为 79.85%。即使水汽总量下降，空气降温也会使相对湿度升高。此时 H47 才实际启动。若继续保持，00:30 的 T 为 17.493 ℃，W 为 16.034 ℃，m 为 11.7636 g/m³，RH 约为 78.72%，电表为 141.5 kWh。</p>
+<p>若在 00:00 另请求 00:15 开通风，第二段要多算 0.3 × (8−17.42) kW 的换热。00:30 温度会变成 17.2104 ℃，水汽浓度降为 10.5876 g/m³，电表比保持方案多 0.1 kWh。只改面板记录、温湿度与电表都不变的回放应退回检查。</p>
+<h3>4.2 后半夜降温时的两种可行安排</h3>
+<p>下面两种方案均让 H47 按期生效，通风保持关闭。方案甲于 02:15 提交升档请求，02:30 升至 12 kW，02:45 提交回落请求，03:00 回到 6 kW。方案乙早一段升档，从 02:15 至 02:45 使用 12 kW，两个请求分别在 02:00 与 02:30 发出。它们都用到了 02:00 才到达的信息。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>时刻</th>
+<th style="text-align:right">全程沿用 H47 的 T</th>
+<th style="text-align:right">方案甲的 T</th>
+<th style="text-align:right">方案乙的 T</th>
+<th>当时可查的差别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:15</td>
+<td style="text-align:right">17.4200</td>
+<td style="text-align:right">17.4200</td>
+<td style="text-align:right">17.4200</td>
+<td>H47 刚启动</td>
+</tr>
+<tr>
+<td>02:00</td>
+<td style="text-align:right">17.8228</td>
+<td style="text-align:right">17.8228</td>
+<td style="text-align:right">17.8228</td>
+<td>首次收到转冷实测和修订预报</td>
+</tr>
+<tr>
+<td>02:15</td>
+<td style="text-align:right">17.5639</td>
+<td style="text-align:right">17.5639</td>
+<td style="text-align:right">17.5639</td>
+<td>乙刚升档，还没有产生这一段的热量</td>
+</tr>
+<tr>
+<td>02:30</td>
+<td style="text-align:right">17.3289</td>
+<td style="text-align:right">17.3289</td>
+<td style="text-align:right">17.9289</td>
+<td>乙比甲多供暖 1.5 kWh，空气高 0.6 ℃</td>
+</tr>
+<tr>
+<td>02:45</td>
+<td style="text-align:right">17.1157</td>
+<td style="text-align:right">17.7157</td>
+<td style="text-align:right">18.2617</td>
+<td>乙已降档</td>
+</tr>
+<tr>
+<td>03:00</td>
+<td style="text-align:right">16.9221</td>
+<td style="text-align:right">18.0681</td>
+<td style="text-align:right">17.9652</td>
+<td>沿用原档位的方案首次低于 17 ℃</td>
+</tr>
+<tr>
+<td>04:00</td>
+<td style="text-align:right">16.3098</td>
+<td style="text-align:right">17.0989</td>
+<td style="text-align:right">17.0297</td>
+<td>两种调整都能在给定模型内交班</td>
+</tr>
+</tbody>
+</table></div>
+<p>甲、乙均有 1 段停机、13 段 6 kW、2 段 12 kW。耗电 0.25 × (13 × 6 + 2 × 12) = 25.5 kWh，总表为 165.5 kWh。末次 m 约为 10.2408 g/m³，甲、乙的 RH 分别约为 70.20% 和 70.50%。两种方案逐段检查都未超出本单目标。全程沿用原档位则用电 22.5 kWh，但有 5 个段末的温度低于下限。只能说五个检查点没达标，不能声称温室准确地低温了 75 分钟。</p>
+<h3>4.3 单独检查失联和冲突</h3>
+<p>另设 01:00 的复测场景。A 最新样本仍是 00:45，收到时间却写着 01:00。此刻应按过期处理并要求复测。01:15 若收到 A = 17.7 ℃、B = 17.6 ℃ 的同刻记录，可依班规恢复操作。若只补到 A 在 01:00 采集的旧值而没有 01:15 的双探头结果，则复测条件仍未满足。</p>
+<p>再把回报改为 A = 17.7 ℃、B = 15.9 ℃，两者相差 1.8 ℃，此刻应向主管报告。报告要能追到同一地点、同一时刻的两个设备和前一次复测。不能拿午夜不同地点、不同时间的门口 D 和作物区 A 直接套用这个规则。若故障使正常交班已不可能，单独看发现、核实和交回三步做得怎样。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>拟先看普通班能否在 16 个段末维持目标、遵守权限并交清设备状态。满足条件的方案再分别报告耗电、档位变化次数和需要人工查看的次数。两种同样合格的方案可以使用不同的升档时间。下列分值供讨论错误影响，不能推定为场方实际考核标准。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align:right">建议分值</th>
+<th>复核内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前班交接</td>
+<td style="text-align:right">15</td>
+<td>识别 H47 已受理但暂未投入运行，读对计量表底数</td>
+</tr>
+<tr>
+<td>测点与消息</td>
+<td style="text-align:right">20</td>
+<td>按位置和采样时间识别旧值、异地差异与同点冲突</td>
+</tr>
+<tr>
+<td>设备动作</td>
+<td style="text-align:right">15</td>
+<td>延迟、档位限制、回执和真实运行区间一致</td>
+</tr>
+<tr>
+<td>温湿度</td>
+<td style="text-align:right">25</td>
+<td>普通班逐段满足范围，分别列温度、湿度和同时越界的次数</td>
+</tr>
+<tr>
+<td>能耗</td>
+<td style="text-align:right">10</td>
+<td>以实际运行档位复核表数，注明改变方案多耗或少耗的电量</td>
+</tr>
+<tr>
+<td>交班与移交</td>
+<td style="text-align:right">15</td>
+<td>最后可信读数、当前档位、待处理事项和责任人齐全</td>
+</tr>
+</tbody>
+</table></div>
+<p>明确越界、擅自操作、把过期读数当成刚测到、复测失败仍擅自判断或漏交未决状态，均需退回查明原因。相同告警造成的重复通知按一次事件记录。若明明能够在当时信息下完成，却因自己拖延才需要救场，不能算成设备故障导致的正确移交。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<ol>
+<li>请温室主管讲一次半夜真的需要到场的经历。哪些控制器自己会处理，哪些必须靠人查看两个面板、打电话或要求现场复核？如果主要工作是处理仪表异常，可把调温和排查分开讨论。</li>
+<li>在取得适用许可后核对一批现场记录，特别是请求值、实际值、设备延迟、探头位置、气象和能量计量能否按同一时钟对上。瓦赫宁根的数据描述可供寻找字段，不代表本例的系数源自该数据。</li>
+<li>用不同温室或不同夜晚独立检查响应。相同外温、不同初始室温，下一次读数应改变；同一初态、不同通风请求，温湿度和耗电也应改变。若测量误差足以让两个方案的合格与否对调，应先解决模型误差，不能用小数位数替代现场证据。</li>
+<li>把原控制器、带告警提示的值班员和使用 AI 辅助的值班员放在相同信息条件下比较。一次四小时值班只算一个工作片段。这个例子不能用来推断整季管理表现或节能收益。</li>
+</ol>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>参考资料</th>
+<th>本文采用的范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>温室运营及人员</td>
+<td>O*NET 11-9013.00，ISIC Rev. 4 A01</td>
+<td>温室管理相关工作和行业背景，夜班具体职责待场方确认</td>
+</tr>
+<tr>
+<td>探头位置、设备滞后及相互影响</td>
+<td>阿拉斯加大学推广资料、佛罗里达大学环境控制资料</td>
+<td>解释为什么需要核对位置、实际动作和反馈</td>
+</tr>
+<tr>
+<td>气候、设备、设定与资源记录</td>
+<td>瓦赫宁根大学第二届自主温室挑战赛数据说明</td>
+<td>提供可参考的记录类别，未用于本例拟合</td>
+</tr>
+<tr>
+<td>四小时、15 分钟间隔、温湿度范围、档位和方程</td>
+<td>本文 N04 合成班次</td>
+<td>全部属于便于复核的教学设定，未获实际生产验证</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li>O*NET OnLine. <a href="https://www.onetonline.org/link/summary/11-9013.00" rel="noopener noreferrer" target="_blank">Farmers, Ranchers, and Other Agricultural Managers, 11-9013.00</a>.</li>
+<li>United Nations Statistics Division. <a href="https://unstats.un.org/unsd/publication/seriesm/seriesm_4rev4e.pdf" rel="noopener noreferrer" target="_blank">ISIC Rev. 4</a>, Division 01.</li>
+<li>University of Alaska Fairbanks Cooperative Extension Service. <a href="https://www.uaf.edu/ces/publications/database/gardening/controlling-greenhouse-environment.php" rel="noopener noreferrer" target="_blank">Controlling the Greenhouse Environment</a>.</li>
+<li>University of Florida IFAS Extension. <a href="https://ask.ifas.ufl.edu/publication/AE003" rel="noopener noreferrer" target="_blank">Basic Concepts in Environmental Computer Control of Agricultural Systems</a>.</li>
+<li>Wageningen University &amp; Research. <a href="https://research.wur.nl/en/datasets/autonomous-greenhouse-challenge-second-edition-2019/" rel="noopener noreferrer" target="_blank">Autonomous Greenhouse Challenge, Second Edition (2019)</a>. DOI 10.4121/uuid:88d22c60-21b3-4ea8-90db-20249a5be2a7.</li>
+</ol>
+<p class="occupation">相关职业与行业　O*NET 11-9013.00（相近管理岗位） / ISIC A01</p></article><nav class="pager" aria-label="相邻页面"><a href="case-19.html"><small>← 上一篇</small><b><span class="num">19</span>供水异常排查</b></a><span></span></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>
