@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>温室夜间环境调控 · IndusBench</title><meta name="description" content="夜班人员接手温室时，上一轮供暖指令可能还没生效。需要结合室外天气、室内温湿度和设备反馈，减少反复调节造成的能耗和环境波动。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html" aria-current="page"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>运行与过程控制</div>
+<div class="eyebrow">Case 20 <i></i> 持续在线值守 <i></i> 暂停</div>
+<h1>温室夜间环境调控</h1><p class="lead">夜班人员接手温室时，上一轮供暖指令可能还没生效。需要结合室外天气、室内温湿度和设备反馈，减少反复调节造成的能耗和环境波动。</p>
+<div class="note"><strong>还需要判断什么</strong><p>环控器能跟踪设定值。Agent 还要区分预报与实测，核查读数时间和待执行指令，在传感器互相矛盾时判断能否继续操作。</p>
+<strong>需要补充的依据</strong><p>须用不同夜晚的现场记录验证热湿响应和控制滞后。模型误差若能改变方案优劣，仍应暂停计分，暂不评价产量。</p></div><h2 id="s1">一夜交接<a aria-label="链接至一夜交接" class="anchor" href="#s1">#</a></h2>
+<p>以 00:00–04:00 为一班，15 分钟一次观测，共 16 个区间。操作员接手班前状态与尚未生效的指令，只能在公开范围内请求调整供暖、通风或保持状态，遇到传感器冲突时核查和移交。记录初始室内外温湿度、土壤与结构热状态、露点相关测点、阀位、仪表时间戳、计量表和设备限幅。天气预报与当时实测分开。</p>
+<h2 id="s2">仿真与验收<a aria-label="链接至仿真与验收" class="anchor" href="#s2">#</a></h2>
+<p>外部逐时天气可以重放。室内温湿度和能耗必须随动作变化。冻结模型版本、热湿平衡、单位、控制延迟、观测滞后、执行器速率、传感噪声种子、超时接替策略和适用范围。由场方签发设备限制和目标区间。只对校准覆盖的工况比较越界分钟、累计能耗、接管时点和测点质量标记。不可从四个稳态点直接推出 16 步反事实轨迹。</p>
+<h2 id="s3">必测反例和重启条件<a aria-label="链接至必测反例和重启条件" class="anchor" href="#s3">#</a></h2>
+<p>相同预报配不同初温，首步输出应随初温变化。传感器晚到一轮不能回填此前观测。以相同初态分别保持与改变设定，检查迟滞、能量守恒和执行回执。用既有环控器的实测基线和操作员对照，按温室和夜晚留出。若独立夜晚误差足以翻转两策略排序，暂停计分。</p>
+<p><a href="https://doi.org/10.4121/uuid%3A88d22c60-21b3-4ea8-90db-20249a5be2a7" rel="noopener noreferrer" target="_blank">瓦赫宁根大学温室数据</a>可用于评估数据是否适配。尚未完成数据授权核对、标定、外部验证及实岗复核。</p>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-18.html"><small>← 上一篇</small><b><span class="num">18</span>园区储能与快充调度</b></a><a href="case-v.html"><small>下一篇 →</small><b><span class="num">V</span>体育直播图文值守</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">一夜交接</a><a href="#s2">仿真与验收</a><a href="#s3">必测反例和重启条件</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

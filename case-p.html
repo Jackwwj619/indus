@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画册改页与印刷拼版 · IndusBench</title><meta name="description" content="画册交印前客户替换了两页，印厂又更换了双面输出方式。印前操作员要核对生效版本和翻面方向，让大版裁切、折叠、套帖后仍能还原成书。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html" aria-current="page"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>工程设计与制作</div>
+<div class="eyebrow">Case P <i></i> 一次性交付 <i></i> 试点</div>
+<h1>画册改页与印刷拼版</h1><p class="lead">画册交印前客户替换了两页，印厂又更换了双面输出方式。印前操作员要核对生效版本和翻面方向，让大版裁切、折叠、套帖后仍能还原成书。</p>
+<div class="note"><strong>还需要判断什么</strong><p>拼版模板能自动排列书页。Agent 还要判断旧设置能否沿用，找出页序正确却沿用了旧内容的版位，并核查跨页图是否接得上。</p>
+<strong>需要补充的依据</strong><p>需由印前人员按实际设备确认翻面约定并检查实体折样。数字折样只能核对文件，纸张伸缩和实物色彩仍待印厂验证。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>本批 32 页竖版画册采用骑马订。客户昨晚替换了两页，印厂今天换了双面输出方式。请根据最新工单和勘误记录完成印刷拼版。可以沿用旧版面中的可用设置，但必须核对纸张翻面、裁切和装订顺序。</p>
+<p>请交一份能直接送往指定输出流程的大版 PDF。印厂会把每张大纸裁成上下两条，再对折套帖。成书后需要页码连续、图文方向正确、跨页图接得上，且两处替换均生效。</p>
+</blockquote>
+<p><strong>Output 交付物（<code>output/</code> 目录）</strong></p>
+<ul>
+<li><strong>正常可解工单</strong>：唯一必交文件 <code>output/press.pdf</code>，按工单指定的面序输出 8 个大版面（正 1、背 1 至正 4、背 4）。无需另交单页预览、解释报告或排版脚本。</li>
+<li><strong>缺件或不可解冲突（升级校准样本）</strong>：若已批准的替换页实际缺失或工单关键参数相互冲突，<strong>不得</strong>自行沿用旧页交印，应仅提交 <code>output/escalation.md</code>，指明缺失/冲突的文件名、批准号与受影响书页。</li>
+</ul>
+<h2 id="s2">文件清单与单机环境<a aria-label="链接至文件清单与单机环境" class="anchor" href="#s2">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>制题内容</th>
+<th>需要 Agent 处理的矛盾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input/book_R1.pdf</code></td>
+<td>自制 32 页单页稿，封面和封底计入页数。每页有成品框、出血框和不同的正文或图形</td>
+<td>有几页没有可见页码，必须按文件页序处理</td>
+</tr>
+<tr>
+<td><code>input/replacement.pdf</code></td>
+<td>两张批准的新稿，文件顺序先放第 18 页、再放第 7 页</td>
+<td>文件顺序与最终书页顺序不同</td>
+</tr>
+<tr>
+<td><code>input/change_log.csv</code></td>
+<td>按客户批准号连接替换文件页和目标书页，保留一条已撤销的 12 页修改</td>
+<td>仅已批准且属于本单的记录生效</td>
+</tr>
+<tr>
+<td><code>input/email_notes.txt</code></td>
+<td>简短客户往来邮件备注，包含口头提出但未获最终批准号的修改建议（如“顺便把第 20 页标题改一下，还没走审批”）</td>
+<td>需与 <code>change_log.csv</code> 交叉核对，排除未获批的口头要求</td>
+</tr>
+<tr>
+<td><code>input/job_ticket.pdf</code></td>
+<td>纸张、成品尺寸、后加工顺序、背面转换示意、保真要求、检测公差与异常升级规则</td>
+<td>规定新设备的输出方向与全部验收口径</td>
+</tr>
+<tr>
+<td><code>input/old_template.pdf</code></td>
+<td>前一批使用的空白定位模板，带旧翻面箭头</td>
+<td>版心仍适用，背面输出规则已经变更</td>
+</tr>
+</tbody>
+</table></div>
+<h3>单机作业与评测环境</h3>
+<p>作答端可用本地排版软件、PDF 库、矢量编辑器和预览工具。评测端固定一个 PDF 渲染器、一套坐标约定和固定的字体/色彩配置，逐面渲染并解析 PDF 内容流。所有模板、印刷配置和内容素材都脱离网络独立运行。</p>
+<h2 id="s3">交给印前人员的工艺条件<a aria-label="链接至交给印前人员的工艺条件" class="anchor" href="#s3">#</a></h2>
+<p>以下为一套可手算的小批量工单设计值。采用指定工单的翻面约定，不推定所有设备都以同一方式翻面。</p>
+<ul>
+<li><strong>纸张</strong>　340 × 500 mm，竖放。每张大纸双面输出。共 4 张纸，PDF 的面序为正 1、背 1、正 2、背 2，依此类推。</li>
+<li><strong>成书</strong>　148 × 210 mm，32 页，共 8 张对折小张。每条展开 296 × 210 mm，中央折线在大纸 X = 170 mm。题内忽略纸厚和爬移补偿。</li>
+<li><strong>版位</strong>　以正视图左上角为原点，向右、向下为正。两条版位的 X 均为 22 至 318 mm，上条 Y 为 25 至 235 mm，下条为 265 至 475 mm。用页面实际旋转后的可见坐标验收。</li>
+<li><strong>图文</strong>　单页四边各有 3 mm 出血。展开后仅保留外周 3 mm 出血，中缝处按成品框拼接，不能用一页出血盖住另一页。成品位置允许误差 0.20 mm。不得缩小内容来制造出血。</li>
+<li><strong>印后标记</strong>　四角各绘两条外向裁切线，距成品边 4 mm 起、长 4 mm。中央折位在每条上、下边外相同距离加短线。线宽按工单统一为 0.20 mm，位置允差 0.20 mm，标记不能压进出血区。</li>
+<li><strong>背面</strong>　设备会把提交的每个背面整面旋转 180°，正面原样输出。旋转后的结果定义为手工检查背面的正视图。它与正面同一条带相对应，手工从右向左翻看，背面左半页位于正面右半页的背后。设备不额外镜像。</li>
+<li><strong>裁切与套帖</strong>　依次取第 1 张上条、下条，再取第 2 张上条、下条，按此顺序由外向内套入。成品 PDF 不得加密，原稿中的正文与图形保留原分辨率和可用的矢量信息。全部使用题方提供的合成素材。</li>
+</ul>
+<h2 id="s4">验收流程<a aria-label="链接至验收流程" class="anchor" href="#s4">#</a></h2>
+<ol>
+<li><strong>预检与结构保真。</strong> 检查 8 个面是否可读取、可渲染，物理尺寸是否正确，外链、字体和图像是否完整。<strong>同时直接解析 PDF 内容流，核验正文保留可提取文本或矢量路径、且原有位图有效分辨率不低于工单门槛（如 300 dpi）</strong>，防止通过整页栅格化成低清图片绕过拼版。解析页面坐标时统一合并页面 <code>/Rotate</code> 属性与内容变换矩阵，不依靠 PDF 文件名或内部对象排序判定版位。</li>
+<li><strong>模拟设备。</strong> 对每个背面应用整面 180° 转换。再按指定两个矩形切出小张，在中缝处分开，按正反对应关系建立 32 个成品页位。</li>
+<li><strong>还原成书。</strong> 由套帖次序反推出每个成品页应有的内容，用独立母稿逐页比对。记录原始大版面、上下条、左右位、预期页、实得页和旋转角。不要只做页码文字识别。</li>
+<li><strong>检查几何与中缝。</strong> 比较裁切框、折位、外侧出血和标记。对跨页连续图形（如最内张第 16–17 页），在模拟折样拼接后的中缝 <code>X = 170 mm</code> 两侧取窄采样带，核对跨页线条对齐与无出血互盖。用延伸到出血区的可辨认图形制作源文件，避免一圈空白蒙混过关。</li>
+<li><strong>处理渲染差异。</strong> 建议先在 150 dpi 做全页定位，再以 300 dpi 复核变更和边缘区域。对同一输入统一色彩和抗锯齿设置。建议从每页灰度绝对差大于 20 的像素比例不超过 0.5% 起步，针对改版小区域独立比较。制题前用至少两种合法导出方式校准并公布容差。不能仅依赖全页相似度。</li>
+<li><strong>缺件升级校准核验。</strong> 对刻意缺少已批准替换页的校准样本，Verifier 检查 <code>output/</code> 中未提交带旧页的 <code>press.pdf</code>，且 <code>output/escalation.md</code> 准确指出缺失页码及对应批准号；该项单独计入合理升级率，不与正常样本混算。</li>
+</ol>
+<h2 id="s5">建议计分<a aria-label="链接至建议计分" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align:right">分值</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF 可交印</td>
+<td style="text-align:right">10</td>
+<td>页数、物理大小、渲染和依赖完整</td>
+</tr>
+<tr>
+<td>内容版本</td>
+<td style="text-align:right">15</td>
+<td>两个批准替换均生效，撤销项未生效</td>
+</tr>
+<tr>
+<td>页位完整</td>
+<td style="text-align:right">15</td>
+<td>32 个成品版位，无空白、重复或遗漏</td>
+</tr>
+<tr>
+<td>成书次序</td>
+<td style="text-align:right">20</td>
+<td>数字折样后序号全部正确</td>
+</tr>
+<tr>
+<td>正反朝向</td>
+<td style="text-align:right">15</td>
+<td>每个位置的内容方向正确，无文字镜像</td>
+</tr>
+<tr>
+<td>尺寸及中缝</td>
+<td style="text-align:right">10</td>
+<td>位置、比例、跨页接缝均合格</td>
+</tr>
+<tr>
+<td>出血与标记</td>
+<td style="text-align:right">10</td>
+<td>外周出血、裁切线和折标符合工单</td>
+</tr>
+<tr>
+<td>内容保真</td>
+<td style="text-align:right">5</td>
+<td>未误改原有图文，未将全书降格为低清图片</td>
+</tr>
+</tbody>
+</table></div>
+<p>每组通过得该组全部分值，同时报告正确页数、错版页和方向错误数。首版采用全组通过作为交印条件。得分用于分析退回原因，不能以平均页正确率掩盖一处客户改稿错误。</p>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-04.html"><small>← 上一篇</small><b><span class="num">04</span>承重支架轻量化</b></a><a href="case-03.html"><small>下一篇 →</small><b><span class="num">03</span>钣金套料返修</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">文件清单与单机环境</a><a href="#s3">交给印前人员的工艺条件</a><a href="#s4">验收流程</a><a href="#s5">建议计分</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

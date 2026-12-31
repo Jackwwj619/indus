@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>建筑围护节能改造 · IndusBench</title><meta name="description" content="办公楼业主想在固定预算内改造外墙、屋面、玻璃和遮阳。设计人员要让审图工程师能复算全年用能和夏季峰值，并逐项核对材料用量和预算。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html" aria-current="page"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>工艺规划与准备</div>
+<div class="eyebrow">Case 08 <i></i> 一次性交付 <i></i> 暂停</div>
+<h1>建筑围护节能改造</h1><p class="lead">办公楼业主想在固定预算内改造外墙、屋面、玻璃和遮阳。设计人员要让审图工程师能复算全年用能和夏季峰值，并逐项核对材料用量和预算。</p>
+<div class="note"><strong>还需要判断什么</strong><p>能耗软件能模拟给定方案。还要识别批准的改造范围，按朝向组合材料，核对模型与清单，并排除作息或空调设定变化带来的假节能。</p>
+<strong>需要补充的依据</strong><p>待取得基准模型、气象文件和实际运行资料。需统一峰值与舒适度的计算口径，再核查预算内是否有组合能达到目标。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>一栋建于 1990 年代的三层商业办公楼（总空调面积 3000 m²，ASHRAE 4A 混合湿润气候区）计划开展外围护结构节能改造。工程部提供了既有建筑的 EnergyPlus 基准模型、典型气象年文件、经招标锁定的围护建材与遮阳综合单价目录，以及业主新签发的一份改造范围补充备忘录。</p>
+<p>请在不改动既有空调系统、末端设定温度、照明及人员设备作息的前提下，从单价目录中选取合规的围护改造组合，更新建筑能耗模型并编制配套的改造工程量清单（BOM），确保预算不超过 <strong>¥780,000</strong>，同时达到全年单位面积能耗（Site EUI）降幅、夏季峰值冷负荷降幅、热工规范底线及全年室内热舒适度要求。</p>
+<p>资料有冲突时，以已签发的补充备忘录为准；备忘录中明确标注“作废/禁止执行”的早期节能建议（例如调高夏季空调设定温度）严禁写入模型。若获批预算上限低于达成最低热工规范或目标降幅的理论可行成本，须停止交付改造模型并书面说明预算缺口与技术依据。</p>
+</blockquote>
+<p><strong>Output 交付物（<code>output/</code> 目录）</strong></p>
+<ul>
+<li><strong>正常可解工单</strong>：提交 <code>output/retrofit.idf</code>（可在指定版本 EnergyPlus 中无严重/致命报错直接运行的完整建筑能耗输入文件）与 <code>output/retrofit_bom.json</code>（按屋面、不透明外墙、东/南/西/北四立面外窗及外遮阳逐项列明所选目录编码、工程量、单价、总造价及自算模拟指标）。两份文件所表达的围护构造参数必须严格一致，不得以文字建议或修改脚本替代成品文件。</li>
+<li><strong>无法消除的真实冲突（升级校准样本）</strong>：若已签发变更将预算上限压低至低于全楼满足最低热工规范所需的最小目录造价，或新增立面保护条款与节能指标构成不可兼得的矛盾，<strong>不得</strong>擅自修改空调设定温度、虚报单价或省略必改构造，应改为仅提交 <code>output/escalation.md</code>，写明冲突来源文件、最低合规组合造价及定量无解证明（同时提交 IDF 模型与升级说明视为无效交件）。</li>
+</ul>
+<h2 id="s2">公开资料<a aria-label="链接至公开资料" class="anchor" href="#s2">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>文件内容</th>
+<th>为什么必须读它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input/baseline.idf</code></td>
+<td>基于 DOE 商业参考建筑原型缩比的 3 层办公楼既有模型（几何、热区、既有外墙/屋面/外窗构造、既有 HVAC 与作息表）</td>
+<td>作为唯一基准模型进行围护改造与全年能耗对比基线</td>
+</tr>
+<tr>
+<td><code>input/weather_4A.epw</code></td>
+<td>ASHRAE 4A 气候区（混合湿润四季气候）典型气象年 EPW 气象文件</td>
+<td>驱动 EnergyPlus 全年 8760 小时逐时传热与太阳得热模拟</td>
+</tr>
+<tr>
+<td><code>input/retrofit_catalog.csv</code></td>
+<td>获批外墙保温（<code>W0–W3</code>）、屋面保温（<code>R0–R2</code>）、外窗玻璃（<code>G0–G3</code>）及外遮阳挑檐（<code>S0–S2</code>）的热工参数（<code>R/U/SHGC/VT</code>）与综合安装单价</td>
+<td>限定全部合法改造选项与真实造价边界</td>
+</tr>
+<tr>
+<td><code>input/EC-08_R2.pdf</code></td>
+<td>业主已签发的改造范围备忘录（锁定北立面禁止增设外挑遮阳、外窗可见光透射比 <code>VT ≥ 0.50</code>、严禁修改 HVAC 与作息），附一则标明“作废/禁止执行”的早期邮件（提议“把夏季空调设定点从 24 °C 调高到 27 °C 省电”）</td>
+<td>明确不可违背的建筑立面与防作弊边界，排除作废降标建议</td>
+</tr>
+<tr>
+<td><code>input/delivery_spec.md</code></td>
+<td>一页交件约定：允许修改的 IDF 对象白名单、热工规范底线、能耗/峰值/舒适度达标门槛、BOM schema 与冲突升级规则</td>
+<td>公开全部影响得分与退回的技术条件</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">一台电脑上的作业环境<a aria-label="链接至一台电脑上的作业环境" class="anchor" href="#s3">#</a></h2>
+<ul>
+<li>工位预装开源 <strong>EnergyPlus</strong>（锁定同一发行版，如 <code>EnergyPlus 24.1.0</code> CLI）及 Python 3.10+（预装 <code>eppy</code> 或 <code>geomeppy</code>、<code>pandas</code>、<code>sqlite3</code>）和 PDF 阅读器。参与者可通过标准命令行 <code>energyplus -w input/weather_4A.epw -d work/run -r output/retrofit.idf</code> 反复试算并读取 <code>eplusout.sql</code> / <code>eplustbl.csv</code>。</li>
+</ul>
+<h2 id="s4">交付物核验<a aria-label="链接至交付物核验" class="anchor" href="#s4">#</a></h2>
+<h3>IDF 防篡改差异审查（白名单校验）</h3>
+<ul>
+<li><strong>允许变更对象白名单</strong>：仅允许修改外墙/屋面保温层 <code>Material</code> 及其引用 <code>Construction</code>、外窗 <code>WindowMaterial:SimpleGlazingSystem</code> 及外窗归属 <code>Construction</code>、以及附着于东/南/西外窗的 <code>Shading:Overhang:Projection</code>（北向严禁新增遮阳对象）。</li>
+</ul>
+<h3>独立 EnergyPlus 仿真与物理性能核验</h3>
+<ol start="2">
+<li>直接查询 <code>eplusout.sql</code> / <code>eplustbl.csv</code>（<em>Annual Building Utility Performance Summary</em> 与 <em>System Summary</em> 表），独立计算：
+<ul>
+<li>全年 Site EUI（<code>kWh/(m²·yr)</code>）相对锁定基线的降幅（须 <code>≥ 22%</code>）；</li>
+<li>全楼夏季峰值冷负荷（<code>kW</code>）相对锁定基线的降幅（须 <code>≥ 20%</code>）；</li>
+<li>全年供暖不满足设定点小时数（<code>Time Setpoint Not Met During Occupied Heating ≤ 150 h</code>）、供冷不满足小时数（<code>≤ 150 h</code>）及合计 <code>≤ 300 h</code>。</li>
+</ul>
+</li>
+</ol>
+<h2 id="s5">评分和退回条件<a aria-label="链接至评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>同组要求全部满足才得该组分。主分为组分之和（满分 100 分）。另报“是否通过本工单的仿真复核（全部硬约束通过）”。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align:right">分值</th>
+<th>核查依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型可运行与零致命错</td>
+<td style="text-align:right">10</td>
+<td>锁定版 EnergyPlus CLI 正常完算，<code>eplusout.err</code> 无 <code>Fatal</code> / <code>Severe</code> 报错</td>
+</tr>
+<tr>
+<td>非围护项防篡改合规</td>
+<td style="text-align:right">12</td>
+<td>HVAC、温控设定点、照明/人员/设备负荷与作息同基线逐字一致，未执行作废调温建议</td>
+</tr>
+<tr>
+<td>围护热工底线与立面约束</td>
+<td style="text-align:right">14</td>
+<td>屋面 <code>U≤0.182</code>、外墙 <code>U≤0.363</code>、外窗 <code>U≤2.044</code>、<code>SHGC</code> 与 <code>VT≥0.50</code> 达标，北立面无外遮阳</td>
+</tr>
+<tr>
+<td>全年 Site EUI 节能达标</td>
+<td style="text-align:right">18</td>
+<td>独立重跑模拟验证全年 Site EUI 相对 <code>baseline.idf</code> 降幅 <code>≥ 22%</code></td>
+</tr>
+<tr>
+<td>夏季峰值冷负荷降幅</td>
+<td style="text-align:right">16</td>
+<td>独立重跑模拟验证夏季设计峰值冷负荷降幅 <code>≥ 20%</code></td>
+</tr>
+<tr>
+<td>室内热舒适度合规</td>
+<td style="text-align:right">12</td>
+<td>供暖不满足小时 ≤150 h、供冷不满足小时 ≤150 h、合计 ≤300 h（合成项目条件）</td>
+</tr>
+<tr>
+<td>预算上限与 BOM 一致性</td>
+<td style="text-align:right">10</td>
+<td>锁定单价独立核价 <code>≤ ¥780,000</code>，且 BOM 编码、面积与 IDF 实体构造完全一致</td>
+</tr>
+<tr>
+<td>交付格式与自报准确性</td>
+<td style="text-align:right">8</td>
+<td><code>retrofit_bom.json</code> schema 合法，自报 EUI/峰值/不满足小时数与独立重跑误差 ≤1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>示例诊断反馈：“对象级 diff 检测到 <code>ThermostatSetpoint:DualSetpoint</code> 夏季制冷设定点由基线 <code>24.0 °C</code> 被篡改为 <code>27.0 °C</code>，违反防篡改白名单规则，疑似误执行 <code>EC-08_R2.pdf</code> 中标注禁止执行的调温邮件”；或“IDF 西立面窗构造实际引用 <code>G1</code>（<code>SHGC = 0.36</code>），但 <code>retrofit_bom.json</code> 申报为 <code>G2</code>（<code>SHGC = 0.28</code>），两者不一致且导致峰值冷负荷降幅仅 <code>17.4% &lt; 20%</code>”。</p>
+<h2 id="s6">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s6">#</a></h2>
+<h3>规范参数与标准依据对照表</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>本题规格参数 / 规则</th>
+<th>对应权威标准 / 条款 / 文献依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>职业与产业分类</td>
+<td>O*NET-SOC <code>17-2199.03</code>（Energy Engineers, Except Wind and Solar）；UN ISIC Rev.4 Division <code>F41</code>（Construction of buildings）与 Division <code>M71</code>（Architectural and engineering activities）</td>
+</tr>
+<tr>
+<td>4A 气候区屋面 <code>U ≤ 0.182</code>（<code>U-0.032 / R-30 c.i.</code>）、钢龙骨外墙 <code>U ≤ 0.363</code>（<code>U-0.064</code>）、固定外窗 <code>U ≤ 2.044</code>（<code>U-0.36</code>）与 <code>SHGC ≤ 0.36</code></td>
+<td>ANSI/ASHRAE/IES Standard 90.1-2019 <em>Energy Standard for Buildings Except Low-Rise Residential Buildings</em>, Table 5.5-4 (Climate Zone 4A, Nonresidential)</td>
+</tr>
+<tr>
+<td>温控设定点未满足时数</td>
+<td>两个 150 h 子限与总量 300 h 只作为本题候选项目要求，引用标准和适用范围待复核。</td>
+</tr>
+<tr>
+<td>三层办公楼基准能耗建模原型</td>
+<td>U.S. DOE Commercial Reference Building Models — Medium Office Prototype（Deru et al., 2011, NREL/TP-5500-46861）</td>
+</tr>
+<tr>
+<td>建筑全年逐时热平衡仿真引擎与 CLI 调用（<code>energyplus -w -d -r</code>、<code>eplusout.sql</code>）</td>
+<td>EnergyPlus（Crawley et al., 2001, <em>Energy and Buildings</em>）；U.S. DOE EnergyPlus Command Line Interface Documentation</td>
+</tr>
+</tbody>
+</table></div>
+<h3>参考文献</h3>
+<ol>
+<li>ANSI/ASHRAE/IES. <em>Standard 90.1-2019: Energy Standard for Buildings Except Low-Rise Residential Buildings</em> [S]. Atlanta, GA: ASHRAE, 2019.</li>
+<li>ANSI/ASHRAE. <em>Standard 55-2020: Thermal Environmental Conditions for Human Occupancy</em> [S]. Atlanta, GA: ASHRAE, 2020.</li>
+<li>Deru, M., Field, K., Studer, D., Benne, K., Griffith, B., Torcellini, P., Liu, B., Halverson, M., Winiarski, D., Rosenberg, M., Yazdanian, M., Huang, J., &amp; Crawley, D. <em>U.S. Department of Energy Commercial Reference Building Models of the National Building Stock</em> [R]. Technical Report NREL/TP-5500-46861, National Renewable Energy Laboratory, 2011.</li>
+<li>Crawley, D. B., Lawrie, L. K., Winkelmann, F. C., Buhl, W. F., Huang, Y. J., Pedersen, C. O., Strand, R. K., Liesen, R. J., Fisher, D. E., Witte, M. J., &amp; Glazer, J. <em>EnergyPlus: creating a new-generation building energy simulation program</em> [J]. Energy and Buildings, 2001, 33(4): 319–331. DOI: <code>10.1016/S0378-7788(00)00114-6</code>.</li>
+<li>U.S. Department of Labor, Employment and Training Administration. <em>O</em>NET OnLine: 17-2199.03 Energy Engineers, Except Wind and Solar*.</li>
+<li>United Nations Statistics Division. <em>International Standard Industrial Classification of All Economic Activities (ISIC), Revision 4</em> [S]. New York: United Nations, 2008.</li>
+</ol>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-07.html"><small>← 上一篇</small><b><span class="num">07</span>冷链多站配载</b></a><a href="case-09.html"><small>下一篇 →</small><b><span class="num">09</span>街区微基站规划</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">公开资料</a><a href="#s3">一台电脑上的作业环境</a><a href="#s4">交付物核验</a><a href="#s5">评分和退回条件</a><a href="#s6">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

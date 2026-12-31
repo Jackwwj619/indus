@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钣金套料返修 · IndusBench</title><meta name="description" content="前班已把异形零件排进一张钢板，下一班编程员还得确认切完一刀后，余料能否继续托住其余零件。交接质量影响后续定位和整板返工。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html" aria-current="page"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>工艺规划与准备</div>
+<div class="eyebrow">Case 03 <i></i> 一次性交付 <i></i> 试点</div>
+<h1>钣金套料返修</h1><p class="lead">前班已把异形零件排进一张钢板，下一班编程员还得确认切完一刀后，余料能否继续托住其余零件。交接质量影响后续定位和整板返工。</p>
+<div class="note"><strong>还需要判断什么</strong><p>套料软件可以搜索紧凑排法。接手时还得核对最新件数、纹向与切后余量，辨认哪些零件的定位依赖尚未切落的材料。</p>
+<strong>需要补充的依据</strong><p>需用车间原图和数控编程系统核对导入后的轮廓与刀序，再请工艺员确认夹持、引入线和热变形的影响。</p></div><h2 id="s1">工单与交付<a aria-label="链接至工单与交付" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>前班留下一张 2 mm 碳钢排版和配套刀序。请按签发的 R2 清单检查件数、纹向、板边、切后骨架和落料先后。能沿用的内容可以保留。请交完整可复算的计划给编程员。</p>
+</blockquote>
+<p>公开资料包括 R2 几何和工艺表 与 前班草稿。回收一份 <code>plan.json</code>。每件给出局部原点平移量和逆时针旋转角，另给每条名义切割轮廓的起点与执行顺序。图形由签发几何重建，班组可导出 DXF 预览。</p>
+<h2 id="s2">本批参数<a aria-label="链接至本批参数" class="anchor" href="#s2">#</a></h2>
+<p>本批采用合成工单，单位 mm。局部顶点与孔心以签发 JSON 为准。本例保留 L 形对扣、梯形互锁、槽内摆件和方窗套件的空间选择。孔位由试点设定，未从企业图纸采集。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>料号</th>
+<th>形态及局部特征</th>
+<th style="text-align:right">件数</th>
+<th>旋转</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>240 × 160 L 件，双 Ø12</td>
+<td style="text-align:right">4</td>
+<td>90° 的整数倍</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>220 × 140 U 件，开口 100 × 80，双 Ø10</td>
+<td style="text-align:right">4</td>
+<td>只许 0°、180°</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>200 × 90 梯形肋板，Ø20</td>
+<td style="text-align:right">12</td>
+<td>90° 的整数倍</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>160 × 160 法兰，中央 90 × 90 窗，四 Ø8</td>
+<td style="text-align:right">4</td>
+<td>90° 的整数倍</td>
+</tr>
+<tr>
+<td>P05</td>
+<td>80 × 60 垫片，Ø8</td>
+<td style="text-align:right">8</td>
+<td>90° 的整数倍</td>
+</tr>
+<tr>
+<td>P06</td>
+<td>旧盖板，R2 取消</td>
+<td style="text-align:right">0</td>
+<td>不适用</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>单板 1000 × 600，名义外轮廓须在 [10,990] × [10,590] 内。禁镜像、缩放和共边切割。以实际多边形检验，不强制外接矩形互斥。本单外接矩形面积总和 633,600 mm²，已超过有效区 568,400 mm²。</li>
+<li>两条独立切边各在余料侧消耗 0.20 mm。需要 2.80 mm 净骨架时，名义间距至少 3.20 mm。检验实体间距，套件按子件至方窗边界的距离算。3.00 mm 只剩 2.60 mm 骨架。数值为本题工艺条件。</li>
+<li>每一闭合轮廓执行一次，起点到该轮廓边界不超过 0.05 mm，完成后回该点。名义空程从原点开始累加相邻起点间直线长度，无回零段，最多 12,000 mm。实际穿孔和引入线由编程员另定。</li>
+</ul>
+<h2 id="s3">判题和退回<a aria-label="链接至判题和退回" class="anchor" href="#s3">#</a></h2>
+<p>本批 32 件、88 个闭合轮廓必须交齐。图形、件数、纹向、间距、偏序、坐标、空程有任何一项不合格即退回。误切会破坏定位，空程再短也不能抵扣。报告一次通过、用板数和空程。合格解的净面积固定为 436,690.62 mm²，单板毛利用率均为 72.78%，不再按利用率排名。实际审核和修改分钟须由接收人记录。</p>
+<h2 id="s4">正式入库前<a aria-label="链接至正式入库前" class="anchor" href="#s4">#</a></h2>
+<p><a href="https://www.onetonline.org/link/summary/51-9162.00" rel="noopener noreferrer" target="_blank">数控编程岗位</a>与 <a href="https://www.trumpf.com/en_GB/products/software/programming-software/trutops-boost/" rel="noopener noreferrer" target="_blank">TruTops Boost</a>是工作与既有软件的线索。<a href="https://help.autodesk.com/cloudhelp/ENU/Fabrication-UsersGuide/files/GUID-CE86DE56-0431-48C2-811F-3BD40A3EAFD6.htm" rel="noopener noreferrer" target="_blank">Autodesk 的割缝与余料说明</a>可供对照偏置约定。保留真实自动套料和自动刀序工具作基线，给各组相同资料，比较操作和编程员返工时间。</p>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-p.html"><small>← 上一篇</small><b><span class="num">P</span>画册改页与印刷拼版</b></a><a href="case-05.html"><small>下一篇 →</small><b><span class="num">05</span>通道与门洞预检</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">工单与交付</a><a href="#s2">本批参数</a><a href="#s3">判题和退回</a><a href="#s4">正式入库前</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

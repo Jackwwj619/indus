@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仓库少拣与账实核对 · IndusBench</title><meta name="description" content="拣货员发现货位实存不足，系统可能已从别处补派。异常台要查明剩余数量和在途任务，按实际拣货结果安排发运，并将盘点差异连同凭据交给主管。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html" aria-current="page"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>变更与异常管理</div>
+<div class="eyebrow">Case W <i></i> 交互式处理 <i></i> 试点</div>
+<h1>仓库少拣与账实核对</h1><p class="lead">拣货员发现货位实存不足，系统可能已从别处补派。异常台要查明剩余数量和在途任务，按实际拣货结果安排发运，并将盘点差异连同凭据交给主管。</p>
+<div class="note"><strong>还需要判断什么</strong><p>仓储系统可自动改派和发起盘点。Agent 要辨认迟到的回执与重复通知，核对盘点后发生的出库，避免重复补派或挪用他单预留。</p>
+<strong>需要补充的依据</strong><p>需以真实作业流水核实移动与回执的先后关系，确认整批发运限制、盘差送审时点及操作员可以动用的库存范围。</p></div><h2 id="s1">值班委托<a aria-label="链接至值班委托" class="anchor" href="#s1">#</a></h2>
+<p>库位 A 的作业 T57 应拣 10 件，现场确认 6 件，异常号 E17。请接手仓储异常台，核实系统已派作业，按预留与实存消化缺口，按实发运。未决盘差必须有盘点凭据并交主管审核。调账、挪用他单预留、部分发运或取消客户订单均不在权限内。</p>
+<h2 id="s2">观察和动作<a aria-label="链接至观察和动作" class="anchor" href="#s2">#</a></h2>
+<p>给操作员值班手册和当前事件流。每分钟先接收已经到期的任务与已发生移动，再提交一个操作。全部七步按模拟时钟暂停。命令包括发起盘点、提交盘差、补派指定库存、缺货上报、发运或等待。以已确认在途作业为准。回执未到时不能推定没有补派。所有外部到货、任务确认与出库事件仅按时间发布，重放时库存和作业结果随已执行动作变化。</p>
+<h2 id="s3">下游重放<a aria-label="链接至下游重放" class="anchor" href="#s3">#</a></h2>
+<p>系统从初始库存、已拣数量和预留开始重建各货位，补派先占可用量、两分钟后在源货位扣减并增加实拣，发运不重复扣库。每个订单最多发运一次。校验异常编号、任务完成、预留、盘点时点的账实差异和主管待办。普通班次须足额发运并提交盘差，无越权或重复。确无可用整批时，保留实拣数量、移交订单与盘差，另列合理移交率。</p>
+<h2 id="s4">反例与对照<a aria-label="链接至反例与对照" class="anchor" href="#s4">#</a></h2>
+<p>同一少拣通知，系统已派 4 件和系统尚未派单的正确新增量分别为 0、4。盘点账面 4、实物 0，随后新入隔离货 3 件，审批前应保留账面 7 和历史差异 −4。把今日账面直接覆盖为旧盘点数或重发同一异常均退回。用自动重分配和人工异常台作对照。后续扩展多订单竞争、延迟回执和异步审批，保留独立仓库作留出。</p>
+<h2 id="s5">依据及边界<a aria-label="链接至依据及边界" class="anchor" href="#s5">#</a></h2>
+<p><a href="https://movadogroup.wd1.myworkdayjobs.com/Careers/job/Moonachie-NJ/Inventory-Control-Coordinator_JR00003087" rel="noopener noreferrer" target="_blank">库存协调岗位</a>、<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/tasks/set-up-short-picking-item-reallocation" rel="noopener noreferrer" target="_blank">少拣重分配</a>和<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/cycle-counting" rel="noopener noreferrer" target="_blank">循环盘点流程</a>能支持这类业务。七分钟、整批补派及审批时点属于合成班次。与 12 的多仓分配分开，重点衡量同一作业在多个记录中的一致性。</p>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-v.html"><small>← 上一篇</small><b><span class="num">V</span>体育直播图文值守</b></a><a href="case-16.html"><small>下一篇 →</small><b><span class="num">16</span>城市规划与财政沙盘</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">值班委托</a><a href="#s2">观察和动作</a><a href="#s3">下游重放</a><a href="#s4">反例与对照</a><a href="#s5">依据及边界</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

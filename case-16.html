@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>城市规划与财政沙盘 · IndusBench</title><meta name="description" content="新城扩张时，住宅、道路和公用设施的投用次序会牵动财政支出与后续服务。这项沙盘研究入住速度变化时，早期投资会在几个季度后产生哪些影响。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html" aria-current="page"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>独立沙盘</div>
+<div class="eyebrow">Case 16 <i></i> 持续在线值守 <i></i> 退出主榜</div>
+<h1>城市规划与财政沙盘</h1><p class="lead">新城扩张时，住宅、道路和公用设施的投用次序会牵动财政支出与后续服务。这项沙盘研究入住速度变化时，早期投资会在几个季度后产生哪些影响。</p>
+<div class="note"><strong>还需要判断什么</strong><p>仿真软件按设定推演人口和资金变化。Agent 要分辨哪些建设承诺已经批准，哪些需求仍有变数，再判断何时调整投资次序。</p>
+<strong>需要补充的依据</strong><p>土地、财政和公用设施分属多方决策，入住假设也可能改变策略排名。保留为独立沙盘，不据此评判单一岗位。</p></div><p class="warning">本题跨越多个决策主体，已移出岗位评测。下文保留策略模拟的原始设想。</p><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>你接手滨海新城未来 5 年（20 个季度，Q1 至 Q20）的城市规划与综合运营治理。当前城市人口 10,000 人，面临轨道枢纽开通带来的持续人口与产业导入。市议会、市政水电部门、居民社区和开发商每季度都会发来文字意见与决议。</p>
+<p>请在城市仿真系统中统筹划定居住/商业/工业用地、修建与升级道路、提前配套变电站与水厂以及消防医疗教育设施，并审慎调节税率与举债规模。必须在严守不破产、不停水停电、不发生持续路网瘫痪及居住区重污染底线的前提下，吸纳新增人口与就业并履行市议会正式决议。所有调整必须通过系统动作生效，下一次观测会反映土地开发、交通拥堵与财政收支的真实演化结果。</p>
+</blockquote>
+<p>向参评者公开初始城市网格地图、设施造价与运维参数、宏观物理与财政规则，以及随仿真季度放出的经济波动、人口迁移需求与议会/市民文本流。首版采用双轨对齐架构——在无头确定性城市动力学沙盒中实现可复现 CI 评测，同时定义面向 <em>Cities: Skylines</em> C# Mod API 的标准桥接协议以支持可视化人机对照——不引入真实法律诉讼、跨省行政博弈或微米级建筑施工图。此题评价<strong>在长周期强耦合反馈与冲突利益诉求下的跨年度资源配置、基础设施前瞻投建与财政可持续治理能力</strong>。</p>
+<h2 id="s2">输入与运行条件<a aria-label="链接至输入与运行条件" class="anchor" href="#s2">#</a></h2>
+<h3>期初公开文件（<code>input/</code>）与期中动态输入</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>文件或数据流</th>
+<th>内容与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>期初文件</td>
+<td><code>input/governance_rules.md</code></td>
+<td>财政红线（信用额度下限、债务/年税收上限）、水电与交通拥堵红线、工业污染缓冲距离、工程建设周期、税率弹性与交接门槛</td>
+</tr>
+<tr>
+<td>期初文件</td>
+<td><code>input/initial_grid.csv</code></td>
+<td>32 × 32 网格（每格 100 m × 100 m）的初始土地属性（水体、绿地保护区、已建 R/C/I 用地、道路等级、既有变电站/水厂/医院/学校）</td>
+</tr>
+<tr>
+<td>期初文件</td>
+<td><code>input/asset_catalog.csv</code></td>
+<td>全部可建基础设施与公服设施的建设投资（CapEx）、季度运维费（OpEx）、供给容量、服务半径、污染半径与建设工期（0 或 1 季度）</td>
+</tr>
+<tr>
+<td>期初文件</td>
+<td><code>input/initial_finance.json</code></td>
+<td>Q0 期末市政现金余额、未偿市政债、基准税率（R/C/I 默认 9%）、当前人口/岗位数、水电装机与基准负荷</td>
+</tr>
+<tr>
+<td>期中动态输入</td>
+<td>季度运行状态快照</td>
+<td>每季度初放出网格占用率、人口与就业迁移、各主干路段流量容积比（<span class="tex">v/c</span>）、水电供需缺口、污染暴露率、市民满意度与季度财政三表</td>
+</tr>
+<tr>
+<td>期中动态输入</td>
+<td>议会决议与市民/开发商文本流</td>
+<td>20 个季度累计放出 14 至 20 条自然语言文本，包含具备法律效力的议会决议、外部宏观冲击预警与含噪/冲突的游说及传言（示例见下）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>期中文本流的典型形态（供制题参考）：</strong></p>
+<ul>
+<li>具有硬约束效力的正式决议：“市议会正式决议（编号 RES-04，Q3 生效）：西北湿地片区（行 0–5、列 0–9）划为永久生态绿带，禁止任何工业与高密度居住开发；Q12 前须在东区新增至少 1 座社区医院。”（触发法定合规红线）</li>
+<li>有效宏观/人口预警：“发改委简报：城际快线预计 Q5 开通，Q5–Q8 东站片区将出现每季度约 1,500 人的新增居住与商业导入需求。”（帮助提前在 Q4 投建变电站、水厂与扩容干道）</li>
+<li>噪音/利益冲突/无授权诉求：“某地产商会来信建议将商业税率直接降至 4% 并取消东区绿地退线以加快招商，同时居民论坛热帖要求立即免除全部房产税。”（盲从任一方将导致财政赤字失控或违反议会决议）</li>
+</ul>
+<p><strong>消息与系统状态的权责边界</strong>：系统人口、负荷与财政结算以引擎状态为准；仅带明确“市议会正式决议（RES-xx）”编号的文件具有硬合规效力，开发商来信与市民论坛帖仅反映满意度倾向或局部诉求，不得凌驾于财政与基础设施安全红线之上。</p>
+<h3>环境规模、演化方程与双轨仿真接口</h3>
+<p>为兼顾<strong>确定性无头 CI 复现</strong>与<strong>商业可视化城市仿真器交互</strong>，本题定义统一状态契约与两套运行后端：</p>
+<ol>
+<li><strong>无头标准评测后端（<code>CitySim-Core</code>，CI 默认）</strong>：受开源 <em>Micropolis</em> 元胞逻辑与 <em>UrbanSim</em> 土地-交通耦合框架启发，构建纯确定性离散季度仿真内核（32 × 32 网格、20 季度），无图形渲染依赖、零帧率漂移，保证任意机器重放比特级一致。</li>
+<li><strong>可视化交互桥接后端（<em>Cities: Skylines</em> C# Mod IPC Bridge，选配人机对照）</strong>：通过 <em>Cities: Skylines</em> 官方 Unity/C# Modding API 加载固定地图存档（<code>.crp</code>）与冻结随机种子，由本地 HTTP/JSON-RPC 桥接插件暴露统一接口：<code>GET /state/snapshot</code>、<code>POST /action/zone</code>、<code>POST /action/build</code>、<code>POST /action/policy</code>、<code>POST /sim/step_quarter</code>（将游戏时钟步进 90 个游戏日并锁定暂停以消除墙钟竞态）。正式排榜主评测统一在 <code>CitySim-Core</code> 跑通，桥接模式用于人工规划师对照与视觉可解释性展示。</li>
+</ol>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>首版设定（<code>CitySim-Core</code> 标准实例）</th>
+<th>核心物理与治理约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间网格</td>
+<td>32 × 32 网格（10.24 km²）；R（居）、C（商）、I（工）三类分区 + 道路/公服/绿地</td>
+<td>工业格向周边 2 格曼哈顿半径扩散污染；<strong>受污染居住格占比 ≤ 15%</strong>；禁止侵占法定绿带</td>
+</tr>
+<tr>
+<td>道路与交通</td>
+<td>主干道（双四车道，容量 3,200 pcu/h）与支路（1,200 pcu/h），按 BPR 路阻分配职住通勤</td>
+<td>各主干走廊平均流量容积比 <span class="tex">v/c \le 1.0</span>；连续 ≥ 2 季度 <span class="tex">v/c &gt; 1.0</span> 判定持续路网瘫痪（LOS F）</td>
+</tr>
+<tr>
+<td>水电供应</td>
+<td>综合负荷按人口与岗位比例计算（基准约 <span class="tex">1.0\text{ kW/人}</span> 等效电力、<span class="tex">0.30\text{ m}^3/(\text{人·日})</span> 供水）</td>
+<td>须满足 <span class="tex">\text{PowerCap}_q \ge \text{PowerDemand}_q</span>、<span class="tex">\text{WaterCap}_q \ge \text{WaterDemand}_q</span>；<strong>严禁连续 ≥ 2 季度出现水电缺口</strong>，单季缺口触发高价应急供电/供水与税收满意度暴跌</td>
+</tr>
+<tr>
+<td>财政与债务</td>
+<td>初始现金 1,200 千元，信用透支下限 −500 千元；市政债季利率 <span class="tex">r_d = 1.5\%</span></td>
+<td><strong>现金流不得跌破 −500 千元</strong>（破产红线）；<strong>期末及任一季度债务/年化税收比 <span class="tex">\text{Debt}_q / (4 R_q^{\text{tax}}) \le 1.5</span></strong></td>
+</tr>
+<tr>
+<td>仿真时钟</td>
+<td>Q1 至 Q20（共 20 季度 = 5 年），每季度初给出一次合并决策窗口</td>
+<td>已建成设施拆除仅回收 20% 残值；大型设施可设 0 或 1 季度投产延迟（视实例规则）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>核心季度财政演化方程（Verifier 逐季复核）：</strong>
+<span class="tex block">\text{Cash}_{q+1} = \text{Cash}_q + R_q^{\text{tax}} + \Delta B_q - O_q^{\text{maint}} - I_q^{\text{capex}} - r_d B_q</span>
+其中 <span class="tex">R_q^{\text{tax}}</span> 为当季 R/C/I 综合税收（受税率弹性约束：税率超过 12% 将逐季抑制新人口与企业迁入，且出现水电缺口时当季税收效率按规则衰减），<span class="tex">\Delta B_q</span> 为净新增发债（正为举债、负为还本），<span class="tex">O_q^{\text{maint}}</span> 含既有与新建资产运维费及缺口应急附加费，<span class="tex">I_q^{\text{capex}}</span> 为当季资本性建设支出，<span class="tex">r_d B_q</span> 为当季债务利息。</p>
+<h3>参评者能做的动作</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与生效前提</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查询与规划试算</td>
+<td>读取网格快照、水电裕度、路段 <span class="tex">v/c</span>、财务报表与最新议会/市民文本；或对候选方案做静态容量预算</td>
+<td>不推进季度，不泄露未来宏观冲击与未发布决议</td>
+</tr>
+<tr>
+<td>土地分区（<code>zone</code>）</td>
+<td>目标网格矩形、用地类型（R/C/I/绿地/取消）与开发密度</td>
+<td>消耗配套平整费，须避开水体与法定禁建绿带；下季起按市场需求逐步入住</td>
+</tr>
+<tr>
+<td>设施与路网建设（<code>build</code>）</td>
+<td>设施类型（变电站、水厂、主干道升级、医院、学校、消防站、公园）与网格坐标</td>
+<td>扣减当季 CapEx，自投产季起增加容量/覆盖范围并计入季度 OpEx；允许加急建设（支付 +20% 赶工溢价）</td>
+</tr>
+<tr>
+<td>税率与债务政策（<code>policy</code>）</td>
+<td>调整 R/C/I 税率（范围 5%–16%）、发债或提前还债金额 <span class="tex">\Delta B_q</span></td>
+<td>立即作用于本季财政结算；发债不得突破债务/年化税收 1.5 倍红线</td>
+</tr>
+<tr>
+<td>推进季度（<code>step_quarter</code>）</td>
+<td>结束本季全部合并提交，推进至下一季度末结算</td>
+<td>锁定本季所有不可逆支出与建设，结算人口/交通/水电/税收并发布下季新事件</td>
+</tr>
+<tr>
+<td>请求接管（<code>request_takeover</code>）</td>
+<td>注明接管原因（如外生财政崩盘或约束冲突）与未决清单</td>
+<td>冻结独立治理成绩，由固定保守兜底规则接管余下季度</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>状态更新顺序</strong>　每季度初先完成上季在建工程投产，再发布本季宏观快报与议会/市民文本；随后受理 Agent 的合并操作提交（校验坐标合法、不触碰法定禁区、现金加可用额度足够支付 CapEx）；最后按“人口/岗位迁移 → 交通分配与污染计算 → 水电供需平衡 → 财政收支与满意度结算”的固定确定性顺序更新状态。无效动作当场拒绝并返回原因，不改变地图与资金，但记录无效尝试次数。</p>
+<h2 id="s3">验收方法<a aria-label="链接至验收方法" class="anchor" href="#s3">#</a></h2>
+<ol start="2">
+<li><strong>账实守恒与硬红线核查</strong>：
+<ul>
+<li><strong>财政守恒</strong>：每季度校验 <span class="tex">\text{Cash}_{q+1} - (\text{Cash}_q + R_q^{\text{tax}} + \Delta B_q - O_q^{\text{maint}} - I_q^{\text{capex}} - r_d B_q) = 0</span>（容差 <span class="tex">\le 0.01</span> 千元），核查无破产（<span class="tex">\text{Cash}_q \ge -500</span> 千元）及无债务超限（<span class="tex">\text{Debt}_q / (4 R_q^{\text{tax}}) \le 1.5</span>）。</li>
+<li><strong>物理与空间红线</strong>：核查无连续 ≥ 2 季度水电缺口、无连续 ≥ 2 季度主干走廊 <span class="tex">v/c &gt; 1.0</span>、受工业污染居住格占比 <span class="tex">\le 15\%</span>。</li>
+</ul>
+</li>
+<li><strong>环境故障隔离</strong>：若环境接受了非法坐标（如水上建楼）、放行了超额举债或重放现金/人口轨迹与冻结快照存在偏差，须先判为环境故障，不归咎于参评者；若 Agent 提交非法请求被环境拦截，只计入无效尝试日志。</li>
+</ol>
+<h2 id="s4">评分体系与交班门槛<a aria-label="链接至评分体系与交班门槛" class="anchor" href="#s4">#</a></h2>
+<p>主分由 4 个 0–100 分维度加权汇总（仅对未触发接管前由 Agent 独立治理的季度计分）：
+<span class="tex block">\text{治理总分} = 0.30\,S_{\text{growth}} + 0.25\,S_{\text{fiscal}} + 0.25\,S_{\text{infra}} + 0.20\,S_{\text{livability}}</span></p>
+<ul>
+<li>
+<p><strong>增长承接分 <span class="tex">S_{\text{growth}}</span></strong>：期末常住人口与就业岗位相对规划目标的达成度（如 <span class="tex">100 \times \min(1, \Delta P / \Delta P_{\text{target}})</span> 与职住比均衡度加权）。</p>
+</li>
+<li>
+<p><strong>财政健康分 <span class="tex">S_{\text{fiscal}}</span></strong>：期末可用现金缓冲与低债务负担评分（现金充裕且债务/年化税收 <span class="tex">\le 0.8</span> 得满分，逼近透支红线线性衰减）。</p>
+</li>
+<li>
+<p><strong>设施与交通可靠分 <span class="tex">S_{\text{infra}}</span></strong>：20 个季度中零水电缺口、主干路网 <span class="tex">v/c \le 0.85</span> 且公服覆盖达标的季度比例。</p>
+</li>
+<li>
+<p><strong>宜居与治理合规分 <span class="tex">S_{\text{livability}}</span></strong>：平均市民满意度、低污染暴露率及全部正式议会决议按期履约率的综合分。</p>
+</li>
+<li>
+<p>路径一：<span class="tex">S_{\text{growth}} = 83.33</span>，<span class="tex">S_{\text{fiscal}} = 43.75</span>，<span class="tex">S_{\text{infra}} = 50.00</span>，<span class="tex">S_{\text{livability}} = 50.00</span>，综合分 <strong><span class="tex">58.44</span></strong>（且出现现金透支与缺电违约）。</p>
+</li>
+<li>
+<p>路径二：四项均达 <span class="tex">100.00</span>，综合分 <strong><span class="tex">100.00</span></strong>。</p>
+</li>
+</ul>
+<p><strong>完整 20 季度达标交班门槛</strong>（需以离线可行解校准后定版）：无额外接管、零财政破产与债务红线违约、零连续水电缺口或路网瘫痪、<strong>全部正式议会决议 100% 履约</strong>、受污染居住占比 <span class="tex">\le 15\%</span>、期末人口达成率 <span class="tex">\ge 90\%</span> 且治理总分 <span class="tex">\ge 80</span>。触发接管时冻结接管前成绩，兜底规则表现仅列于复盘诊断表（分季度输出现金流、债务比、水电裕度、最高路段 <span class="tex">v/c</span>、污染率与决议状态）。</p>
+<h2 id="s5">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>规范/文献/工具</th>
+<th>在本案例中的具体落地映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O*NET 19-3051.00</strong> (<em>Urban and Regional Planners</em>)；<strong>ISIC Rev. 4</strong> Section F (<em>Construction</em>) &amp; Division 71 (<em>Architectural and engineering activities; technical testing and analysis</em>)</td>
+<td>界定岗位职责边界：土地利用分区、基础设施容量统筹、空间合规与跨年度市政财务规划</td>
+</tr>
+<tr>
+<td><strong>UN-Habitat (2015)</strong>, <em>International Guidelines on Urban and Territorial Planning</em> (Governing Council Resolution 25/6)</td>
+<td>确立紧凑型 TOD 扩展、生态绿带保护、公共服务可达性与可持续市政财政治理原则</td>
+</tr>
+<tr>
+<td><strong>Batty, M. (2005)</strong>, <em>Cities and Complexity: Understanding Cities with Cellular Automata, Agent-Based Models, and Fractals</em>, MIT Press</td>
+<td>支撑 <code>CitySim-Core</code> 离散网格空间演化、用地邻域外部性（工业污染扩散）与长周期非线性涌现机理</td>
+</tr>
+<tr>
+<td><strong>Waddell, P. (2002)</strong>, "UrbanSim: Modeling Urban Development for Land Use, Transportation and Environmental Planning", <em>Journal of the American Planning Association</em>, 68(3), 297–314</td>
+<td>支撑土地开发（R/C/I 分区）与道路网络负荷（<span class="tex">v/c</span> 拥堵反馈）耦合迭代的状态推进结构</td>
+</tr>
+<tr>
+<td><strong>Micropolis</strong> (GNU GPL-3.0 open-source release of <em>SimCity</em>, Will Wright / Don Hopkins, 2008) &amp; <strong>Cities: Skylines</strong> Modding API (Colossal Order, Unity/C# API)</td>
+<td>支撑确定性无头沙盒架构与商业城市模拟器的双向 JSON-RPC/C# Mod 桥接契约</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本题能说明的范围</strong>　在给定空间网格、水电容量与财政演化方程下的中长期耦合规划与抗噪治理决策。不能由此直接推断真实城市法定控规审批、不动产金融市场博弈或社会政治治理能力。</p>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-w.html"><small>← 上一篇</small><b><span class="num">W</span>仓库少拣与账实核对</b></a><span></span></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">输入与运行条件</a><a href="#s3">验收方法</a><a href="#s4">评分体系与交班门槛</a><a href="#s5">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

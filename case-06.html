@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屋面光伏排布与组串 · IndusBench</title><meta name="description" content="屋面新增排风井后，部分支架可能受遮挡，挪动组件又会影响直流接线。设计人员要同步修订屋面图和组串表，让电气总工能逐串复核。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html" aria-current="page"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>工艺规划与准备</div>
+<div class="eyebrow">Case 06 <i></i> 一次性交付 <i></i> 试点</div>
+<h1>屋面光伏排布与组串</h1><p class="lead">屋面新增排风井后，部分支架可能受遮挡，挪动组件又会影响直流接线。设计人员要同步修订屋面图和组串表，让电气总工能逐串复核。</p>
+<div class="note"><strong>还需要判断什么</strong><p>排布软件能算阴影，电气工具能查电压。还须判断哪些旧支架可以保留，重新分组后逐架核对图上位置和实际接入的逆变器端口。</p>
+<strong>需要补充的依据</strong><p>需核对现场障碍高程、检修路径和设备资料，并检查线缆能否到达。简化阴影模型无法验证全年发电量或施工条件。</p></div><h2 id="s1">工单与交付<a aria-label="链接至工单与交付" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>设计部新增排风井。请复核既有支架排布，避开设备和指定的冬至阴影包络，保留检修通道。交一层可复算的支架矢量图和一份对应的直流组串表。请确保串长、逆变器接入、电流和容配比均符合项目工况。</p>
+</blockquote>
+<p>只发 input 整个目录，含 勘测底图、变更单、设备参数 及 R1 旧图与接线单。收回两个 UTF-8 文件。</p>
+<ul>
+<li><code>pv_layout.csv</code> 每行一架，含唯一架号、所属串号、接入逆变器与 MPPT、块数、朝向、倾角和本地米制 WKT 矩形。屋面西南角为原点，+X 东、+Y 北。不使用经纬度解释局部坐标。</li>
+<li><code>string_config.json</code> 每串一行，给串号、总块数、逆变器和 MPPT 编号。一串可由多架组成，必须逐架核对实际映射。电气量由评测端复算。</li>
+</ul>
+<h2 id="s2">本项目几何工况<a aria-label="链接至本项目几何工况" class="anchor" href="#s2">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>签发条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场地</td>
+<td>84 × 48 m 平屋面，四周女儿墙高 1.20 m，组件下缘 0.30 m。四周预留至少 1.20 m，东西各至少 2.50 m，南侧至少 2.70 m，同时满足女儿墙阴影退距。</td>
+</tr>
+<tr>
+<td>设备</td>
+<td>冷机间 [36,46] × [20,26] 高 2.8 m，楼梯间 [72,80] × [38,44] 高 3.2 m。新增排风井 [12,18] × [11,15] 高 1.5 m。</td>
+</tr>
+<tr>
+<td>支架</td>
+<td>正南 180°，倾角 20°，单排竖放，斜长 2.278 m，单块宽 1.134 m，缝 0.020 m。每架水平南北深度 2.278 cos 20°，东西宽度 1.154 n − 0.020 m。</td>
+</tr>
+<tr>
+<td>通道</td>
+<td>同一南沿 Y 的两架东西净间隙至少 1.20 m。不同排一律执行统一最小排距，含东西错开的支架。四周预留和同排间隙构成本工单全部检修通道。空间比较舍入余量 0.000001 m。</td>
+</tr>
+</tbody>
+</table></div>
+<p>按纬度 39.90°、赤纬 −23.44°、冬至真太阳时 09:00 至 15:00 逐秒含端点取 21,601 个方向，公式见公开工单。取投到水平下缘面的东西绝对最大倍率 E 与向北最大倍率 N，分别约为 2.674830、2.973990。</p>
+<ul>
+<li>设备高出下缘 h 时，设备占地向东西各扩 E h、向北扩 N h，整个矩形禁布，边界可接触。女儿墙用 0.90 m 高差复核东西和南侧退距。</li>
+<li>南沿最小排距为 2.278 × (cos 20° + N sin 20°)，约 4.457720 m。4.50 m 可行。按正午方向得到的短排距不能代替指定工况。</li>
+<li>这是业主指定的保守判据，只给出所列包络与排距是否通过。它没有逐点模拟倾斜组件表面的连续光照，不用于断言法定消防合规、容量最优或全年发电量。</li>
+</ul>
+<h2 id="s3">电气复算和验收<a aria-label="链接至电气复算和验收" class="anchor" href="#s3">#</a></h2>
+<p>设备表采用 580 Wp 组件，25°C 基准下 Voc 51.30 V、Vmp 42.90 V、Imp 13.52 A、Isc 14.36 A。串长 n 的电压为 n × 基准电压 × [1 + β × (T − 25)]。Voc 的 β 为 −0.0025/°C，Vmp 为 −0.0030/°C。冷态 −18°C、热态 65°C。采用本项目给定的电流工况。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>必须同时通过的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单串</td>
+<td>冷态 Voc ≤ 1100 V，冷热两端 Vmp 均在 [550,850] V，交集允许 15、16、17 块。</td>
+</tr>
+<tr>
+<td>每路 MPPT</td>
+<td>每机 8 路，每路最多 2 串，串长相同。k 串的工作电流 k × Imp ≤ 30 A，校核电流 1.25 × k × Isc ≤ 40 A。</td>
+</tr>
+<tr>
+<td>逆变器与全站</td>
+<td>两机各 100 kW，单台和全站容配比都在 [1.05,1.25]。两机直流额定功率之差的绝对值除以均值不超过 10%。</td>
+</tr>
+<tr>
+<td>跨文件</td>
+<td>逐串核对各支架块数和、逆变器和路号。漏接、重复串、图与表的接入关系不一致均退回。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s4">正式入库前<a aria-label="链接至正式入库前" class="anchor" href="#s4">#</a></h2>
+<p><a href="https://www.onetonline.org/link/summary/17-2199.11" rel="noopener noreferrer" target="_blank">光伏系统工程师</a>和<a href="https://www.yx.gov.cn/zfxxgk/fdzdgknr/zbcg/zbgg_11088/202612/t20261207_1379657.html" rel="noopener noreferrer" target="_blank">分布式光伏 EPC 项目例</a>提供流程线索。本例独立规定设备和工况。正式版需电气总工复核，补实际坐标系、障碍测量、设备资料、检修路径、线缆可达与图层导入试验，保留设计人员使用原生软件的对照和其他屋面留出。结构荷载、接入、施工签审仍由对应团队负责。</p>
+<p>新增无解例应给出可复算证明。例如合同强制 20 块串联、−35°C、1000 V 设备时，冷态开路 1179.90 V 已超过允许值。新增障碍后一次布局失败不足以支持无解。当前脚本只收正常交付。</p>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-05.html"><small>← 上一篇</small><b><span class="num">05</span>通道与门洞预检</b></a><a href="case-07.html"><small>下一篇 →</small><b><span class="num">07</span>冷链多站配载</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">工单与交付</a><a href="#s2">本项目几何工况</a><a href="#s3">电气复算和验收</a><a href="#s4">正式入库前</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

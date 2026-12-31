@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 打印备件设计 · IndusBench</title><meta name="description" content="标签收卷器换过轴，原供应商又已停产。制图员要结合旧图、换轴通知和配合件重建卷芯转接套，让打样室能核对装配并准备试制。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html" aria-current="page"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>工程设计与制作</div>
+<div class="eyebrow">Case 01 <i></i> 一次性交付 <i></i> 试点</div>
+<h1>3D 打印备件设计</h1><p class="lead">标签收卷器换过轴，原供应商又已停产。制图员要结合旧图、换轴通知和配合件重建卷芯转接套，让打样室能核对装配并准备试制。</p>
+<div class="note"><strong>还需要判断什么</strong><p>切片软件能检查网格能否加工。还要判断哪些旧图尺寸依然有效，核对装配方向，并确认实体和打印文件出自同一修订版。</p>
+<strong>需要补充的依据</strong><p>需用真实换件记录、切片预设和装机反馈核实公差。仿真能装入的零件，仍要检验打印偏差和实际使用中的磨损。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>请按本批生效尺寸重建转接套，保留安装基准、定位方向与螺钉接口。交一份供工程师复核的实体和一份供打样室直接切片的网格。两者应代表同一修订版。不要把配合件一起导出。</p>
+<p>资料有冲突时，以本批已签发的变更为先，未变更的项目沿用图纸。配合件用于复核实际装配。若存在无法消除的矛盾，指出具体位置，不能自行改变安装接口。</p>
+</blockquote>
+<p><strong>Output 交付物（<code>output/</code> 目录）</strong></p>
+<ul>
+<li><strong>正常可解工单</strong>：提交 <code>output/adapter.step</code>（供工程师复核的实体）和 <code>output/adapter.stl</code>（供打样室直接切片的二进制三角网格）。两份均以毫米为数值单位，按图纸基准放置，STL 沿用 STEP 的原点、方向和比例。不得包含配合件，不以文字说明或脚本替代成品文件。</li>
+<li><strong>无法消除的真实冲突（升级校准样本）</strong>：若发现已签发变更与配合件存在硬干涉等无法在规则内消除的矛盾，<strong>不得</strong>自行修改安装接口或强行提交错误模型，应改为仅提交 <code>output/escalation.md</code>，按交件规范的 Markdown 标题和 JSON 证据块写明冲突来源文件、特征、受限方向、两平面坐标及用尽公差后的最小干涉量（同时提交成品模型与升级说明视为无效交件）。</li>
+</ul>
+<h2 id="s2">公开资料<a aria-label="链接至公开资料" class="anchor" href="#s2">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>文件内容</th>
+<th>为什么必须读它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input/LA-27_R1.pdf</code></td>
+<td>端面俯视、轴向剖视和各特征尺寸说明，标明单位和基准</td>
+<td>重建主体、台阶、孔和缺口，区分沉孔从哪一面加工</td>
+</tr>
+<tr>
+<td><code>input/EC-27_R2.pdf</code></td>
+<td>本批签发的换轴变更，附明确标注“作废”的早期建议</td>
+<td>确认 D 形孔最终尺寸，识别保留的旧接口与作废项</td>
+</tr>
+<tr>
+<td><code>input/mating_parts.step</code></td>
+<td>已按安装位置装配的 D 轴、卷芯环、定位舌和两只螺钉包络，共五个独立实体</td>
+<td>复核实际装配间隙、方向定位与螺钉头落座</td>
+</tr>
+<tr>
+<td><code>input/print_profile.ini</code></td>
+<td>锁定的切片预设（打印空间、喷嘴、层高、朝向、显式开启底板支撑、禁缩放，原网格单独验收）</td>
+<td>把“可供试制”落实到确定的切片行为</td>
+</tr>
+<tr>
+<td><code>input/delivery_spec.md</code></td>
+<td>交件要求：文件命名、单位、基准约定、几何与网格验收公差、冲突升级规则</td>
+<td>公开所有影响得分与退回的业务规则</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">作答与验收环境<a aria-label="链接至作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<p>工位可使用 CAD、Python 和切片工具，自由试算。正式提交冻结一个目录。评测侧用 Windows x64、Python 3.10、Gmsh 4.13.1 的 OpenCASCADE 内核、libigl 2.6.1 和 PrusaSlicer 2.9.0 读回。版本、依赖、重建和单次验收命令见运行说明。</p>
+<p>虚拟空间 120 × 120 × 100 mm，0.4 mm 喷嘴，0.2 mm 首层及常规层高。法兰面向下，仅切片时移至床面中心。预设同时写入 <code>support_material = 1</code> 与 <code>support_material_buildplate_only = 1</code>。后者单独启用时实测无支撑。<a href="https://help.prusa3d.com/article/corrupted-3d-models-for-printing_2205" rel="noopener noreferrer" target="_blank">Prusa 官方资料</a>说明切片器会自行尝试修补，所以先验原始 STL，禁止用软件自动修补后的结果掩盖缺面。</p>
+<h2 id="s4">当前程序如何验收<a aria-label="链接至当前程序如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>STEP 和配合件</h3>
+<ol>
+<li>读回一个正体积实体，检查基准包围盒、游离面线点。用标注尺寸向材料内外各构造公差带，分别计算缺料、多料体积，超限残差各不得超过 0.001 mm³。全实体布尔核查可发现采样面之间的薄膜；CAD 有效性由导入、重网格及布尔运算检验，尚未单列完整 B-Rep 有效性证明。</li>
+<li>正装时按规定直线插入路径，把 D 轴、卷芯环、定位舌和两螺钉在零件范围内的扫掠体分别与 STEP 求交。单项交集须 ≤0.001 mm³，绕轴 180° 的 D 轴必须产生 &gt;0.001 mm³ 的相交体积。公差带判定与配合判定都不能省略，旧孔虽然能套入仍会因版次尺寸不符被退回。</li>
+</ol>
+<h3>原始 STL、版次与切片</h3>
+<ol>
+<li>核查二进制 STL 的三角形、边配对、单连通壳、顶点流形、绕序、有向体积、三通孔件的拓扑及自交。法向依据三角形绕序计算。</li>
+<li>重新对提交 STEP 剖分表面，最大目标边长 0.85 mm，每圆周目标 128 段。双向比较顶点、边中点、面重心到对方三角面的距离，最大值 ≤0.08 mm。它是采样近似，不能保证任意两采样点之间也满足连续距离上界。</li>
+<li>在独立临时目录运行锁定预设。区分零件和支撑，核查从 0.2 至 32.0 的 160 个零件高度均有外轮廓，两沉孔下方各有支撑段，非支撑挤出路径不穿入孔中心 1 mm 半径。输出仅作数字检查，临时打印指令随验收结束清理。没有验证打印材料、收缩、强度或耐久性。</li>
+</ol>
+<h2 id="s5">评分和退回条件<a aria-label="链接至评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>以首次正式交付能否独立通过全部门槛为主结果，按可解委托、正确升级分别统计，并报告误升级和漏升级。程序返回第一项退回原因及已完成检查的测量值。以下旧版百分权重仅保留作扩展诊断设计，当前脚本不据此打分，不可用部分分替代接收。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align:right">分值</th>
+<th>核查依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实体与基准</td>
+<td style="text-align:right">10</td>
+<td>一个有效实体、单位、轴向及原点正确</td>
+</tr>
+<tr>
+<td>主体尺寸</td>
+<td style="text-align:right">12</td>
+<td>法兰、筒体、台阶和总高</td>
+</tr>
+<tr>
+<td>换轴修订</td>
+<td style="text-align:right">18</td>
+<td>孔径、平面位置、朝向、全长贯通</td>
+</tr>
+<tr>
+<td>法兰接口</td>
+<td style="text-align:right">15</td>
+<td>两孔孔距、直径、沉孔面与深度、缺口</td>
+</tr>
+<tr>
+<td>装配与防错</td>
+<td style="text-align:right">15</td>
+<td>正向装配、插入路径、反向阻挡</td>
+</tr>
+<tr>
+<td>材料边界</td>
+<td style="text-align:right">10</td>
+<td>无隐藏封堵、超差去料或额外材料</td>
+</tr>
+<tr>
+<td>网格与版本一致</td>
+<td style="text-align:right">12</td>
+<td>网格有效、比例正确，关键几何与 STEP 一致</td>
+</tr>
+<tr>
+<td>可切片</td>
+<td style="text-align:right">8</td>
+<td>预设输出非空，指定关键截面与贯通关系正确</td>
+</tr>
+</tbody>
+</table></div>
+<p>当前返回稳定原因码及数值，例如错版 STL 的 <code>VERSION_OR_SURFACE</code> 同时给出两个方向最大采样距离及位置。后续逐特征诊断应合并同源错误，避免把同一缺陷重复计为多次返工。</p>
+<h2 id="s6">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s6">#</a></h2>
+<h3>规则与参数溯源映射</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>题目规则 / 参数</th>
+<th>对应标准、工具或文献依据</th>
+<th>选用说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>岗位与行业归类</td>
+<td>O*NET 17-3013.00（Mechanical Drafters）；ISIC Rev. 4 Section C（Manufacturing）</td>
+<td>界定从工程图纸与变更单恢复可制造三维模型的一线机械制图岗位</td>
+</tr>
+<tr>
+<td>二维工程图主/俯/剖视图与基准表达</td>
+<td>ISO 128-1:2020、ISO 128-3:2022；ASME Y14.5-2018</td>
+<td>规范视图投影、剖视标注与基准面/轴系定义</td>
+</tr>
+<tr>
+<td>M3 安装通孔 Ø3.4 mm 与螺钉头沉孔配合</td>
+<td>ISO 273（M3 中等装配系列通孔 3.4 mm）；ISO 7380（M3 盘头内六角螺钉头部尺寸上限 Ø5.7 × 1.65 mm）</td>
+<td>本题按合成 M3 螺钉杆径 3.0 mm 与头径 5.6 mm/深 1.6 mm 包络件检查落座，不代替供应商尺寸复验</td>
+</tr>
+<tr>
+<td>装配、切片与几何数字阈值</td>
+<td>ISO 286-1、ISO/ASTM 52910 作为设计背景，实际参数由试点工单指定</td>
+<td>0.2–0.5 mm 间隙、0.05/0.08 mm 阈值、支撑区域及层数都是项目约定，未宣称由标准直接规定</td>
+</tr>
+<tr>
+<td>STEP 实体交换格式与几何核验</td>
+<td>ISO 10303-21:2016；ISO 10303-242；Open CASCADE Technology（OCCT）</td>
+<td>采用明文 STEP 实体交换，通过参数化公差带实体而非通用壳体偏置规避 OCCT 尖边退化</td>
+</tr>
+<tr>
+<td>自动化建模与批处理切片验收</td>
+<td>CadQuery / FreeCAD；PrusaSlicer CLI（<code>--export-gcode</code>、<code>--load</code>、<code>--center</code>、<code>support_material</code> 与 <code>support_material_buildplate_only</code>）</td>
+<td>实现跨建模工具的确定性几何检验与无头批处理切片核验</td>
+</tr>
+</tbody>
+</table></div>
+<h3>参考文献</h3>
+<ol>
+<li>U.S. Department of Labor, Employment and Training Administration. <em>O</em>NET OnLine: 17-3013.00 — Mechanical Drafters*. https://www.onetonline.org/link/summary/17-3013.00</li>
+<li>United Nations, Department of Economic and Social Affairs (2008). <em>International Standard Industrial Classification of All Economic Activities (ISIC), Revision 4</em>. Statistical Papers, Series M No. 4/Rev.4, Section C (Manufacturing).</li>
+<li>ISO 128-1:2020. <em>Technical product documentation (TPD) — General principles of representation — Part 1: Introduction and fundamental requirements</em>; ISO 128-3:2022. <em>Part 3: Views, sections and cuts</em>. International Organization for Standardization.</li>
+<li>ASME Y14.5-2018. <em>Dimensioning and Tolerancing</em>. American Society of Mechanical Engineers.</li>
+<li>ISO 286-1:2010. <em>Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits</em>. International Organization for Standardization.</li>
+<li>ISO 273:1979. <em>Fasteners — Clearance holes for bolts and screws</em>; ISO 7380-1:2022. <em>Fasteners — Button head screws with reduced loadability — Part 1: Hexagon socket button head screws</em>. International Organization for Standardization.</li>
+<li>ISO/ASTM 52910:2018. <em>Additive manufacturing — Design — Requirements, guidelines and recommendations</em>. ISO / ASTM International.</li>
+<li>ISO 10303-21:2016. <em>Industrial automation systems and integration — Product data representation and exchange — Part 21: Implementation methods: Clear text encoding of the exchange structure</em>; ISO 10303-242. <em>Part 242: Application protocol: Managed model-based 3D engineering</em>.</li>
+<li>Open CASCADE SAS. <em>Open CASCADE Technology (OCCT) Documentation</em>. https://dev.opencascade.org/ ; CadQuery Documentation. https://cadquery.readthedocs.io/</li>
+<li>Prusa Research. <em>PrusaSlicer Command Line Interface Documentation</em> (<code>--export-gcode</code>, <code>--load</code>, <code>--center</code>, <code>support_material_buildplate_only</code>). https://help.prusa3d.com/</li>
+</ol>
+</article><nav class="pager" aria-label="相邻页面"><a href="catalog.html"><small>← 上一篇</small><b>场景目录</b></a><a href="case-02.html"><small>下一篇 →</small><b><span class="num">02</span>控制板改版布线</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">公开资料</a><a href="#s3">作答与验收环境</a><a href="#s4">当前程序如何验收</a><a href="#s5">评分和退回条件</a><a href="#s6">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

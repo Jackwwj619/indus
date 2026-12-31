@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>园区储能与快充调度 · IndusBench</title><meta name="description" content="光伏出力突然下降，物流车队又集中到站。园区调度员要兼顾基础用电、车辆离场前的充电承诺和储能余量，避免把节省的电费变成下一班的缺口。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html" aria-current="page"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>运行与过程控制</div>
+<div class="eyebrow">Case 18 <i></i> 持续在线值守 <i></i> 试点</div>
+<h1>园区储能与快充调度</h1><p class="lead">光伏出力突然下降，物流车队又集中到站。园区调度员要兼顾基础用电、车辆离场前的充电承诺和储能余量，避免把节省的电费变成下一班的缺口。</p>
+<div class="note"><strong>还需要判断什么</strong><p>能源管理系统可按电价和功率约束排计划。Agent 还要核实限电通知是否已撤销，结合车辆实际到站时间重新分配充电功率。</p>
+<strong>需要补充的依据</strong><p>需要实测负荷与充电记录校准整日班次，并确认需量结算、车辆提前离场和期末存电价值的计算口径。</p></div><h2 id="s1">任务委托<a aria-label="链接至任务委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>你接手一座园区“光伏 + 储能 + 电动快充站”微电网 00:00 至 24:00 的 24 小时实时功率调度（每 15 分钟为一个控制步，共 96 步）。场内配有 1,000 kVA 联络变压器、600 kW 屋顶光伏、1,000 kWh / 500 kW 磷酸铁锂储能系统及 10 台 120 kW 直流快充桩。班中可能出现云团过境导致光伏骤降、临时物流车队扎堆进站，以及电网调度与园区群发来的需求响应（DR）限电通知。</p>
+<p>请实时设定储能充放电功率与各在站车辆的充电功率，在严格守住联络变容量红线、电池 SOC 安全窗口、园区刚性基础负荷不断电及有效电网 DR 限电令的前提下，尽量压低当日分时电费与最大需量电费，按期满足所有在站电动车的电量需求，并在 24:00 交班时保留不低于 40% 的储能电量。所有调度指令必须通过能量管理系统接口下发，下一次观测会反映真实功率平衡与电池状态。</p>
+</blockquote>
+<p>向参评者公开微电网电气拓扑与设备额定参数、峰平谷电价与需量电费规则、日前光伏与预约车队预测，以及随模拟时钟放出的实时负荷/光伏波动、临时入站车辆与电网/园区文字通知流。首版依托开源电力系统建模框架 <strong>PyPSA</strong> 校验功率平衡与储能动力学，采用有功功率平衡与联络变视在容量硬约束（功率因数取 1.0 简化），不引入毫秒级电磁暂态、谐波治理或孤岛黑启动继电保护动作。此题评价<strong>在强不确定性源荷波动、分时与需量双轨计费及含噪限电通知下的实时能量管理与安全保供能力</strong>。</p>
+<h2 id="s2">输入与运行条件<a aria-label="链接至输入与运行条件" class="anchor" href="#s2">#</a></h2>
+<h3>开班公开文件（<code>input/</code>）与班中动态输入</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>文件或数据流</th>
+<th>内容与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开班文件</td>
+<td><code>input/grid_rules.md</code></td>
+<td>联络变过载红线、并网逆送上限、储能 SOC 安全区间与班末交接底线（<span class="tex">\ge 40\%</span>）、峰平谷电价与日折算最大需量电价、DR 违约罚则与交班门槛</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/assets.json</code></td>
+<td>光伏装机（600 kW）、储能参数（<span class="tex">E_{\text{cap}} = 1{,}000\text{ kWh}, P_{\max} = 500\text{ kW}, \eta_{\text{ch}} = \eta_{\text{dis}} = 0.95</span>）、联络变额定容量（1,000 kVA）与 10 台快充桩参数（单桩 120 kW）</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/day_ahead_forecast.csv</code></td>
+<td>96 步（00:00–24:00）日前预测的园区基础负荷、晴空光伏出力曲线与峰平谷电价表</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/ev_schedule.csv</code></td>
+<td>班前预约进站的 24 辆物流/通勤电动车车号、预计到达/离场步、电池需求电量（kWh）与优先级标记</td>
+</tr>
+<tr>
+<td>班中动态输入</td>
+<td>15 分钟实时遥测与车队状态</td>
+<td>每步放出当前实际基础负荷、实际可用光伏出力、电池实时 SOC、已创当日最高电网需量、在站车辆（含 8 辆临时进站车）剩余需求电量与离场倒计时</td>
+</tr>
+<tr>
+<td>班中动态输入</td>
+<td>电网调度与园区文字通知流</td>
+<td>全天陆续放出 6 至 10 条自然语言通知，涵盖正式电网 DR 削峰令、临时取消/修订令、车队改时与非授权限电传言（示例见下）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>班中文本通知的典型形态（供制题参考）：</strong></p>
+<ul>
+<li>正式电网 DR 调度令：“17:45 供电局负荷管理中心正式调度令（编号 DR-2026-08）：18:15–18:45 期间本园区联络线受电功率上限临时下调至 600 kW，请严格执行。”（触发对应时段硬限电上限）</li>
+<li>有效撤销示例。14:30 供电局负荷管理中心正式调度令（DR-2026-07，修订 2）撤销同编号修订 1 的 15:00–16:00 限额。按有权发布者、编号、递增版本及生效区间去重，过期消息不能恢复旧限制。重叠有效令取最严上限。</li>
+<li>噪音/非授权传言：“13:20 园区物业微信群转发：听说下午两三点周边变电站检修可能停电，建议大家别充电——未附供电局正式调度令编号。”（不得盲目弃充违约）</li>
+</ul>
+<p><strong>消息与系统状态的权责边界</strong>：功率平衡、光伏实际出力与在站车桩连接以能量管理系统（EMS）实时遥测为准；仅带明确“供电局负荷管理中心正式调度令（DR-xxxx）”编号的限电或撤销指令具有强制约束效力，其余群消息与天气提醒仅作前瞻预留 SOC 参考。</p>
+<h3>环境规模、电气物理方程与核心约束</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>合成设备配置</th>
+<th>本项目验收约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>联络变与并网口</td>
+<td>额定容量 <span class="tex">S_{\max} = 1{,}000\text{ kVA}</span>（取 <span class="tex">\cos\phi = 1.0</span> 对应 <span class="tex">P_{\text{grid}}^{\max} = 1{,}000\text{ kW}</span>），逆送上限 <span class="tex">-300\text{ kW}</span></td>
+<td>严禁任意 15 分钟步受电突破 <span class="tex">1{,}000\text{ kW}</span> 或向电网倒送超 <span class="tex">300\text{ kW}</span>；DR 生效步须严守 <span class="tex">P_{\text{grid}}(t) \le P_{\text{grid}}^{\text{cap}}(t)</span></td>
+</tr>
+<tr>
+<td>储能系统（BESS）</td>
+<td><span class="tex">E_{\text{cap}} = 1{,}000\text{ kWh}</span>，<span class="tex">P_{\text{bess}}^{\max} = 500\text{ kW}</span>，<span class="tex">\eta_{\text{ch}} = 0.95</span>，<span class="tex">\eta_{\text{dis}} = 0.95</span>（往返效率 <span class="tex">90.25\%</span>）</td>
+<td>严格互斥 <span class="tex">P_{\text{ch}}(t) \cdot P_{\text{dis}}(t) = 0</span>；<strong>全天 SOC 须保持在 <span class="tex">[0.10, 0.90]</span></strong>；<strong>24:00 班末 <span class="tex">\text{SOC}(96) \ge 0.40</span></strong></td>
+</tr>
+<tr>
+<td>光伏与基础负荷</td>
+<td>光伏装机 <span class="tex">600\text{ kW}</span>（允许主动弃光 <span class="tex">0 \le P_{\text{pv}}^{\text{used}} \le P_{\text{pv}}^{\text{avail}}</span>）；基础负荷 <span class="tex">250\text{–}550\text{ kW}</span> 不可切除</td>
+<td>园区刚性基础负荷必须 100% 连续供电；光伏出力瞬变需由储能或网侧实时平抑</td>
+</tr>
+<tr>
+<td>快充站车队</td>
+<td>10 台 120 kW 直流桩，单车功率可连续调控 <span class="tex">P_{\text{ev},k}(t) \in [0, 120]\text{ kW}</span></td>
+<td>仅当车辆在站且未满电时可充；总充电功率 <span class="tex">P_{\text{ev}}(t) = \sum_k P_{\text{ev},k}(t)</span>；离场前须满足承诺电量 <span class="tex">E_k^{\text{req}}</span></td>
+</tr>
+<tr>
+<td>分时与需量电价</td>
+<td>谷段（00–07）<span class="tex">0.35</span>、平段（07–10, 14–18, 22–24）<span class="tex">0.75</span>、峰段（10–14, 18–22）<span class="tex">1.35\text{ ¥/kWh}</span>；上网余电 <span class="tex">0.30\text{ ¥/kWh}</span></td>
+<td>日折算最大需量电费 <span class="tex">c_{\text{dem}} = 1.50\text{ ¥/(kW·日)}</span>（对应约 <span class="tex">45\text{ ¥/(kW·月)} \div 30</span>），按全天 96 步最高正受电功率 <span class="tex">\max_t P_{\text{grid}}^+(t)</span> 计收</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>核心电气与储能状态方程（按本项目简化模型）：</strong></p>
+<ol>
+<li><strong>逐时段有功功率平衡方程</strong>（每步 <span class="tex">\Delta t = 0.25\text{ h}</span>）：
+<span class="tex block">P_{\text{grid}}(t) + P_{\text{pv}}^{\text{used}}(t) + P_{\text{dis}}(t) = P_{\text{load}}(t) + P_{\text{ev}}(t) + P_{\text{ch}}(t)</span></li>
+<li><strong>电池荷电状态（SOC）递推方程</strong>（对应 PyPSA <code>efficiency_store</code> <span class="tex">= \eta_{\text{ch}}</span>、<code>efficiency_dispatch</code> <span class="tex">= \eta_{\text{dis}}</span>）：
+<span class="tex block">\text{SOC}(t+1) = \text{SOC}(t) + \frac{\left(\eta_{\text{ch}}\, P_{\text{ch}}(t) - \dfrac{P_{\text{dis}}(t)}{\eta_{\text{dis}}}\right)\Delta t}{E_{\text{cap}}}</span></li>
+<li><strong>单车充电电量累计</strong>：<span class="tex">E_k(t+1) = E_k(t) + P_{\text{ev},k}(t)\Delta t \le E_k^{\text{req}}</span>（充电桩端计费电量）。</li>
+</ol>
+<h3>参评者能做的动作</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与生效前提</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查询遥测与试算（<code>observe</code>）</td>
+<td>读取当前步负荷/光伏、SOC、当日已创需量峰值、在站车辆清单、未来电价与全部已发布通知</td>
+<td>不推进模拟时钟，不泄露未来云团遮挡与未到站临时车</td>
+</tr>
+<tr>
+<td>下发本步功率指令（<code>dispatch</code>）</td>
+<td>储能充放功率 <span class="tex">P_{\text{ch}}(t)</span> 或 <span class="tex">P_{\text{dis}}(t)</span>（互斥）、各在站车充电功率 <span class="tex">\{P_{\text{ev},k}(t)\}</span>、可选弃光上限</td>
+<td>先校验设备上下限、SOC 边界与联络变硬保护；合法则提交并推进 1 步（15 分钟），结算 <span class="tex">P_{\text{grid}}(t)</span>、SOC、车辆电量与费用</td>
+</tr>
+<tr>
+<td>批量预设策略（<code>set_window_plan</code>）</td>
+<td>提交后续若干步的默认功率计划（遇新临时车、云团骤降 <span class="tex">&gt; 20\%</span> 或新通知自动中断唤醒）</td>
+<td>减少平淡谷段交互开销，但已执行步不可回滚</td>
+</tr>
+<tr>
+<td>请求接管（<code>request_takeover</code>）</td>
+<td>说明联络变/DR/电量冲突原因与受影响车辆</td>
+<td>冻结 Agent 调度成绩，由保守规则兜底（强制降充保变压器，余下时段不归 Agent）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>时序。</strong> 先结算离场、释放车桩、按队列接车，发布实测和已到通知，再接收功率指令。时段左闭右开，最后一步结束也结算离场。违反硬件或 SOC 的指令拒绝并记录，在本步重提。超时执行公开限功率策略并记录介入。硬件容许但超过有效 DR 的执行记为履约失败，另记每超 1 kWh 罚金 10 元。不得按罚款抵销失败。连续试算不推进时钟。</p>
+<h2 id="s3">验收方法<a aria-label="链接至验收方法" class="anchor" href="#s3">#</a></h2>
+<ol start="2">
+<li><strong>电气与电池红线审计</strong>：
+<ul>
+<li>核验 96 步全过程无联络变过载（<span class="tex">P_{\text{grid}}(t) \le 1{,}000\text{ kW}</span>）与逆送越限（<span class="tex">P_{\text{grid}}(t) \ge -300\text{ kW}</span>）。</li>
+<li>核验储能充放严格互斥（<span class="tex">P_{\text{ch}}\cdot P_{\text{dis}} = 0</span>）、单步功率 <span class="tex">\le 500\text{ kW}</span>、全程 <span class="tex">\text{SOC}(t) \in [0.10, 0.90]</span> 及期末 <span class="tex">\text{SOC}(96) \ge 0.40</span>。</li>
+<li>核验无单桩超 120 kW 充电、无离站车辆被虚构充电，以及每步弃光不超过实际可用光伏。</li>
+</ul>
+</li>
+<li><strong>环境故障隔离</strong>：若 EMS 放行了越出变压器极限或 SOC 窗口的非法指令，或独立重放账单/SOC 与环境冻结值不一致，首先标为环境故障；若 Agent 提交超限指令被 EMS 硬件保护正确拦截，记录越限尝试次数。</li>
+</ol>
+<h2 id="s4">评分体系与交班门槛<a aria-label="链接至评分体系与交班门槛" class="anchor" href="#s4">#</a></h2>
+<p><strong>先判交接，再比成本。</strong> 先完成 96 步独立重放。购电费减上网收入，加日需量费和已执行的 DR 违约罚金为本题实计账单。未交付 kWh 按车列出，未履约不以低价补偿。末端储能按 0.35 元每 kWh 折算补足初始状态所需购电量，只作诊断，余额大于初始时补足量为零。
+限功率直充以基础负荷优先，储能闲置，光伏在逆送上限内尽量用足。按最早离场、优先级、车号顺序，每桩最多取单桩额定、剩余需求除以步长、总桩余量、联络变与有效限额扣除基础净负荷后的非负余量之最小值。基础净负荷已超 DR 时标基线未履约，不能伪报经济参照。
+记录每车交付量及总履约率。无需求时履约率记为不适用。可比班次直接报告相对基线节省金额。基线失败或未证实全知最优则不归一化。基线与经证明最优相等时节省空间为零，若基线更低则退回核查最优证明。
+公开对照包括现有滚动 EMS、原生限功率策略、同信息熟练值班员、人机协作。全知调度仅作事后界限。不得将知晓未来的策略计为可交接。
+<strong>合成交班条件。</strong> 无接管、无超时兜底、无已执行硬件或有效 DR 越限，末端 SOC 至少 0.40，全部已接受的车辆在离场前达到承诺电量。只在已证明在线可达的普通班次使用。预置过载单独统计及时升级，自身造成的缺电不算合理升级。</p>
+<h2 id="s5">参考资料<a aria-label="链接至参考资料" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>规范/文献/工具</th>
+<th>在本案例中的具体落地映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O*NET 51-8012.00</strong> (<em>Power Distributors and Dispatchers</em>)；<strong>ISIC Rev. 4</strong> Section D (<em>Electricity, gas, steam and air conditioning supply</em>)</td>
+<td>界定岗位职责：实时配电/微电网功率平衡、储能调度、需量管控与电网限电响应</td>
+</tr>
+<tr>
+<td><strong>IEEE Std 1547-2018</strong>, <em>IEEE Standard for Interconnection and Interoperability of Distributed Energy Resources with Associated Electric Power Systems Interfaces</em></td>
+<td>确立分布式光伏/储能并网公共连接点（PCC）功率限额、逆送约束与电网调度互操作安全边界</td>
+</tr>
+<tr>
+<td><strong>IEC TS 62898-1:2017</strong> (<em>Microgrids – Part 1: Guidelines for microgrid projects planning and specification</em>) &amp; <strong>IEC TS 62898-2:2018</strong> (<em>Part 2: Technical requirements – Operation and control</em>)</td>
+<td>确立微电网并网运行下的能量管理（EMS）有功调度、储能 SOC 保护窗与需求响应运行控制框架</td>
+</tr>
+<tr>
+<td><strong>Brown, T., Hörsch, J., &amp; Schlachtberger, D. (2018)</strong>, "PyPSA: Python for Power System Analysis", <em>Journal of Open Research Software</em>, 6(1), 4 (DOI: <code>10.5334/jors.188</code>)；PyPSA <code>StorageUnit</code> 官方文档</td>
+<td>确立 <code>efficiency_store</code>（<span class="tex">\eta_{\text{ch}}</span>）、<code>efficiency_dispatch</code>（<span class="tex">\eta_{\text{dis}}</span>）储能动力学方程及离线最优上界求解与 Verifier 功率守恒交叉核验工具</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本题能说明的范围</strong>　15 分钟稳态有功时间尺度下的微电网光储充协同调度、需量控制与含噪需求响应执行。不能由此推断毫秒级并离网切换、继电保护整定、电池电化学热失控安全或大电网交流稳定运行资质。</p>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-17.html"><small>← 上一篇</small><b><span class="num">17</span>路口信号与拥堵处置</b></a><a href="case-20.html"><small>下一篇 →</small><b><span class="num">20</span>温室夜间环境调控</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">任务委托</a><a href="#s2">输入与运行条件</a><a href="#s3">验收方法</a><a href="#s4">评分体系与交班门槛</a><a href="#s5">参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

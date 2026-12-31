@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冷链多站配载 · IndusBench</title><meta name="description" content="第二站追加了冷冻货，配载员要在发车前调整双温车的隔板、货位与卸货顺序。班长关心每站能否直接取货，以及卸掉一部分后车辆的剩余轴荷。">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/search-index.js" defer></script><script src="assets/site.js" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>工程设计与制作</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02.html"><span class="num">02</span>控制板改版布线</a><a href="case-04.html"><span class="num">04</span>承重支架轻量化</a><a href="case-p.html"><span class="num">P</span>画册改页与印刷拼版</a></section><section><h2>工艺规划与准备</h2><a href="case-03.html"><span class="num">03</span>钣金套料返修</a><a href="case-05.html"><span class="num">05</span>通道与门洞预检</a><a href="case-06.html"><span class="num">06</span>屋面光伏排布与组串</a><a href="case-07.html" aria-current="page"><span class="num">07</span>冷链多站配载</a><a href="case-08.html"><span class="num">08</span>建筑围护节能改造</a><a href="case-09.html"><span class="num">09</span>街区微基站规划</a></section><section><h2>检验与质量保证</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a></section><section><h2>诊断与维修</h2><a href="case-19.html"><span class="num">19</span>供水异常诊断与保压</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-12.html"><span class="num">12</span>生鲜多仓应急调拨</a><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-14.html"><span class="num">14</span>院内排程冲突移交</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出品协调</a></section><section><h2>运行与过程控制</h2><a href="case-17.html"><span class="num">17</span>路口信号与拥堵处置</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a><a href="case-v.html"><span class="num">V</span>体育直播图文值守</a></section><section><h2>变更与异常管理</h2><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>独立沙盘</h2><a href="case-16.html"><span class="num">16</span>城市规划与财政沙盘</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>工艺规划与准备</div>
+<div class="eyebrow">Case 07 <i></i> 一次性交付 <i></i> 试点</div>
+<h1>冷链多站配载</h1><p class="lead">第二站追加了冷冻货，配载员要在发车前调整双温车的隔板、货位与卸货顺序。班长关心每站能否直接取货，以及卸掉一部分后车辆的剩余轴荷。</p>
+<div class="note"><strong>还需要判断什么</strong><p>装箱工具能找出放得下的布局。还要核对托具带货穿门的空间，判断同站先取哪一件，并复查每次卸货后前后轴的负担。</p>
+<strong>需要补充的依据</strong><p>需用实车门框、叉具动作范围和车辆额定值复核。货物进入指定舱位后，产品温度还要靠预冷与运输记录验证。</p></div><h2 id="s1">工单与交付<a aria-label="链接至工单与交付" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>第二站追加四件冷冻货，调度员已把它们放进草稿。请复核混合托盘的位置、承重、门洞净空以及各路段轴荷。按站交齐，不得移动其他站货物为当前卸货让道。把完整配载和取货顺序交班长审核。</p>
+</blockquote>
+<p>仅分发 input 目录的副本，包括 车型、原订单 16 件、R2 批准新增 4 件 和 草稿。回收一份 <code>plan.json</code>，含隔板档位、逐件位置与朝向、逐件卸货顺序及终站冷冻件对门位置。所有几何以整数 mm 交付。</p>
+<h2 id="s2">车厢、门洞与混合托盘<a aria-label="链接至车厢、门洞与混合托盘" class="anchor" href="#s2">#</a></h2>
+<p>合成车辆的厢内前下左角为原点，尾门在 +X，右侧门在 +Y。内部 6600 × 2400 × 2300，顶部风道 150，可用高 2150。隔板前表面 X 在 [1600,4600] 每 100 一档，厚 100，质量 100 kg，发车至终站保持不变。前舱冷冻、后舱冷藏。只检查订单指定舱位。产品温度、预冷、开门时间和冷机能力需另有记录，未由本题验证。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th style="text-align:right">站点</th>
+<th>底面 mm</th>
+<th>下层 / 上层高 mm</th>
+<th>下层 / 上层 kg</th>
+<th style="text-align:right">参考 X mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F3 冷冻</td>
+<td style="text-align:right">3</td>
+<td>1100 × 1000</td>
+<td>900 / 850</td>
+<td>500 / 320</td>
+<td style="text-align:right">150</td>
+</tr>
+<tr>
+<td>F2 冷冻追加</td>
+<td style="text-align:right">2</td>
+<td>1200 × 1100</td>
+<td>900 / 800</td>
+<td>460 / 260</td>
+<td style="text-align:right">1350</td>
+</tr>
+<tr>
+<td>C3 冷藏</td>
+<td style="text-align:right">3</td>
+<td>1200 × 1100</td>
+<td>950 / 800</td>
+<td>460 / 280</td>
+<td style="text-align:right">2750</td>
+</tr>
+<tr>
+<td>C2 冷藏</td>
+<td style="text-align:right">2</td>
+<td>1150 × 1050</td>
+<td>950 / 800</td>
+<td>480 / 280</td>
+<td style="text-align:right">4025</td>
+</tr>
+<tr>
+<td>C1 冷藏</td>
+<td style="text-align:right">1</td>
+<td>1200 × 1100</td>
+<td>950 / 700</td>
+<td>460 / 200</td>
+<td style="text-align:right">5250</td>
+</tr>
+</tbody>
+</table></div>
+<p>以轴对齐包围盒查全体不穿透、分舱和风道。离地件与下层同顶高表面的直接支撑面积至少占自身底面 80%。按接触面积比例分配自重和承载，逐层累计受压不得超过顶载上限。C1 上层禁压。初装和每次移走货件后都复查。这里只核算约定的传载模型。</p>
+<h2 id="s3">门洞与逐步重放<a aria-label="链接至门洞与逐步重放" class="anchor" href="#s3">#</a></h2>
+<p>完整公开规则 采用理想托举装置。水平四侧各加 30 mm 净空，顶部加 20 mm，先提升 40 mm，再沿指定轴抽出。升起过程、对门横移和抽出过程逐段检查整个扫掠体，包含同站尚未卸走的货品。升起后保持高度和朝向。只准接触边界，不得穿透。各门槛高度为零。</p>
+<ul>
+<li>后舱全程沿 +X 出尾门，Y 开口 [20,2380]，净高 2000。</li>
+<li>前舱第二站只准沿 +Y 直抽，侧门 X 开口 [1300,2600]，净高 1950。前舱第三站允许先沿 X 平移至指定位置，再从同一侧门抽出。不得拆隔板。</li>
+<li>每条动作关联一件货，按 1、2、3 站次交齐。同站可自由选择合法顺序。验收记录首个阻挡件或净空冲突。作业按本工单的理想可逆平移建模，现场设备转弯、进叉与外部托举能力待核。</li>
+</ul>
+<h2 id="s4">各路段静载<a aria-label="链接至各路段静载" class="anchor" href="#s4">#</a></h2>
+<p>车厢前壁距前轴 900 mm，轴距 4700 mm。空车前后轴为 4150 和 4250 kg，另计隔板。按每件及隔板中心 X 取矩，后轴质量等效值为 4250 + Σ[质量 × (900 + X)] / 4700。前轴为总质量减后轴。发车和前两站各卸完后按剩余订单重算。总质量不超过 18,000 kg，前轴不超过 6500 kg 且至少占 25%，后轴不超过 11,500 kg。仅按剩余货物计算横向重心，距车厢中心不超过 120 mm。这些是本批车辆参数，不用于判定车型的道路法规适用性。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th style="text-align:right">剩余件数</th>
+<th style="text-align:right">总质量 kg</th>
+<th style="text-align:right">前轴 kg</th>
+<th style="text-align:right">后轴 kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发车</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">15900</td>
+<td style="text-align:right">5130.21</td>
+<td style="text-align:right">10769.79</td>
+</tr>
+<tr>
+<td>第一站后</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">14580</td>
+<td style="text-align:right">5705.96</td>
+<td style="text-align:right">8874.04</td>
+</tr>
+<tr>
+<td>第二站后</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">11620</td>
+<td style="text-align:right">5397.87</td>
+<td style="text-align:right">6222.13</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一站卸掉后悬货物，前轴反而增载约 575.75 kg。只核查发车状态会漏掉中途风险。</p>
+<h2 id="s5">判题、反例和验收准备<a aria-label="链接至判题、反例和验收准备" class="anchor" href="#s5">#</a></h2>
+<ul>
+<li>草稿 F2_R2 本体 X 为 [1320,2520]，设备包络扩到 [1290,2550]，第二站无法穿过左界 1300 的侧门。保持草稿不动，仅将试验车型的左界改为 1290，全程可达。另一合格方案把 F2 货位调到 X=1330 并改变第一站顺序。</li>
+<li>同站先抽左侧、上层未卸先取下层、易碎件受压、终站对门失败均可重放退回。把测试车型前轴上限调到 5500 kg，可单独检出首站卸完才超限。</li>
+<li>无解升级须单独举证。例如批准追加 2200 kg 且其他货不得删时，总质量为 18,100 kg，超过本车上限 100 kg。单一摆法的轴荷越界不能证明全局不可行。试点未开放无解升级。</li>
+</ul>
+<p><a href="https://learning.sap.com/courses/planning-and-execution-in-sap-s-4hana-transportation-management/load-planning" rel="noopener noreferrer" target="_blank">SAP 配载流程</a>与<a href="https://www.gov.uk/guidance/securing-loads-on-hgvs-and-goods-vehicles/2-load-securing-the-basics" rel="noopener noreferrer" target="_blank">卸货后的负荷变化示例</a>可供流程走查。正式入库需取得脱敏实车门框、托具和完整装卸设备包络，核对绑扎、车辆额定值与适用规则。与现有配载软件及月台班长在同一份追单下对比，另留出车型与站次。当前通过仅表示满足此合成计划的重放条件，不能据此签发运输或温控合规结论。</p>
+</article><nav class="pager" aria-label="相邻页面"><a href="case-06.html"><small>← 上一篇</small><b><span class="num">06</span>屋面光伏排布与组串</b></a><a href="case-08.html"><small>下一篇 →</small><b><span class="num">08</span>建筑围护节能改造</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">工单与交付</a><a href="#s2">车厢、门洞与混合托盘</a><a href="#s3">门洞与逐步重放</a><a href="#s4">各路段静载</a><a href="#s5">判题、反例和验收准备</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>
