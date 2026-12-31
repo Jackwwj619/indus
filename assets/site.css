@@ -54,3 +54,10 @@ dialog{color:var(--ink);padding:0;background:var(--paper);border:1px solid var(-
   .jump a{display:block;padding:7px 0;line-height:1.5;text-decoration:none}
   .jump nav{margin-top:8px}
 }
+
+.subnav{margin:1px 0 6px 14px;padding-left:4px;border-left:1px solid var(--line)}
+#sidebar .num,.num{white-space:nowrap}
+.entry .num{min-width:47px}
+.entry .examples{display:block;color:var(--green);font-size:14px}
+.related{font-size:15px}
+@media(max-width:570px){.entry{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:15px 3px}.entry>span:nth-child(2){grid-row:2;grid-column:1/-1}.entry strong{font-size:16px}.entry .tag{grid-row:1;grid-column:2}.entry .num{color:var(--accent);font-weight:600}}
