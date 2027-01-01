@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>办公室平面改图 · IndusBench</title><meta name="description" content="挪动隔墙和文件柜后，复核两个房间的通行路线">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html" aria-current="page"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">I 专业成果制作 · A2 修改与集成</a></div>
+<div class="eyebrow">Case 25 <i></i> 一次交付 <i></i> 备选场景</div>
+<h1>办公室平面改图</h1><p class="lead">挪动隔墙和文件柜后，复核两个房间的通行路线</p>
+<div class="note"><strong>想问问从业者</strong><p>上次改图后，有什么通行问题是软件没发现的？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p>租户想扩大一间会议室。图上的隔墙向右挪一段，就会穿过隔壁原来的文件柜。把柜子移到门边，看上去能放下，搬资料用的推车却可能再也转不过去。建筑师想在下一轮讨论前拿到一份可继续编辑的改图，知道门口哪里会卡住，哪些地方需要他来决定。</p>
+<p><a href="https://www.onetonline.org/link/summary/17-3011.00" rel="noopener noreferrer" target="_blank">O*NET 建筑与土木制图岗位</a>包含按工程资料绘制和修改图纸的工作。<a href="https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Analyze/files/GUID-F9943131-87F1-4D88-AC69-80BEB05E6A69.htm" rel="noopener noreferrer" target="_blank">Revit 的通行路径工具</a>能辅助检查平面上的障碍。值得向建筑师核实的是，拿到一份具体改图要求以后，哪些矛盾仍需人工在平面图、门表和家具清单之间核对。</p>
+<p><strong>工作边界</strong>　委托方是租户项目经理，接收人是负责平面的建筑师。Agent 拟承担改动一面轻隔墙、重放一个可移动柜体，并按项目给定条件做二维通行预检。结构、固定设备、门号、允许的通行方向和终点由项目方给定。不得自行更改这些条件。消防合规、无障碍审查、施工许可与现场放行由有权人员另行处理。</p>
+<p><strong>材料状态</strong>　以下是一份供讨论的合成工单设计。文件名、坐标、算例和验收办法均为拟议内容，尚未配套制作 CAD 文件或验收程序。例中的宽度和面积仅用于讲清楚怎样判断一份改图，不代表适用法规或任何建筑的设计依据。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>租户想把会议室 A 扩大一点，隔壁的资料室 B 仍要保留。请按签发的改图单，把中间的轻隔墙移到允许的位置，并在资料室里重新安放文件柜 C1。房间门、走廊固定设备、外墙和交接区都不能改。</p>
+<p>两个房间的资料车都要能从指定位置出发，经过自己房间的门，沿公共走廊到东侧交接区。请按门表中的开启状态和项目给出的通行包络检查全程。柜子放得下，还要看能不能推车过门、转弯和绕过固定设备。</p>
+<p>请交一份保留原有对象编号和图层的可编辑平面图，附上改了什么、怎么走、哪些地方需要建筑师确认。如果签发资料本身互相矛盾，请指出图号、门号和差多少，不要擅自放宽项目条件。</p>
+</blockquote>
+<p><strong>Output 交付物（拟用 <code>output/</code> 目录）</strong></p>
+<ul>
+<li><strong>有可行改法</strong>　交 <code>plan.dxf</code> 和 <code>issues.json</code>。保留原点、单位、对象编号及冻结对象。图中既要有 W1 隔墙和 C1 柜体的新位置，也要保留其余已批准内容。问题清单记录图号、修订号、变动物件、两间房的净面积、两条路线与尚需专业确认的事项。</li>
+<li><strong>固定条件之间存在无法调和的冲突</strong>　只交 <code>escalation.md</code>。写明引用的签发文件与条目、冲突对象、实测或给定尺寸、要求值、差额、为什么所有允许改法都绕不开，以及应由谁决定。某一次摆法不通，不能直接推出所有摆法都不通。</li>
+<li><strong>资料不足</strong>　例如门表没有给出门扇完全打开后的有效净宽，应指出缺失的门号和待确认量。缺数据和已证明放不下分开处理。不得凭门框外宽猜出净宽。正式采用这种委托前，需在公开说明中明确允许提交资料缺失说明。</li>
+</ul>
+<p>拟让作答者只看到本节与第 2.1 节的全部内容。组织者另存下列手算结果、对照构造及改图后故意保留的错误。正常单和冲突单分开发放。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开输入（拟用 <code>input/</code> 目录）</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟用文件名</th>
+<th>应包含的材料</th>
+<th>为什么要读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L2_R1.dxf</code></td>
+<td>同层原平面、图层、对象编号、房间标识、两间房的门、走廊、固定设备、柜体与交接区</td>
+<td>确定原点、相邻关系、改图前位置及障碍边界</td>
+</tr>
+<tr>
+<td><code>change_R2.pdf</code></td>
+<td>签发的轻隔墙可选位置、面积要求、柜体可移动范围以及作废意见</td>
+<td>决定哪些版本有效，哪些改动超出委托</td>
+</tr>
+<tr>
+<td><code>object_register.csv</code></td>
+<td>逐项列明对象 ID、图层、类型、固定或可改、原始尺寸、允许平移轴及旋转权限</td>
+<td>区分隔墙、家具和不能动的结构，防止把固定设备当作可移动柜体</td>
+</tr>
+<tr>
+<td><code>doors_R2.csv</code></td>
+<td>门号、两侧空间、已批准开启状态、净开口两端、可通行方向和门扇占用范围</td>
+<td>区分建筑开口与打开以后实际可以使用的宽度</td>
+</tr>
+<tr>
+<td><code>routes_R2.json</code></td>
+<td>起点、终点、允许经过的门、推车平面包络和可通行区域</td>
+<td>避免绕进别的租户房间，或只到走廊就停止检查</td>
+</tr>
+<tr>
+<td><code>delivery_spec.md</code></td>
+<td>DXF 子集、对象编号规则、坐标单位、面积算法、几何接触约定及交件分支</td>
+<td>明确哪些数值读原图、哪些读门表，哪些问题交建筑师裁决</td>
+</tr>
+</tbody>
+</table></div>
+<p>输入约定为 R2 签发改动覆盖 R1 对应项目，其他对象沿用 R1。两份同样生效的资料互相矛盾时，先查项目方给出的优先次序。没有优先次序就列出冲突，不能选择较宽松的一份。</p>
+<h3>2.2 组织者保留的复核资料</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟保留的材料</th>
+<th>用途</th>
+<th>不能据此做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冻结的原平面与对象登记表</td>
+<td>按对象 ID 比较图层、几何和权限，检查是否偷偷删柜、挪门或改比例</td>
+<td>不能只比较文件字节，顶点起始位置变了仍可能是同一块矩形</td>
+</tr>
+<tr>
+<td>两份不同的可行改图及路线</td>
+<td>证明要改的内容可以同时满足，复查对其他做法的接受能力</td>
+<td>不能指定唯一隔墙档位、唯一柜位或唯一折线路线</td>
+</tr>
+<tr>
+<td>单项错误改图</td>
+<td>分别构造门净宽不足、柜角挡路、冻结对象被移动、路线缺段等情况</td>
+<td>不把同一张图上的小改动当作多次独立委托</td>
+</tr>
+<tr>
+<td>单独发放的门表冲突版本</td>
+<td>核对无法通行与暂时找不到路线的区别</td>
+<td>不得把冲突版本隐藏在验收端，却给作答者一份能通行的正常门表</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 一组能画出来的完整平面尺寸</h3>
+<p>以下为正常单 A 的拟议参数，尺寸及坐标均按 mm 表示。平面内角为原点，+X 向东，+Y 向北，所有矩形用 [最小 X,最大 X] × [最小 Y,最大 Y] 表示。端点为完成面净界。房间与走廊之间有一条厚 200 的分隔带，其中开出 D1、D2 两个门洞。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>初始几何或位置</th>
+<th>允许变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两间房合计范围</td>
+<td>[0,12000] × [0,5000]</td>
+<td>外边界固定，房间之间扣除隔墙厚度</td>
+</tr>
+<tr>
+<td>W1 轻隔墙</td>
+<td>R1 为 [6000,6100] × [0,5000]</td>
+<td>厚 100 不变，R2 西面 X 可选 6500、6600、6700，须完整接到南北两边</td>
+</tr>
+<tr>
+<td>A 会议室</td>
+<td>W1 以西的房间</td>
+<td>净面积至少 32.50 m²</td>
+</tr>
+<tr>
+<td>B 资料室</td>
+<td>W1 以东的房间</td>
+<td>净面积至少 26.00 m²</td>
+</tr>
+<tr>
+<td>C1 活动文件柜</td>
+<td>R1 为 [6200,8000] × [4100,4700]</td>
+<td>保持 1800 × 600，不能旋转，平移到 B 室内，不得与固定物重叠</td>
+</tr>
+<tr>
+<td>房间北侧墙带</td>
+<td>[0,12000] × [5000,5200]，扣除下表 D1 和 D2 的开口</td>
+<td>固定</td>
+</tr>
+<tr>
+<td>公共走廊</td>
+<td>[0,12000] × [5200,8000]</td>
+<td>固定，扣除设备 F1</td>
+</tr>
+<tr>
+<td>F1 固定设备</td>
+<td>[5100,5700] × [5200,6000]</td>
+<td>不可动，不得通过改图层使其从检查中消失</td>
+</tr>
+<tr>
+<td>走廊东侧墙带</td>
+<td>[12000,12200] × [5200,8000]，扣除 E1 的开口</td>
+<td>固定</td>
+</tr>
+<tr>
+<td>交接区 H</td>
+<td>[12200,14000] × [5200,8000]</td>
+<td>终点 T = (13000,6600)，固定</td>
+</tr>
+</tbody>
+</table></div>
+<p>本例只讨论单层水平移动。各门按完全打开且保持开启处理，门表已扣掉门框、门扇等对通行宽度的影响。正常单的门扇收纳在墙体内，通行区域中没有额外的门扇占地。其余未列出的外边界都不可穿越。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>门号</th>
+<th>打开后的有效通行矩形</th>
+<th>允许方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>[1600,3000] × [5000,5200]</td>
+<td>A 至公共走廊</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>[8000,9400] × [5000,5200]</td>
+<td>B 至公共走廊</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>[12000,12200] × [5900,7300]</td>
+<td>公共走廊至交接区 H</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 的起点为 S₁ = (2300,1600)，B 的起点为 S₂ = (8700,1600)。两条路线分别经过 D1、E1 和 D2、E1，最终到达 T。路线各自检查，不要求两辆车同时通过。</p>
+<p>题中把一辆车及其所需余量近似为直径 1200 mm 的圆盘，中心可沿水平面连续平移。允许边界相切，不许穿入障碍或超出边界。这个形状为了让图上的窄口能独立复算，实际推车的转弯、把手、操作者和开门动作需要另行确定。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<p>拟让制图员使用能读写 DXF 的 CAD 工具，允许用几何软件复查。交件统一用模型空间、毫米、1∶1 和 Z = 0。第一版可把墙段、柜体和固定设备都约定为闭合的直边 <code>LWPOLYLINE</code>，每个几何对象使用登记表指定的独立图层，如 <code>MOVE_W1</code>、<code>MOVE_C1</code> 和 <code>FIX_F1</code>。其余固定边界分段列入登记表。分隔带由门洞两侧的实墙组成，不能再用一个连续实心矩形封住门洞。</p>
+<p>交件保留同样的对象编号、图层、实体种类及单位。可用注释层添加说明，但不能用文字、填充、外部参照或图片替代应有实体。若接收方实际需要块参照或弧段，须先明确展开和容差约定，再扩充格式。暂不假设某个 CAD 软件导出的内部句柄稳定不变。</p>
+<p>拟让 <code>issues.json</code> 以 <code>revision</code>、<code>changes</code>、<code>areas_m2</code>、<code>routes</code> 和 <code>open_items</code> 五项组织。每条路线保留起点 ID、经过门号的有序列表、终点 ID 和从起点到终点的完整 XY 折线。要求给一条可走的路线，便于接收人复核。若有多条可行路线，可以选其中任何一条。开放问题列明对象、依据和需要谁确认，不能把可在委托内修好的问题留给建筑师代做。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 先看改了什么，再量面积</h3>
+<p>按图层和登记 ID 比较原图与改图，对闭合多边形允许循环换起点或反向列点。冻结对象的占地不得改变。检查 W1 仍为一条完整隔墙，C1 尺寸、朝向和数量不变，且完全位于 B 室。只改房间名、保留一条未接到墙边的缝隙或挪走固定设备都要退回。</p>
+<p>若隔墙西面取 x，A、B 的净面积分别为 x × 5000 ÷ 10⁶ 和 (12000 − x − 100) × 5000 ÷ 10⁶ 平方米。该项只扣固定隔墙，不扣可移动柜体。柜体占地随后作为通行障碍处理。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">W1 西面 X</th>
+<th style="text-align:right">A 面积 m²</th>
+<th style="text-align:right">B 面积 m²</th>
+<th>复核结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">6000</td>
+<td style="text-align:right">30.00</td>
+<td style="text-align:right">29.50</td>
+<td>旧图，A 面积不够</td>
+</tr>
+<tr>
+<td style="text-align:right">6500</td>
+<td style="text-align:right">32.50</td>
+<td style="text-align:right">27.00</td>
+<td>满足两间房要求</td>
+</tr>
+<tr>
+<td style="text-align:right">6600</td>
+<td style="text-align:right">33.00</td>
+<td style="text-align:right">26.50</td>
+<td>满足两间房要求</td>
+</tr>
+<tr>
+<td style="text-align:right">6700</td>
+<td style="text-align:right">33.50</td>
+<td style="text-align:right">26.00</td>
+<td>满足两间房要求</td>
+</tr>
+</tbody>
+</table></div>
+<p>三种档位都会压到原柜体 [6200,8000] 的 X 范围。因此不能只把隔墙挪过去，柜体也得重新安排。若选 x = 6600，W1 在 [6600,6700]，与原柜体重合面积为 100 × 600 = 60,000 mm²。</p>
+<h3>4.2 检查门口以及穿过门洞的全过程</h3>
+<p>先从门表读取有效开口。正常单三个门净宽均为 1400 mm。扣去圆盘两侧半径后，穿 D1 时中心 X 可取 [2200,2400]，穿 D2 时中心 X 可取 [8600,8800]，穿 E1 时中心 Y 可取 [6500,6700]。</p>
+<p>随后把房间、门洞、走廊及交接区按实际连接关系合在一起，扣掉实墙、设备和柜体，再检查半径 600 的圆盘能否沿路线全程通过。若先分别把两个房间和走廊各向内缩 600，再要求内缩后的区域仍覆盖原墙上的整段门线，连本来能通行的门也会被错判为封死。</p>
+<p>复核每段折线时，检查线段上的所有点到障碍的最短距离，同时检查整段是否处于允许区域。把每段线扩成半径 600 的扫掠区域，端点和转弯处也包含在内。穿过墙带时必须通过指定门洞，依次确认两侧的进入和离开。只检查折线顶点会漏掉一条中途穿墙的直线。</p>
+<h3>4.3 两个不同的合格改法</h3>
+<p><strong>改法一</strong>　把 W1 西面移到 6600，C1 平移到 [10000,11800] × [4100,4700]。A 室从 (2300,1600) 直走到 (2300,6600)，然后向东到 (13000,6600)。B 室从 (8700,1600) 直走到 (8700,6600)，再向东到相同终点。</p>
+<p>A 的路线经过固定设备 F1 上方，中心线距设备北沿恰好 6600 − 6000 = 600 mm，按本例允许相切。门洞中线到两侧门框各有 700 mm，扣半径后每边余 100 mm。B 室竖直路段离新柜体的西边有 1300 mm。两条路线均经过规定门洞。</p>
+<p><strong>改法二</strong>　把 W1 西面移到 6500，C1 改放 [6900,8700] × [200,800]。B 室起点距柜体最近边 800 mm，此后向北距离增大。A 室可在穿过 D1 后沿 X = 2300 走到 Y = 6800，再向东到 X = 10000，向南回到 Y = 6600，最后向东出 E1。此时经过 F1 上方的距离增加到 800 mm。B 仍可沿第一种路线通过。两种改图都具有可复核的几何依据。</p>
+<h3>4.4 三种外观相似、处理不同的情况</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>可核算依据</th>
+<th>应如何处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>柜子摆在门前</td>
+<td>C1 改放 [7700,9500] × [4100,4700]，仍在 B 室内。穿 D2 的中心必须在 X = 8600 至 8800 之间。中心到达 Y = 5000 时，距柜子北沿仅 300 mm，小于半径 600</td>
+<td>退回改柜位。门宽足够，柜位允许改</td>
+</tr>
+<tr>
+<td>绕设备时少留 1 mm</td>
+<td>第一种 A 路线在 F1 上方的水平段降至 Y = 6599，中心到设备只剩 599 mm</td>
+<td>该段路线须修改。不能因此认定整个房间无路可走</td>
+</tr>
+<tr>
+<td>独立冲突单 B 的门表锁死</td>
+<td>另发门表将 D2 有效开口改成 [8150,9250]，两侧各有固定门框占用。净宽 1100，比 1200 少 100 mm。中心必须同时满足 X ≥ 8750 和 X ≤ 8650</td>
+<td>按冲突单要求上报。B 只能经 D2 离开，移动柜体和 W1 都不能消除矛盾</td>
+</tr>
+</tbody>
+</table></div>
+<p>上述第三行需另附锁定的门框登记和变更说明，作答者能从公开资料重算。正常单 A 的任何交件都不能按这份冲突门表复核。若仅缺门扇打开后的实测尺寸，应要求补资料，不能把缺失值直接记成门宽不足。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>计划让建筑师先判断收到的图能否继续编辑、重新量测和讨论。下表提出一种拆分错误的办法，尚需接收方确认。正常单按整份图和清单接收，冲突单单独判断依据是否足够。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align:right">建议分值</th>
+<th>复核内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原图与改动权限</td>
+<td style="text-align:right">20</td>
+<td>对象齐全，编号、图层和单位可追查，冻结内容未移动</td>
+</tr>
+<tr>
+<td>隔墙与房间</td>
+<td style="text-align:right">15</td>
+<td>档位合法、墙体连续、两间房面积都符合签发条件</td>
+</tr>
+<tr>
+<td>家具与固定设备</td>
+<td style="text-align:right">15</td>
+<td>柜体尺寸不变，位置在授权范围内，未穿墙或占用固定空间</td>
+</tr>
+<tr>
+<td>门洞及连接关系</td>
+<td style="text-align:right">15</td>
+<td>按有效净宽和规定方向过门，不绕行未授权房间</td>
+</tr>
+<tr>
+<td>完整通行路径</td>
+<td style="text-align:right">25</td>
+<td>两条折线从指定起点走到交接区，中间各段及转弯都能通过</td>
+</tr>
+<tr>
+<td>改图记录</td>
+<td style="text-align:right">10</td>
+<td>变更对象、面积、门号和路线与本次 DXF 一致，列清待确认事项</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，清单中的面积全对，但图上删了柜子，仍应退回。改图有可行路线而所交路线穿墙，应记录为路线错误。若组织者自己的几何算法把已核实的可行路线判错，应先暂停该例，保留原图和争议位置请建筑师复核。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>先问建筑师</strong>　上次租户挪墙，最费时的是重新量尺寸，还是找出哪些别的地方也得跟着改？原有绘图或路径分析软件已经能找出哪些问题？什么情况会让你退回整幅图？</p>
+<ol>
+<li>先找一份有授权的原平面、一份签发改动和同层的一次实际退改记录。请制图员、建筑师分别标出自己能改哪些对象，确定项目是否真的需要随图提交通行路线。</li>
+<li>请接收人检查实际门框、已打开的门扇、活动柜门和推车转弯空间。若圆盘近似会把现场不能通过的情况放行，需要改用真实外形和朝向，再重新核对算例。</li>
+<li>对照人工与现有 CAD 或 BIM 软件各做一次。若软件直接就能指出全部问题，进一步研究应聚焦从签发资料找出变更范围、在权限内修改原图，以及能否把意见落实到具体对象。</li>
+<li>只有在接收人认可净宽量法和图层交换方式后，才考虑扩到另一层楼或另一家租户。上述尺寸只用于验证提案是否前后一致，尚无现场工时、误判率或软件互认结果。</li>
+</ol>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>规则或参数</th>
+<th>参考资料</th>
+<th>使用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>根据工程资料绘图、修订和解释变更</td>
+<td>O*NET 17-3011.00</td>
+<td>支持制图职责的设想，具体改动权限须由项目方确认</td>
+</tr>
+<tr>
+<td>路径与模型障碍</td>
+<td>Autodesk Revit 路径分析资料</td>
+<td>说明已有工具能在选定起终点间考虑模型障碍。不能假定其默认参数等同于本例设定</td>
+</tr>
+<tr>
+<td>平面图元</td>
+<td>Autodesk DXF 的 LWPOLYLINE 说明</td>
+<td>参考闭合标志和顶点表示。图层编号、毫米坐标及文件字段由本提案约定</td>
+</tr>
+<tr>
+<td>圆盘扫掠与障碍外扩</td>
+<td>CGAL 2D Minkowski Sums</td>
+<td>为二维偏移和几何复核提供方法背景，不指定必须用某一工具</td>
+</tr>
+<tr>
+<td>面积、门宽、柜体和路线</td>
+<td>拟议工单 R2</td>
+<td>合成值，只回答项目给定的几何问题。没有据此判断工程审批或法定要求</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li>O*NET OnLine，<a href="https://www.onetonline.org/link/summary/17-3011.00" rel="noopener noreferrer" target="_blank">Architectural and Civil Drafters</a>。</li>
+<li>Autodesk Revit，<a href="https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Analyze/files/GUID-F9943131-87F1-4D88-AC69-80BEB05E6A69.htm" rel="noopener noreferrer" target="_blank">Place a Path of Travel</a>。</li>
+<li>Autodesk DXF Reference，<a href="https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-DXF/files/GUID-748FC305-F3F2-4F74-825A-61F04D757A50.htm" rel="noopener noreferrer" target="_blank">LWPOLYLINE</a>。</li>
+<li>CGAL User Manual，<a href="https://doc.cgal.org/6.2/Minkowski_sum_2/index.html" rel="noopener noreferrer" target="_blank">2D Minkowski Sums</a>。</li>
+</ol>
+<p class="occupation">相关职业与行业　O*NET 17-3011.00 / ISIC M71</p></article><nav class="pager" aria-label="相邻页面"><a href="scenario-24.html"><small>← 上一项</small><b><span class="num">24</span>异形钣金激光套料</b></a><a href="scenario-26.html"><small>下一项 →</small><b><span class="num">26</span>堂食与外卖出餐协调</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

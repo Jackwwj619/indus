@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冷链多温区货车三维配载 · IndusBench</title><meta name="description" content="第二站临时加货后，怎样装才能逐站卸出">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html" aria-current="page"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">II 规划与资源调度 · B1 空间配置</a></div>
+<div class="eyebrow">Case 08 <i></i> 一次交付 <i></i> 主选场景</div>
+<h1>冷链多温区货车三维配载</h1><p class="lead">第二站临时加货后，怎样装才能逐站卸出</p>
+<div class="note"><strong>想问问从业者</strong><p>上一次装车时临时改了摆法，是因为什么？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p>一辆双温车跑三家门店。第二家临时加了四件冷冻货，调度员看过车厢图，觉得空位够用。月台班长更想知道，到了第二站，带着托具能不能从侧门把这四件取出来？第一站卸走车尾的货，前轴上的重量又会怎样变化？</p>
+<p><a href="https://www.onetonline.org/link/summary/43-5011.00" rel="noopener noreferrer" target="_blank">O*NET 货运岗位</a>列出了核对装车完整性和重量分布等职责。<a href="https://learning.sap.com/courses/planning-and-execution-in-sap-s-4hana-transportation-management/load-planning" rel="noopener noreferrer" target="_blank">SAP 运输管理培训资料</a>介绍了装载顺序、尺寸与轴荷等计划条件。这些资料可以帮助界定工作，具体车型、订单、装卸动作和限制均为以下合成案例的设想。车队实际如何处理临时追单，仍需向配载员和月台班长确认。</p>
+<p><strong>工作边界</strong>　Agent 接收原配载草稿和签发的追单，负责发车前修改隔板档位、逐件货位、水平朝向及各站卸货顺序。月台班长收计划并复核。不得漏装、更改门店、临时挪开另一站的货或中途拆隔板。这里只交一份计划，收件后才由验收端模拟三站卸货。实际装车、绑扎、称重、测温及是否允许发车仍由相应人员负责。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>这趟车原有 16 件货，第二站追加的 4 件冷冻货已经批了。调度员把新货加进了草图，还没交月台确认。请按原订单和追单一起复核，保持三站送货次序。</p>
+<p>先看货位、温区、顶上能压多少货，再按站试一遍怎么卸。取货要连同设备需要的空间一起算，不能先把别站的货卸到月台腾地方。尾门和侧门开的方向不同，第二站和第三站能用的动作也不同。</p>
+<p>请交完整的装车位置和逐件卸货顺序。还要确认发车、第一站卸完、第二站卸完这三个时候，车上剩下的货都满足给定的轴荷和横向平衡条件。</p>
+</blockquote>
+<p><strong>Output 交付物</strong></p>
+<p>提交一份 UTF-8 的 <code>plan.json</code>，沿用草稿字段。每个距离和坐标都用整数 mm，绕竖轴的角度为整数度。顶层只有以下三项。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>写什么</th>
+<th>交接时怎样使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>divider</code></td>
+<td>隔板前表面的 X 坐标</td>
+<td>班长据此确认两个温区的可用长度，全程锁定</td>
+</tr>
+<tr>
+<td><code>placements</code></td>
+<td>每个有效订单号一个 <code>[x,y,z,angle]</code></td>
+<td>前三项是摆好后货物外包盒三个方向的最小坐标。90° 时对调底面长宽</td>
+</tr>
+<tr>
+<td><code>unload</code></td>
+<td>按执行次序列出动作，每项含 <code>id</code>。仅第三站冷冻件另给 <code>align_x</code></td>
+<td>在当前剩余货物中取指定一件。允许对门时，把该件本体的最小 X 移到 <code>align_x</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>无需另交自算轴荷或三维截图。现场无法通过门洞时，单看“已装下”的截图不能复核原因。本批存在可行装法，要求交齐 20 件的完整计划。若后续另拟总重必超限的委托，才需要约定如何把证据交回调度员。</p>
+<p>以下为组织者说明。作答者只接收第 2.1 节列出的公开资料。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开输入（<code>input/</code> 目录）</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>文件内容</th>
+<th>为什么要读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WORK_ORDER.md</code></td>
+<td>三站双温配送配载复核 R2，交件格式、卸货方式及静载计算约定</td>
+<td>明确动作顺序、同站可调整范围和各次复核时点</td>
+</tr>
+<tr>
+<td><code>vehicle.json</code></td>
+<td>车厢、隔板、门框、装卸余量、轴距、空车质量和上限</td>
+<td>车厢内宽和门洞可用宽度不同，隔板本身也有质量</td>
+</tr>
+<tr>
+<td><code>orders.json</code></td>
+<td>原始 16 件的尺寸、毛重、允许顶载、角度、站次与温区</td>
+<td>识别必须保留的原单，判断哪些货可以叠放</td>
+</tr>
+<tr>
+<td><code>dispatch_R2.json</code></td>
+<td>另行批准的 4 件第二站冷冻货</td>
+<td>把新增订单并入原清单，不能拿新增量替代全部货物</td>
+</tr>
+<tr>
+<td><code>draft.json</code></td>
+<td>调度员拟定的隔板和位置、逐件取货次序</td>
+<td>检查哪个动作会失败，保留可以继续使用的安排</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 组织者保留的复核资料</h3>
+<ul>
+<li>保留车型、原订单与批准追单的独立副本。订单定义与车型参数不得从提交的计划反推。</li>
+<li>一份可行的配载与卸货计划用于核对每一站的剩余货物、取货轨迹和静载。其他满足要求的位置和次序也应接收。</li>
+<li>自测用例包括只差 1 mm 的过门条件、同站两件互挡、先取下层、卸货后才超载、门洞高度缩小等变体。变体只供复核检查方法，不能在收件后偷偷更改公开车型。</li>
+</ul>
+<h3>2.3 车辆和取货条件</h3>
+<p>车辆前下左内角为坐标原点。+X 朝车尾，+Y 朝右侧门，+Z 向上。尺寸均为 mm，质量为 kg。门槛高为零。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本例参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>车厢</td>
+<td>6600 × 2400 × 2300，顶部风道占 150，已扣除后的可用高度为 2150</td>
+</tr>
+<tr>
+<td>隔板</td>
+<td>前表面 X 在 [1600,4600]，每 100 一档。厚 100，质量 100，质量中心在前表面后方 50</td>
+</tr>
+<tr>
+<td>温区</td>
+<td>前舱冷冻，X 从 0 至隔板前表面。后舱冷藏，X 从隔板后表面至 6600</td>
+</tr>
+<tr>
+<td>尾门</td>
+<td>冷藏件沿 +X 抽出。门洞 Y 为 [20,2380]，净高 2000</td>
+</tr>
+<tr>
+<td>右侧门</td>
+<td>冷冻件沿 +Y 抽出。门洞 X 为 [1300,2600]，净高 1950</td>
+</tr>
+<tr>
+<td>取货余量</td>
+<td>水平四侧各留 30，顶部留 20。每次原地提升 40，再保持提升后的高度平移</td>
+</tr>
+<tr>
+<td>支撑</td>
+<td>非落地件底面至少 80% 由下层直接承托，接触面积决定传给各下层的重量</td>
+</tr>
+<tr>
+<td>底盘</td>
+<td>厢前壁距前轴 900，轴距 4700。空车前、后轴分别为 4150、4250，另加隔板</td>
+</tr>
+<tr>
+<td>路段约束</td>
+<td>总质量不超过 18,000，前轴不超过 6500 且占总重至少 25%，后轴不超过 11,500。货物横向重心距厢中线不超过 120 mm</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.4 全部订单和一份可以逐件复算的摆法</h3>
+<p>每组左右各一垛，每垛两件，共 5 × 2 × 2 = 20 件。L、R 表示左右两列，末尾 1、2 在参考摆法中分别放在下、上层。每件的尺寸和质量均含托具。角度允许 0° 和 90°。左右同层规格一致，表中以“下 / 上”列出。编号用 <code>F2_R2</code> 这样的形式表示，位置仍以交件为准。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>站次与温区</th>
+<th>底面长 × 宽</th>
+<th>高度</th>
+<th>毛重</th>
+<th>各件允许顶载</th>
+<th style="text-align:right">参考摆法最小 X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F3</td>
+<td>第三站冷冻</td>
+<td>1100 × 1000</td>
+<td>900 / 850</td>
+<td>500 / 320</td>
+<td>500 / 200</td>
+<td style="text-align:right">150</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>第二站冷冻，追加</td>
+<td>1200 × 1100</td>
+<td>900 / 800</td>
+<td>460 / 260</td>
+<td>450 / 100</td>
+<td style="text-align:right">1350</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>第三站冷藏</td>
+<td>1200 × 1100</td>
+<td>950 / 800</td>
+<td>460 / 280</td>
+<td>450 / 200</td>
+<td style="text-align:right">2750</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>第二站冷藏</td>
+<td>1150 × 1050</td>
+<td>950 / 800</td>
+<td>480 / 280</td>
+<td>450 / 150</td>
+<td style="text-align:right">4025</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>第一站冷藏</td>
+<td>1200 × 1100</td>
+<td>950 / 700</td>
+<td>460 / 200</td>
+<td>400 / 0</td>
+<td style="text-align:right">5250</td>
+</tr>
+</tbody>
+</table></div>
+<p>参考计划把隔板放在 X = 2600，所有件角度取 0°，左右两列中心分别在 Y = 600、1800。每垛底件 Z = 0，上件底面与底件顶面齐平。按站依次取 C1，再取 C2、F2，最后 C3、F3。各组依次为 R2、R1、L2、L1。F3 各件取出时先移到 <code>align_x = 1350</code>。这套坐标和次序只用于给组织者复算，不要求作答者照抄。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<p>配载员可在装箱软件或脚本中试摆。工单把每件货近似为与坐标轴平行的长方体，货物不倾斜、不旋转出门。理想托举设备由水平和顶部的余量描述，底部不另加厚度，车厢外接货空间视为可用。</p>
+<p>小样采用 Python 3.10+ 标准库。复核参考件和实收文件时，程序都按订单和车厢参数重新装箱，逐步取走物品。位置和扫掠边界用整数比较，承重和静载用分数计算，显示时才进行舍入。</p>
+<p>本例允许把卸货轨迹倒放，作为同一理想装卸设备的装车过程。实际进叉、支腿、转弯半径、托举能力和站点设备条件尚未纳入，不能据此判断实车可装卸。订单标注的冷冻、冷藏只用于分舱，不推断货品温度。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 全部订单能不能放下并且承得住</h3>
+<p>先用原单和已签追单合并出应有的 20 个编号。隔板档位、货位键、每件角度和尺寸必须符合车型与订单。所有货件都要在其指定净舱内，互相可以贴边，不可穿入。可用高 2150 mm 已扣过风道，不再减一次。</p>
+<p>对离地件，取所有下件中顶面高度恰好等于它底面高度的货，累加水平重叠面积。用这个面积除以上件底面积，结果至少 80%。再从高处向下核算，每件把自身重量和上层传来的总重量，按与各下件接触的面积比例分摊。每件的 <code>top_kg</code> 只限制额外压在上面的质量。</p>
+<p>以 F2_R2 为例，底面为 1,320,000 mm²，需要至少 1,056,000 mm² 支撑。参考方案中它和 F2_R1 完全对齐，下面这件承受 260 kg，未超过允许的 450 kg。C1 的上层件允许顶载为零，若改放到下面，即使外形对齐也不能再压货。装完和每取走一件后，均须重新检查所有剩余货物的支撑及承压。</p>
+<h3>4.2 货物本体比门窄，为什么还会卡住</h3>
+<p>每件先原地提升。若本体 Z 从 z₀ 到 z₁，提升过程覆盖 [z₀,z₁ + 40 + 20]。平移时覆盖 [z₀ + 40,z₁ + 40 + 20]。X、Y 两侧各加 30。逐段检验整个运动覆盖的区域，不能只看两个端点。提升时必须仍在净舱内，出门时才允许穿过相应门洞。除刚取出的本件外，所有尚未卸走的货都要检查，包含同站的其他件。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>允许的平移</th>
+<th>容易漏查的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>后舱冷藏件</td>
+<td>提升后沿 +X 直出尾门</td>
+<td>左右余量和提升后的最高点都要装得进尾门</td>
+</tr>
+<tr>
+<td>前舱第二站冷冻件</td>
+<td>提升后仅沿 +Y 出侧门</td>
+<td>不能先沿 X 挪到门口，左列不能穿过右列</td>
+</tr>
+<tr>
+<td>前舱第三站冷冻件</td>
+<td>提升后可沿 X 平移一次至给定最小 X，再沿 +Y 通过侧门</td>
+<td>对门时沿途也要查货物和隔板，门口空着不代表途中无阻挡</td>
+</tr>
+</tbody>
+</table></div>
+<p>草稿中 F2_R2 本体的 X 范围为 [1320,2520]，落在门框 [1300,2600] 内。加上装卸余量后变成 [1290,2550]，比左门框多伸出 10 mm。货物本体宽度符合要求，取货时仍会碰框。</p>
+<p>按这件的朝向，若最小 X 为 x，必须同时满足 x − 30 ≥ 1300 和 x + 1200 + 30 ≤ 2600。因此允许的 x 是 [1330,1370]。参考值 1350 左右各多留 20 mm。移至 1330 正好贴边，1329 就差 1 mm。这个区间只解决单件过门，整垛位置和其余路径仍须另查。</p>
+<h3>4.3 哪一步先取会改变结果</h3>
+<p>第一站的 C1_R2 在参考图上 Y 取 [1250,2350]，带余量后为 [1220,2380]，恰好贴住尾门一侧。上件顶面是 950 + 700 = 1650 mm，提升并加顶部余量后为 1710 mm。换用净高 1700 mm 的测试门框，就会差 10 mm。若先取 C1_R1，原地提升时会碰到上件。</p>
+<p>第二站若先取 F2_L2，沿 +Y 移动时会经过仍在右列的 F2_R2。第三站，前部的 F3 可以利用第二站腾出的空间沿 X 对门。最后一件取完，所有订单号应恰好出现一次。把第二站货提前取下再放回去不属于本单允许的动作。</p>
+<h3>4.4 逐段重算，为什么车轻了前轴反而更重</h3>
+<p>设每件和隔板的质量为 mᵢ，厢内几何中心坐标为 Xᵢ。后轴的质量等效值为 4250 + Σ[mᵢ × (900 + Xᵢ)] ÷ 4700。总质量等于两轴空车质量、隔板和剩余货物之和。前轴取总质量减后轴。左右平衡只按货物质量加权计算 Y 中心。</p>
+<p>参考摆法里 F3、F2、C3、C2、C1 五组质量分别为 1640、1440、1480、1520、1320 kg。隔板中心 X = 2650。发车时各组和隔板相对前轴的总质量矩为 30,643,000 kg·mm，后轴为 4250 + 30,643,000 ÷ 4700 ≈ 10,769.79 kg。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>行驶前的状态</th>
+<th style="text-align:right">剩余件数</th>
+<th style="text-align:right">总质量 kg</th>
+<th style="text-align:right">前轴 kg</th>
+<th style="text-align:right">后轴 kg</th>
+<th style="text-align:right">货物 Y 中心 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发车</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">15,900</td>
+<td style="text-align:right">5130.21</td>
+<td style="text-align:right">10,769.79</td>
+<td style="text-align:right">1200</td>
+</tr>
+<tr>
+<td>卸完第一站</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">14,580</td>
+<td style="text-align:right">5705.96</td>
+<td style="text-align:right">8874.04</td>
+<td style="text-align:right">1200</td>
+</tr>
+<tr>
+<td>卸完第二站</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">11,620</td>
+<td style="text-align:right">5397.87</td>
+<td style="text-align:right">6222.13</td>
+<td style="text-align:right">1200</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一站的 1320 kg 货位于厢内 X = 5850 的中心，相对前轴的距离为 6750 mm，已经在后轴之后。卸走它，后轴减少约 1895.74 kg，前轴反而增加约 575.74 kg。表中两项显示值分别舍入，相减会有 0.01 kg 的尾差。把测试车辆的前轴上限改为 5500 kg，发车能通过，卸完第一站才会超限。原工单的前轴上限仍为 6500 kg。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>以整车计划能按规定完成三站为接收条件。下列分值只建议用于归类错误，现有程序按条件逐项检查，不按分值放行。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align:right">建议分值</th>
+<th>核查依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清单与分舱</td>
+<td style="text-align:right">15</td>
+<td>16 件原单及 4 件追单全在，隔板和温区正确</td>
+</tr>
+<tr>
+<td>车内位置与朝向</td>
+<td style="text-align:right">10</td>
+<td>无越界、重叠、非法转角和风道侵入</td>
+</tr>
+<tr>
+<td>支撑和承载</td>
+<td style="text-align:right">15</td>
+<td>初装及每次移除后均有足够支撑，顶载不超限</td>
+</tr>
+<tr>
+<td>站次和动作</td>
+<td style="text-align:right">15</td>
+<td>顺序合法，每件一次，无临时搬走别站货或擅自横移</td>
+</tr>
+<tr>
+<td>提升、移动和过门净空</td>
+<td style="text-align:right">25</td>
+<td>每段完整覆盖区域通过检查，计入装卸设备余量</td>
+</tr>
+<tr>
+<td>各路段静载与平衡</td>
+<td style="text-align:right">20</td>
+<td>三次复算总重、前后轴、前轴占比和货物横向重心</td>
+</tr>
+</tbody>
+</table></div>
+<p>有一件必须碰框才能取出，或只在第二个路段超限，均应退回。其他成功卸出的货件可用来解释问题位置，不能把一辆未完成配送的车算成多次成功交接。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p>小样自检可以对照临界门框、受压、同站阻挡和中途轴荷等变体。把草稿对应车型的侧门左界从 1300 改成 1290，原摆法可以卸完。若保持原车不动，把整组 F2 移到 X = 1330，第一站先取左列再取右列，也有可行方案。两种对照的意义分别是定位门框冲突和验证其他合法答案。</p>
+<p><strong>选题时先问月台班长</strong>　最近一次临时加货，为什么要手工改系统建议的摆法？是否经常碰到车厢里放得下，门口却取不出的情况？能否取得原始订单、实际装车图和当班改动记录，核对问题究竟来自门框、托具、站次还是不同门店的装卸设备？</p>
+<p>后续须用实际车厢、托具和装卸动作复核理想化假设，另找不同车型及线路对照现有软件。若拟增加必须交回调度员的冲突例，可以设全部订单不能拆车，另加 2200 kg，总重 18,100 kg 比本车上限多 100 kg。这一冲突与摆法无关。单一摆法的轴荷超限只能说明要改排，不能证明每种摆法都不可行。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>资料来源</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>装货完整性与重量分布</td>
+<td>O*NET 43-5011.00</td>
+<td>提供类似工作职责的线索，具体权限和交接方式待走访</td>
+</tr>
+<tr>
+<td>装载位置、次序与轴荷</td>
+<td>SAP Transportation Management 培训资料</td>
+<td>说明现有软件可参与配载，应保留软件对照</td>
+</tr>
+<tr>
+<td>卸载后个别车轴可能增载</td>
+<td>英国 DVSA 载货固定指南的减载效应说明</td>
+<td>仅作物理现象的背景，不据此给本车型指定法定限值</td>
+</tr>
+<tr>
+<td>舱位、门框、载荷与温区</td>
+<td>本例车辆、订单及追单</td>
+<td>按指定尺寸和简化动作检查计划。80% 支撑、30 mm 余量及各轴上限都是题设值</td>
+</tr>
+<tr>
+<td>静载计算</td>
+<td>工单指定的两支点静力平衡</td>
+<td>不涉及制动、转弯、悬架响应、实际绑扎或温度合规</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li>O*NET OnLine，<a href="https://www.onetonline.org/link/summary/43-5011.00" rel="noopener noreferrer" target="_blank">Cargo and Freight Agents</a>。</li>
+<li>SAP Learning，<a href="https://learning.sap.com/courses/planning-and-execution-in-sap-s-4hana-transportation-management/load-planning" rel="noopener noreferrer" target="_blank">Load Planning</a>。</li>
+<li>Driver and Vehicle Standards Agency，<a href="https://www.gov.uk/guidance/securing-loads-on-hgvs-and-goods-vehicles/2-load-securing-the-basics" rel="noopener noreferrer" target="_blank">Securing loads on HGVs and goods vehicles，第二章</a>。</li>
+<li>本项目，月台复核单、车辆参数和逐件重放。</li>
+</ol>
+<p class="occupation">相关职业与行业　O*NET 43-5011.00 / ISIC H49、H52</p></article><nav class="pager" aria-label="相邻页面"><a href="scenario-07.html"><small>← 上一项</small><b><span class="num">07</span>屋面光伏排布与组串设计</b></a><a href="scenario-09.html"><small>下一项 →</small><b><span class="num">09</span>街区 5G 微基站规划</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

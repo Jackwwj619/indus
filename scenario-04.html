@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>软件产品多语言本地化 · IndusBench</title><meta name="description" content="从最近列表移除，会把原文件也删掉吗？">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html" aria-current="page"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">I 专业成果制作 · A2 修改与集成</a></div>
+<div class="eyebrow">Case 04 <i></i> 一次交付 <i></i> 主选场景</div>
+<h1>软件产品多语言本地化</h1><p class="lead">从最近列表移除，会把原文件也删掉吗？</p>
+<div class="note"><strong>想问问从业者</strong><p>最近一次语言包被退回，是术语、界面显示还是操作含义出了问题？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 文件清单</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业实践、工具依据与参考资料</a></nav></details><p>桌面绘图软件把“删除项目”拆成了两个操作。一个只整理最近打开的列表，另一个会永久删除磁盘上的文件。英文界面已经改好，简体中文和德语还在用上个版本的语言包。测试员在两个窗口里都看到了“删除”。更麻烦的是，批量操作时界面直接显示了一段变量名。</p>
+<p>发布前，本地化负责人要拿到两份能装进新版本的语言包。旧包里有上百条已审文案可以沿用，但研发也把一个旧的消息编号留给了新操作。照着编号复用译文、把所有“删除”都换成“移除”，都会在另一个窗口留下问题。</p>
+<p><a href="https://tolgee.io/blog/how-splital-uses-tolgee-mcp-to-simplify-app-localization" rel="noopener noreferrer" target="_blank">Splital 的本地化流程</a>介绍了团队怎样把语言规范交给 Claude Code，再用 Tolgee 更新译文。<a href="https://github.com/mozilla-l10n/firefox-l10n-source" rel="noopener noreferrer" target="_blank">Firefox 的源文案</a>和<a href="https://github.com/mozilla-l10n/firefox-l10n" rel="noopener noreferrer" target="_blank">多语言资源</a>可以用来研究真实版本间的变动。下面的绘图软件、版本和操作是为讨论拟的例子。</p>
+<p><strong>工作边界</strong>　Agent 接手两个语言包的版本更新。发布工程师负责打包，语言审校员判断译文是否自然，产品经理裁决操作含义。Agent 可以改译文和列出待确认项，不能改按钮行为、缩小字号或把英文回退当作翻译完成。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>我们要发 2.4 版。请以 2.3 版审过的简体中文和德语资源为底稿，更新“最近打开”和“项目管理”两处界面。先对照新旧英文资源和操作说明。原来的编号有些沿用，有些换了名字，有些已经停用。</p>
+<p>在“最近打开”里移除记录后，用户还能从磁盘打开原文件。“项目管理”里的永久删除无法撤销。用户在点确认前，要看得出自己在哪一步、会影响几个项目、文件能否找回。请把按钮、确认框和完成提示一起核对，特别看只选一个和选多个的时候。</p>
+<p>保留已经审过且含义未变的文案。只能修改本次开放的条目。如果操作说明和界面调用记录互相矛盾，把具体问题留给产品经理，其余条目照常交付。</p>
+</blockquote>
+<p><strong>Output 交付物</strong></p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>接收人要用它做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zh-CN/projects.ftl</code>、<code>de/projects.ftl</code></td>
+<td>直接替换预览版的两个语言包。交整份文件，含仍有效的旧译文，移除已停用的消息</td>
+</tr>
+<tr>
+<td><code>review.csv</code></td>
+<td>每个待处理的语言和消息各一行，列出 <code>locale, id, decision, evidence, question</code>。决定可为沿用、改译、新增、移除、待确认。依据写变更单号或界面位置，仅待确认时填问题</td>
+</tr>
+</tbody>
+</table></div>
+<p>已锁定的条目原样保留，不必抄进审校单。待确认的消息沿用工单指定的预览占位文本，发布工程师据此暂停相应界面的发布。不能把可能误导用户的旧译文留在可发布版本里。</p>
+<h2 id="s2">2. 文件清单<a aria-label="链接至2. 文件清单" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开输入</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟提供的文件</th>
+<th>内容与用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v23/en-US/projects.ftl</code>、<code>v24/en-US/projects.ftl</code></td>
+<td>对照英文消息、属性、变量与注释，找出内容和调用方式的变化</td>
+</tr>
+<tr>
+<td><code>v23/{zh-CN,de}/projects.ftl</code></td>
+<td>两份已审旧稿。部分旧句仍可用，部分术语须更新</td>
+</tr>
+<tr>
+<td><code>changes.csv</code>、<code>actions.md</code></td>
+<td>标明可改范围、旧新编号、停用项、锁定项、两种操作的实际后果及待确认流程</td>
+</tr>
+<tr>
+<td><code>terms.csv</code>、<code>style/</code></td>
+<td>两种语言的产品词表、称呼、标点、按钮用语与必须遵守的品牌写法</td>
+</tr>
+<tr>
+<td><code>preview/</code></td>
+<td>两个窗口的离线预览、控件与消息的对应关系、运行时参数、字号、支持的窗口宽度和示例数据</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 组织者掌握的材料</h3>
+<p>保留同版应用的干净预览、未展示的合法参数组合、已审消息的基准副本和双语复核表。审校表按界面列出必须表达的事实以及允许省略的上下文。所有影响决定的产品行为、变量类型和尺寸范围都要写进公开材料。</p>
+<h3>2.3 同一条消息换了含义</h3>
+<p>假设旧版 <code>recent-remove</code> 的译文是“删除项目”，新版仍用这个编号。变更单 R17 明确它只移除列表记录。另一个新消息 <code>project-delete</code> 会删除文件。两处若都写“删除”，用户在菜单上就分不清后果。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>在哪里看到</th>
+<th>例设的调用</th>
+<th>一种可接受的简体中文写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最近打开的菜单</td>
+<td><code>recent-remove</code></td>
+<td>从列表移除</td>
+</tr>
+<tr>
+<td>移除前的确认框</td>
+<td><code>recent-confirm</code>，<code>count=2</code></td>
+<td>从最近列表移除 2 个项目？磁盘上的文件会保留。</td>
+</tr>
+<tr>
+<td>项目管理的菜单</td>
+<td><code>project-delete</code></td>
+<td>永久删除</td>
+</tr>
+<tr>
+<td>永久删除前的确认框</td>
+<td><code>delete-confirm</code>，<code>count=2</code></td>
+<td>永久删除 2 个项目的文件？此操作无法撤销。</td>
+</tr>
+</tbody>
+</table></div>
+<p>新版传入的是整数 <code>$count</code>，旧版用的是 <code>$total</code>。德语确认框可以按数量分别写单数和复数。</p>
+<pre><code class="language-ftl">recent-confirm =
+    { $count -&gt;
+        [one] Ein Projekt aus der Liste entfernen?
+       *[other] { $count } Projekte aus der Liste entfernen?
+    }
+    Die Dateien bleiben auf dem Datenträger.
+</code></pre>
+<p>简体中文可以用同一句式插入数量。两种语言的用户都要看到正确的数量和影响范围，译文可以使用不同的分支结构。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<p>拟使用带 Fluent 运行时的离线预览版，固定应用版本、字体和缩放比例。Agent 可以查看资源差异、替换语言包和操作预览窗口。预览数据只含虚构项目。移除和删除只改变示例状态。提供单选、多选、最窄支持窗口和正常窗口的复现方法。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 装回应用</h3>
+<p>从干净副本加载两个语言包，按实际调用读取消息和属性。关闭自动回退，检查重复编号、缺失消息、未解析变量、误用旧参数和锁定文案变化。只改审校单而没有改到界面上的条目仍算未完成。</p>
+<h3>4.2 让用户看懂后果</h3>
+<p>分别让两位熟悉目标语言的审校员看完整界面。遮住操作说明，请他们回答“点下去会丢文件吗”“影响几个项目”“能撤销吗”。再与公开的操作说明核对。若答案不同，回看具体窗口和上下文，由第三人复核。术语、语气和文法另记，允许多种等义译法。</p>
+<h3>4.3 换一个数量和窗口宽度</h3>
+<p>在工单允许的范围内更换数量和宽度，检查按钮、提示和无障碍名称。若最窄窗口正好截掉了“无法撤销”，即使资源文件里有这四个字，也要按用户实际看见的结果处理。由模板本身导致、两种合法短译都无法解决的溢出，交研发复核。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>按“语言 × 操作流程”统计能否交付。一个流程要同时通过资源加载、操作含义、数量和可见性检查。两种语言分别列通过数与应完成数，另列误改锁定条目数和确需产品确认的条目数。</p>
+<p>文件无法加载、把保留文件说成永久删除或反过来、漏掉不可撤销的后果，均退回受影响的语言包。正确指出输入矛盾并使用规定占位文本，计为正确移交。资料齐全却全部标为待确认，不能获得完成记录。自然度由审校员给出具体修改意见，不按与参考句重合的字数打分。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p>目前是场景提案。还需选取一对可以复用的真实版本，确认哪些变更在实际发布中需要人工决定，以及能否取得相应的界面上下文和两种语言的审校支持。先请发布人员列举最近一次退回的原因。若绝大多数问题只靠缺键检查就能发现，应换一组确实改了操作含义的版本。</p>
+<h2 id="s7">7. 行业实践、工具依据与参考资料<a aria-label="链接至7. 行业实践、工具依据与参考资料" class="anchor" href="#s7">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>能支持的设计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://tolgee.io/blog/how-splital-uses-tolgee-mcp-to-simplify-app-localization" rel="noopener noreferrer" target="_blank">Splital 使用 Tolgee 的案例</a></td>
+<td>团队怎样保存分语言规则、借助 Agent 起草译文、交回本地化平台</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mozilla-l10n/firefox-l10n-source" rel="noopener noreferrer" target="_blank">Firefox 源语言仓库</a>与<a href="https://github.com/mozilla-l10n/firefox-l10n" rel="noopener noreferrer" target="_blank">译文仓库</a></td>
+<td>可以寻找带上下文和修订历史的实际消息。使用前要核对版本对应关系和许可</td>
+</tr>
+<tr>
+<td>Fluent 的<a href="https://projectfluent.org/fluent/guide/variables.html" rel="noopener noreferrer" target="_blank">变量</a>和<a href="https://projectfluent.org/fluent/guide/selectors.html" rel="noopener noreferrer" target="_blank">选择表达式</a></td>
+<td>说明应用参数如何进入译文，以及不同语言如何表达数量变化</td>
+</tr>
+</tbody>
+</table></div>
+</article><nav class="pager" aria-label="相邻页面"><a href="scenario-03.html"><small>← 上一项</small><b><span class="num">03</span>PCB 改版布局布线</b></a><a href="scenario-05.html"><small>下一项 →</small><b><span class="num">05</span>承重支架轻量化与力学仿真</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 文件清单</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业实践、工具依据与参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

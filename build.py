@@ -1,61 +1,63 @@
-"""Build static, subdirectory-safe IndusBench documentation. Uses only public content."""
+"""Build the public IndusBench site. All links are relative to the project."""
 from pathlib import Path
-import re, json, hashlib
+import hashlib
+import json
+import re
 from html import escape as h
-from markdown_it import MarkdownIt
-from bs4 import BeautifulSoup
 from urllib.parse import urlsplit
 
+from bs4 import BeautifulSoup
+from markdown_it import MarkdownIt
+
 BASE = Path(__file__).resolve().parent
-src = BASE/'content'
-data = json.loads((src/'catalog.json').read_text('utf-8'))
+src = BASE / 'content'
+data = json.loads((src / 'catalog.json').read_text('utf-8'))
 entries = data['entries']
-groups = list(zip(data['categories'],[v.split() for v in data['groups']]))
-sections = [('研究指南',['index','taxonomy','selection','catalog']),*groups]
-order = [key for _,ids in sections for key in ids]
-comparisons = data['comparisons']
-topics = order[4:]
-members = {k:k.split('-') for k in topics}
-parent = {job:k for k,jobs in members.items() for job in jobs}
-assert set(comparisons)==set(topics)-set(entries)
-assert all(len(members[k])==2 for k in comparisons)
-assert len(order)==len(set(order)) and sum(map(len,members.values()))==len(entries)
-assert set(parent)==set(entries)
-for category,ids in groups:
-    assert all(entries[job]['category']==category for k in ids for job in members[k])
-pages = order + [job for k in comparisons for job in members[k]]
-titles={k:r['title'] for k,r in {**entries,**comparisons}.items()}
-def number(k):
-    return k.replace('-', ' / ')
-
-def modes(k):
-    return list(dict.fromkeys(entries[job]['mode'] for job in members[k]))
-
-def mode_label(k):
-    return '两种方式' if len(modes(k))>1 else modes(k)[0]
-
-titles.update(index='研究概览',selection='选题与验证',taxonomy='分类框架',catalog='场景目录')
-labels={'index':'Overview','selection':'Selection criteria','taxonomy':'Taxonomy','catalog':'Scenario library'}
-md=MarkdownIt('commonmark',{'html':False}).enable('table')
-# Change asset URLs with the site inputs so a cached index or filter script
-# cannot be paired with a new set of scenario pages.
-inputs = sorted(src.glob('*.md')) + [src/'catalog.json', Path(__file__), BASE/'assets/site.css', BASE/'assets/site.js']
+topics = list(entries)
+guides = ['index', 'taxonomy', 'selection', 'catalog']
+groups = [(label, [k for k, row in entries.items()
+                   if not row['reserve'] and row['category'] == label])
+          for label in data['categories']]
+reserve = [k for k, row in entries.items() if row['reserve']]
+sections = [('研究指南', guides), *groups, ('备选场景', reserve)]
+order = [key for _, ids in sections for key in ids]
+assert order == guides + topics
+assert topics == [f'{i:02}' for i in range(1, len(topics) + 1)]
+assert {p.stem for p in (src / 'scenarios').glob('*.md')} == set(topics)
+for row in entries.values():
+    assert row['category'] in data['categories']
+    assert row['subcategory'] in [*data['subcategories'], '二级待定'] or (
+        row['reserve'] and not row['subcategory'])
+titles = {k: row['title'] for k, row in entries.items()}
+titles.update(index='场景总览', taxonomy='两层分类', selection='选题与验证', catalog='场景目录')
+labels = {'index': 'Overview', 'selection': 'Selection criteria',
+          'taxonomy': 'Taxonomy', 'catalog': 'Scenario library'}
+md = MarkdownIt('commonmark', {'html': False}).enable('table')
+inputs = sorted(src.rglob('*.md')) + [src/'catalog.json', Path(__file__),
+                                      BASE/'assets/site.css', BASE/'assets/site.js']
 version = hashlib.sha256(b'\0'.join(p.read_text('utf-8').encode() for p in inputs)).hexdigest()[:12]
 
+
 def url(k):
-    return ('case-'+k.lower() if k in entries or k in comparisons else k)+'.html'
+    return ('scenario-' + k if k in entries else k) + '.html'
+
+
 def name(k):
-    return (f'<span class="num">{number(k)}</span>' if k in entries or k in comparisons else '')+h(titles[k])
-def link(k,now):
-    active=' aria-current="page"' if k==now else ''
+    prefix = f'<span class="num">{k}</span>' if k in entries else ''
+    return prefix + h(titles[k])
+
+
+def link(k, now):
+    active = ' aria-current="page"' if k == now else ''
     return f'<a href="{url(k)}"{active}>{name(k)}</a>'
+
+
 def sidebar(k):
-    def branch(key):
-        row=link(key,k)
-        if key in comparisons and parent.get(k,k)==key:
-            row+='<div class="subnav">'+''.join(link(job,k) for job in members[key])+'</div>'
-        return row
-    return ''.join('<section><h2>'+h(label)+'</h2>'+''.join(branch(key) for key in ids)+'</section>' for label,ids in sections)
+    return ''.join('<section><h2>' + h(label) + '</h2>' +
+                   ''.join(link(key, k) for key in ids) + '</section>'
+                   for label, ids in sections)
+
+
 def render(raw):
     # Protect math and monetary delimiters while Markdown processes its own syntax.
     tokens=[]
@@ -75,6 +77,10 @@ def render(raw):
     for t in doc.select('table'):
         t.wrap(doc.new_tag('div',attrs={'class':'tablewrap','tabindex':'0','role':'region','aria-label':'数据表格'}))
     for a in doc.find_all('a',href=True):
+        internal = re.fullmatch(r'(?:scenarios/)?(\d{2}|catalog|index|taxonomy|selection)\.md', a['href'])
+        if internal:
+            assert internal[1] in order
+            a['href'] = url(internal[1])
         if urlsplit(a['href']).scheme in ('http','https'):
             a['rel']='noopener noreferrer'
             a['target']='_blank'
@@ -84,72 +90,80 @@ def render(raw):
     return str(doc)
 
 def cards():
-    items=[
-       ('catalog',f'浏览 {len(topics)} 个场景','按工作内容和交付方式查找工单。'),
-       ('01','从一张备件工单读起','机器换了轴，旧图上哪些尺寸得跟着改？'),
-       ('taxonomy','为什么合并这五组？','哪些判断相同，哪些差异值得单列？'),
-       ('selection','哪些场景值得留下？','怎样核实需求，怎样发现参考答案里的错误？')]
-    return '<div class="cards">'+''.join(f'<a class="card" href="{url(k)}"><span class="arrow">→</span><strong>{title}</strong><p>{s}</p></a>' for k,title,s in items)+'</div>'
+    items = [
+        ('catalog', '浏览场景目录', f'{len(topics)-len(reserve)} 个主选，{len(reserve)} 个备选。按工作目标、关键判断和交付方式筛选。'),
+        ('taxonomy', '查看两层分类', '先看一份工作要交出什么结果，再看最关键的一步要做什么判断。'),
+        ('01', '从一张备件工单读起', '机器换了轴，旧图上哪些尺寸得跟着改？'),
+        ('selection', '怎样验证题目？', '怎么核实真实需求，怎么发现参考答案里的错误？')]
+    return '<div class="cards">' + ''.join(
+        f'<a class="card" href="{url(k)}"><span class="arrow">→</span>'
+        f'<strong>{h(title)}</strong><p>{h(s)}</p></a>' for k, title, s in items) + '</div>'
+
+
 def library():
-    rows=[]
-    for k in topics:
-        item=comparisons.get(k) or entries[k]
-        label=mode_label(k)
-        category=entries[members[k][0]]['category']
-        examples=f'<span class="examples">{h(item["examples"])}</span>' if k in comparisons else ''
-        rows.append(f"""<a href="{url(k)}" class="entry" data-group="{h(category)}" data-mode="{' '.join(modes(k))}">
-          <span class="num">{number(k)}</span><span><strong>{h(item['title'])}</strong>{examples}<small>{h(item['blurb'])}</small></span>
-          <span class="tag {'live' if label=='在线值守' else ''}">{label}</span><span class="arrow">→</span></a>""")
-    def select(label,attr,options):
-        return f'<select id="{attr}" aria-label="{label}"><option value="">{label}</option>'+''.join(f'<option>{o}</option>' for o in options)+'</select>'
-    return '<h2>全部场景</h2><div class="filters">'+select('工作内容','group',data['categories'])+select('交付方式','mode',dict.fromkeys(v['mode'] for v in entries.values()))+'<span id="count" aria-live="polite">'+str(len(topics))+' 项</span></div><div class="library">'+''.join(rows)+'</div><p id="empty" hidden>没有匹配的场景。<button type="button" id="reset">重置筛选</button></p>'
-def paginate(k,step):
-    i=order.index(parent.get(k,k))+step
-    if i<0 or i>=len(order):return '<span></span>'
-    dst=order[i]
-    return f'<a href="{url(dst)}"><small>{"← 上一项" if step<0 else "下一项 →"}</small><b>{name(dst)}</b></a>'
+    def select(label, attr, options):
+        return (f'<select id="{attr}" aria-label="{label}"><option value="">{label}</option>' +
+                ''.join(f'<option>{h(o)}</option>' for o in options) + '</select>')
+
+    filters = (select('工作目标', 'group', data['categories']) +
+               select('二级分类', 'subgroup', [*data['subcategories'], '二级待定']) +
+               select('交付方式', 'mode', ['一次交付', '在线值守']) +
+               select('选题状态', 'status', ['主选', '备选']))
+    rows = []
+    for k, item in entries.items():
+        status = '备选' if item['reserve'] else '主选'
+        group, sub, mode = (h(item[x]) for x in ('category', 'subcategory', 'mode'))
+        subtitle = ' · '.join(s for s in (group, sub) if s)
+        badge = '<span class="reserve">备选</span>' if item['reserve'] else ''
+        rows.append(f"""<a href="{url(k)}" class="entry" data-group="{group}" data-subgroup="{sub}" data-status="{status}" data-mode="{mode}">
+          <span class="num">{k}</span><span><strong>{h(item['title'])}</strong>{badge}
+          <small>{h(item['blurb'])}</small><span class="classification">{subtitle}</span></span>
+          <span class="tag {'live' if mode=='在线值守' else ''}">{mode}</span><span class="arrow">→</span></a>""")
+    return ('<h2>全部场景</h2><div class="filters">' + filters +
+            f'<span id="count" aria-live="polite">{len(topics)} 项</span></div>' +
+            '<div class="library">' + ''.join(rows) + '</div>' +
+            '<p id="empty" hidden><span>没有匹配的场景。</span> '
+            '<button type="button" id="reset">重置筛选</button></p>')
+
+
+def paginate(k, step):
+    i = order.index(k) + step
+    if not 0 <= i < len(order):
+        return '<span></span>'
+    dst = order[i]
+    direction = '← 上一项' if step < 0 else '下一项 →'
+    return f'<a href="{url(dst)}"><small>{direction}</small><b>{name(dst)}</b></a>'
+
+
 def page(k):
-    raw=(src/(k+'.md')).read_text('utf-8')
-    head,body=raw.split('\n',1)
-    title=head.removeprefix('# ')
-    detail=entries.get(k)
+    detail = entries.get(k)
+    path = src / 'scenarios' if detail else src
+    raw = (path / (k + '.md')).read_text('utf-8')
+    head, body = raw.split('\n', 1)
+    title = head.removeprefix('# ')
     if detail:
-        desc=detail['summary']
-        topic=parent[k]
-        where=h(detail['category'])
-        kind='候选场景'
-        if topic!=k:
-            where=f'<a href="{url(topic)}">{h(titles[topic])}</a>'
-            kind='行业工单'
-        article=f"""<div class="trail"><a href="catalog.html">场景目录</a><span>/</span>{where}</div>
+        assert title == detail['title'], k
+        desc = detail['summary']
+        kind = '备选场景' if detail['reserve'] else '主选场景'
+        where = ' · '.join(h(detail[x]) for x in ('category', 'subcategory') if detail[x])
+        article = f"""<div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">{where}</a></div>
         <div class="eyebrow">Case {k} <i></i> {h(detail['mode'])} <i></i> {kind}</div>
         <h1>{h(title)}</h1><p class="lead">{h(desc)}</p>
         <div class="note"><strong>想问问从业者</strong><p>{h(detail['ask'])}</p></div>"""
-        if topic!=k:
-            other=next(i for i in members[topic] if i!=k)
-            article+=f'<p class="related"><a href="{url(topic)}">一起看这两份工单</a> · <a href="{url(other)}">{other} {h(titles[other])} →</a></p>'
-        if k=='11':
-            article+='<p class="related"><a href="taxonomy.html#s2">航班恢复和车间排产有什么不同？</a></p>'
-        article+=render(body)
-        article+=f'<p class="occupation">相关职业与行业　{h(detail["occupation"])}</p>'
-    elif k in comparisons:
-        desc,more=body.strip().split('\n\n',1)
-        jobs=''.join(f'<a class="card" href="{url(i)}"><span class="arrow">→</span><strong>{name(i)}</strong><p>{h(entries[i]["mode"])} · 查看工单全文</p></a>' for i in members[k])
-        article=f"""<div class="trail"><a href="catalog.html">场景目录</a><span>/</span>{h(entries[members[k][0]]['category'])}</div>
-        <div class="eyebrow">{number(k)} <i></i> 两份工单 <i></i> {'暂时合并' if k=='04-08' else '一个候选场景'}</div>
-        <h1>{h(title)}</h1><p class="lead">{h(desc)}</p><div class="cards">{jobs}</div>"""
-        article+=render(more)
+        article += render(body)
+        if detail['occupation']:
+            article += f'<p class="occupation">相关职业与行业　{h(detail["occupation"])}</p>'
     else:
-        first,more=body.strip().split('\n\n',1)
-        desc=first
-        mark='<img src="assets/mark.svg" width="86" height="86" alt="">' if k=='index' else ''
-        article=f'<div class="intro">{mark}<div class="eyebrow">{labels[k]}</div></div><h1>{h(title)}</h1><p class="lead">{h(first)}</p>'
-        if k=='index':
-            second,more=more.split('\n\n',1)
-            article+='<p class="deck">'+h(second)+'</p>'
-        if k=='catalog':article+=library()
-        if k=='index':article+=cards()
-        article+=render(more)
+        first, more = body.strip().split('\n\n', 1)
+        desc = first
+        mark = '<img src="assets/mark.svg" width="86" height="86" alt="">' if k == 'index' else ''
+        article = f'<div class="intro">{mark}<div class="eyebrow">{labels[k]}</div></div><h1>{h(title)}</h1><p class="lead">{h(first)}</p>'
+        if k == 'index':
+            second, more = more.split('\n\n', 1)
+            article += '<p class="deck">' + h(second) + '</p>' + cards()
+        if k == 'catalog':
+            article += library()
+        article += render(more)
     doc=BeautifulSoup(article,'html.parser')
     toc=[]
     for n,t in enumerate(doc.find_all('h2'),1):
@@ -166,10 +180,8 @@ def page(k):
         jump=BeautifulSoup('<details class="jump"><summary>本页目录</summary><nav>'+''.join(toc)+'</nav></details>','html.parser')
         doc.select_one('.note' if detail else '.lead').insert_after(jump)
     hasmath=bool(doc.select('.tex'))
-    section=entries[members[parent.get(k,k)][0]]['category'] if k in entries or k in comparisons else '研究指南'
-    search_title=(number(k)+'  ' if k in entries or k in comparisons else '')+titles[k]
-    if k in comparisons:
-        search_title+=' · '+comparisons[k]['examples']
+    section = (where + ' · ' + kind) if detail else '研究指南'
+    search_title = (k + '  ' if detail else '') + titles[k]
     search.append({'url':url(k),'title':search_title,
                    'group':section,'text':text})
     math='<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script>' if hasmath else ''
@@ -197,7 +209,35 @@ def page(k):
 <dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
 </body></html>\n"""
     (BASE/url(k)).write_text(html,encoding='utf-8',newline='\n')
-search=[]
-for k in pages:page(k)
-(BASE/'assets/search-index.js').write_text('window.DOCS='+json.dumps(search,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8',newline='\n')
-print(len(pages),'pages written,',len(topics),'scenarios,',len(entries),'work orders')
+
+
+def previous_links():
+    """Keep links to the same subjects after renumbering, including paired briefs."""
+    previous = data['previous']
+    for key in [*previous, *data['pairs']]:
+        ids = [previous[part] for part in key.split('-')]
+        title = '场景已重新编号' if len(ids) == 1 else '这两份委托现在分开列出'
+        redirect = ''
+        if len(ids) == 1:
+            target = url(ids[0])
+            redirect = (f'<meta http-equiv="refresh" content="0; url={target}">'
+                        f'<link rel="canonical" href="{target}">')
+        links = ''.join(f'<a class="card" href="{url(i)}"><strong>{name(i)}</strong>'
+                        f'<p>{h(entries[i]["blurb"])}</p></a>' for i in ids)
+        text = f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">{redirect}<title>{title} · IndusBench</title>
+<link rel="stylesheet" href="assets/site.css?v={version}"></head>
+<body><main><article><p><a href="index.html">IndusBench</a> / <a href="catalog.html">场景目录</a></p>
+<h1>{title}</h1><div class="cards">{links}</div></article></main></body></html>
+"""
+        (BASE / f'case-{key.lower()}.html').write_text(text, encoding='utf-8', newline='\n')
+
+
+search = []
+for key in order:
+    page(key)
+previous_links()
+(BASE/'assets/search-index.js').write_text('window.DOCS=' + json.dumps(
+    search, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')
+print(len(order), 'pages written,', len(topics)-len(reserve), 'main scenarios,', len(reserve), 'alternatives')

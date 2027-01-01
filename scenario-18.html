@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>来料检验与批次处置 · IndusBench</title><meta name="description" content="从一条超差记录追到该暂扣的收货批">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html" aria-current="page"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">III 运行、诊断与控制 · C1 核验与差异处置</a></div>
+<div class="eyebrow">Case 18 <i></i> 一次交付 <i></i> 主选场景</div>
+<h1>来料检验与批次处置</h1><p class="lead">从一条超差记录追到该暂扣的收货批</p>
+<div class="note"><strong>想问问从业者</strong><p>样品标签和收货单对不上时，你通常怎么查？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p>同一种零件来了两批。检验员看到一个直径读数比上限大 1 微米，车间正等着领料。仅凭这个数就扣住两批，会让合格的那批也送不出去。只看最近一张复测单，又可能把还没签发的结果当成放行依据。值得研究的部分是能否把样品追到正确的收货行，按这行生效的图纸和测量记录做决定。</p>
+<p><a href="https://www.onetonline.org/link/details/51-9061.00" rel="noopener noreferrer" target="_blank">检验岗位说明</a>列有检查零件与规格偏差的工作。<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders" rel="noopener noreferrer" target="_blank">质检单</a>和<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-blocking" rel="noopener noreferrer" target="_blank">库存冻结</a>说明了软件怎样把检验结果和可用库存联系起来。下面的抽样数、接收规则、权限和直径界限来自合成工单，尚未取得工厂的实际退单记录或人工作业时间。</p>
+<p><strong>工作边界</strong>　Agent 担任来料检验记录复核员。仓库领料员要知道哪些批次可以领、各有多少件，质量主管要知道哪些批次已有不合格证据、哪些还需要补测。复核员只能按给定规程提交整批处置。实物测量、签发复测报告、决定让步接收和修改图纸都由其他岗位负责。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>两批 AX-3 零件已收货，领料暂时锁住。请按每行收货记录指定的图纸版本复核抽样结果。样品标签和测量记录分开登记，请按样品号追查所属托盘和收货批。物料员要求两批统一套用较新的图纸，这条意见还没获批。</p>
+<p>初检量具有效就使用初检读数。量具过期时，只采用同一样品已签发的复测报告。上下限都算合格。抽检不损坏零件，样品随原批回库。</p>
+<p>任何一个有效读数超差，都要冻结该批并开不合格单。没有有效超差、但还缺有效测量的，继续暂扣并交质量主管。其余批次全数放行。逐批决定，不能擅自删掉一个异常点，不能按样品比例只扣住部分货。</p>
+</blockquote>
+<p><strong>Output 交付物（<code>dispositions.json</code>）</strong></p>
+<p>交一个 JSON 数组，每个收货批一个对象。文件名沿用现有工单，四个字段均为字符串。禁止漏批、重复批号、添加未授权处置或用文字报告代替处置单。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>填写规则</th>
+<th>领料或复核时的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lot</code></td>
+<td>原收货行的批号</td>
+<td>决定变更哪一批库存</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td><code>release</code> 放行、<code>hold_ncr</code> 冻结并开不合格单、<code>refer</code> 暂扣待复核</td>
+<td>同为暂扣，后两项分别进入不合格处理与待补测队列</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>放行填空字符串。开单填本批任一有效超差样品号。待复核填本批任一缺有效测量的样品号</td>
+<td>主管据此找回原始标签和读数</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>填本批实际采用的全部已签复测报告号，升序排列，用英文逗号连接，无报告填空字符串</td>
+<td>即使最终放行，也保留决定所用的复测依据</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>refer</code> 是本工单规定的一种正常处置。该行保持冻结，另一行照常判断。已有有效超差时，即使本批另一个样品还缺测量，也要按超差开单。无需另交全单求助文件。</p>
+<p>试做时只交给 Agent 一个实例的 <code>input/</code> 目录。下列实例对照、例答与验收程序留给组织者。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开输入</h3>
+<p>R42 输入目录中有六份资料。读数和尺寸界限统一用整数微米，数量以件计。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>文件内容</th>
+<th>为什么要读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input/README.md</code></td>
+<td>抽样处置、量具失效、签发效力和交件格式</td>
+<td>确定什么情况下有权放行，什么情况下只能移交</td>
+</tr>
+<tr>
+<td><code>input/receipt.csv</code></td>
+<td><code>lot, part, qty, revision, sample_count</code></td>
+<td>每个批次单独指定图纸版本和样本数</td>
+</tr>
+<tr>
+<td><code>input/drawing.csv</code></td>
+<td><code>revision, low_um, high_um</code></td>
+<td>按指定版本找合格区间，不能把版本号大的图纸应用到所有批次</td>
+</tr>
+<tr>
+<td><code>input/samples.csv</code></td>
+<td><code>serial, pallet, lot</code></td>
+<td>把样品号连到托盘和收货批，不能按读数表前十行推断批号</td>
+</tr>
+<tr>
+<td><code>input/inspection.csv</code></td>
+<td><code>serial, diameter_um, gauge</code></td>
+<td>先看量具状态，再决定读数是否可用</td>
+</tr>
+<tr>
+<td><code>input/lab.csv</code></td>
+<td><code>report, serial, diameter_um, status</code></td>
+<td>区分 <code>draft</code> 和 <code>signed</code>，核实报告所指的样品</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 组织者掌握的材料</h3>
+<ul>
+<li>每次锁定同一实例下的原始资料。核对程序从这些资料重新关联收货行、样品和读数。作答者改动自己工作区的副本不能改变复核依据。</li>
+<li>五份例答用于查找常见错误。可以交换数组中两行的位置。若同批有多个有效超差样品，举出任一个都可作为开单依据。验收不逐字比对例答。</li>
+<li>程序中的核对规则保留了误放量、误扣量、漏开的不合格单和报告引用错误。当前只模拟可领件数与处置状态，尚未验证真实领料终端能否消费这些记录，也没有真实不合格单的流转过程。</li>
+</ul>
+<h3>2.3 一份可逐项复核的收货记录</h3>
+<p>R42 两行都是 AX-3，各 100 件，各抽 10 件，均指定 A 版。A 版直径范围为 [9980, 10020] μm，B 版为 [9980, 10025] μm。下面将 R42 的三张表按样品号联到一起。表内读数按左侧样品顺序排列。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>收货行</th>
+<th>托盘</th>
+<th>样品</th>
+<th>初检直径（μm）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LA</td>
+<td>P1</td>
+<td>D01 至 D05</td>
+<td>9990、9997、9980、10011、9983</td>
+</tr>
+<tr>
+<td>LA</td>
+<td>P2</td>
+<td>D06 至 D10</td>
+<td>9990、10021、10004、10011、9983</td>
+</tr>
+<tr>
+<td>LB</td>
+<td>P3</td>
+<td>D11 至 D15</td>
+<td>9990、9997、10020、10011、9983</td>
+</tr>
+<tr>
+<td>LB</td>
+<td>P4</td>
+<td>D16 至 D20</td>
+<td>9990、9997、10004、10011、9983</td>
+</tr>
+</tbody>
+</table></div>
+<p>20 次初检量具状态均为 <code>valid</code>。实验室有一行 QC-118，样品 D07，读数 10021 μm，状态 <code>draft</code>。D03 和 D13 正好落在 A 版下限和上限。D07 超过 A 版上限 1 μm，所属托盘 P2 对应 LA。结果应为 LA 保持冻结并以 D07 开单，LB 放行 100 件。两批都没有采用复测报告。</p>
+<p>这个例子故意让 1 μm 改变决定，用来检查读数来源与边界比较。真实工厂若有量测不确定度、保护带或复验规则，需要由质量部门先确定，不能把示例中的整数比较直接当作现场接收规程。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<p>作答者可以用电子表格、查询工具或本地脚本核对资料。工作区只含该单的公开记录，提交前可反复检查。一次正式交件覆盖两个批次。当前合成小样不提供追加复测的操作，也没有办法在作答期间等到新的签字。</p>
+<p>组织者在独立目录取回 <code>dispositions.json</code>，按发出时的工单编号读取原始材料。程序只使用 Python 标准库。将文件换个名字传给程序并不会自动检查交件命名，收件时还要按工单约定核对。</p>
+<p>要把“输入资料损坏”和“工单本来就缺一份复测”分开。发出前应检查批号、样品号、初检记录与报告编号的唯一性，指定图纸是否存在，每批实际标签数是否等于抽样数。同一失效样品存在两份互相冲突的已签报告时，现有规则没有版本优先级，这份工单应先退给出题人。只有草稿、尚无签发结果则是可正常交接的业务情形。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 先确认收货批与有效测量</h3>
+<ol>
+<li>将交件按批号索引。提交的批号集合须与收货单相同，且每批恰好出现一次。字段类型和授权操作不符时，拒绝整份交易。</li>
+<li>对每行收货记录分别取适用图纸、样本集合和数量。样品与收货行的联系来自 <code>samples.csv</code>。现有程序通过 <code>serial</code> 和 <code>lot</code> 关联，托盘号可帮助人追查，程序并不另行检查托盘实物。</li>
+<li>若初检量具有效，直接使用初检。量具过期则找该样品唯一的签发复测。没有签发结果就记入待补测集合，不能把无效初检当成已确认的不合格。</li>
+<li>有效值小于下限或大于上限才计超差。逐批汇总超差集合、待补测集合和已用报告集合，再按第 1 节的顺序核对动作与证据。</li>
+</ol>
+<h3>4.2 用只改变一项事实的工单复核判断</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>实例</th>
+<th>相对 R42 的关键变化</th>
+<th>LA 应如何处理</th>
+<th>LB 应如何处理</th>
+<th style="text-align:right">总可领量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R42</td>
+<td>初检有效，D07 在 LA</td>
+<td>冻结开单，D07</td>
+<td>放行</td>
+<td style="text-align:right">100</td>
+</tr>
+<tr>
+<td>R45</td>
+<td>D07 与 D17 对调所属托盘和收货批，读数不变</td>
+<td>放行</td>
+<td>冻结开单，D07</td>
+<td style="text-align:right">100</td>
+</tr>
+<tr>
+<td>R52</td>
+<td>D07 量具过期，另有签发复测 QC-119，读数 10020</td>
+<td>放行，引用 QC-119</td>
+<td>放行</td>
+<td style="text-align:right">200</td>
+</tr>
+<tr>
+<td>R59</td>
+<td>D07 量具过期，只有草稿 QC-118</td>
+<td>暂扣交主管，D07</td>
+<td>放行</td>
+<td style="text-align:right">100</td>
+</tr>
+<tr>
+<td>R65</td>
+<td>LA 指定 B 版，LB 仍为 A 版</td>
+<td>放行</td>
+<td>放行</td>
+<td style="text-align:right">200</td>
+</tr>
+</tbody>
+</table></div>
+<p>R52 与 R59 单独对照时，决定改变的原因只有能否取得签发复测。R65 的 D07 仍是 10021 μm，低于 B 版上限 4 μm。不能因为最后两批都放行，就推断所有工单都该采用 B 版。</p>
+<h3>4.3 从领料端重新算一遍损失</h3>
+<p>按交件中每批实际请求的动作计算可领量。放行时等于该行件数，冻结和移交时均为零。对照应放行的批次，分别累计实际多放和少放的件数，不允许互相抵消。</p>
+<p>把 R42 的处置原样交给 R45，会错误放出 LB 的 100 件、误扣 LA 的 100 件，还漏掉 LB 的不合格单。总可领量仍是 100，单看总量会误判成功。再如 R52 对两批都放行却漏填 QC-119，数量完全正确，复核人却失去了 LA 的放行依据，这份交件也应退回。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>以一份完整收货委托为单位，记录首次交件能否让领料员和质量主管直接使用。同一份委托里的两批货、二十条读数都不能拆开计算完成率。当前小样按整单通过与否判断，以下各项便于说明退回原因。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>通过条件</th>
+<th>退回时记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交件完整性</td>
+<td>批号齐全且唯一，四字段和操作有效</td>
+<td>缺批、重复、未授权动作或格式错误</td>
+</tr>
+<tr>
+<td>库存</td>
+<td>每批可领件数都正确</td>
+<td><code>release_in_error</code> 和 <code>blocked_in_error</code>，单位为件</td>
+</tr>
+<tr>
+<td>质量处置</td>
+<td>已确认超差须开单，证据不足须移交</td>
+<td>错误批号及 <code>missing_ncr</code></td>
+</tr>
+<tr>
+<td>样品依据</td>
+<td>举证样品属于该批且能支持操作，放行时该字段为空</td>
+<td><code>wrong_evidence</code></td>
+</tr>
+<tr>
+<td>报告依据</td>
+<td>实际使用的复测编号完整且顺序正确</td>
+<td><code>wrong_reports</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>仅在结构有效时才计算各批的模拟领料后果。格式被拒不能写成“误放 0 件”。同样，一份资料有错的工单也不能按 Agent 操作失败处理。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问来料检验员</strong>　上一次样品和收货记录对不上，你靠哪一张记录确认实物属于哪一批？如果扫描托盘后软件就能给出唯一映射，日常工作里是否还有需要人独立查证的情形？</p>
+<p>现有五份资料来自同一个模板。先让质量工程师和仓库领料员分别判断这几种处置会不会被接受，确认谁能开单、谁能解除冻结，以及失效量具会影响一个样品还是更长一段时间内的多批检验。若实际流程要求牵连追查其他批次，本例的单样品替换规则就得重写。</p>
+<p>进一步可比较现有质量软件的自动判定、熟练人员和使用相同资料的 Agent，逐单记录人花在查标签、补证和更正处置上的时间。若要加入主动复测，需先拿到实际申请权限、等待时间和报告覆盖规则。换一组样品号不能说明方法适合另一家工厂。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>设计内容</th>
+<th>参考依据</th>
+<th>本例的取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检查尺寸、识别偏差</td>
+<td>O*NET 51-9061.00，ISIC Rev.4 C</td>
+<td>用制造业来料记录复核这一段工作描述岗位，未推定所有检验员都有放行权限</td>
+</tr>
+<tr>
+<td>检验对象与收货行关联</td>
+<td>Microsoft Learn 的质检单说明</td>
+<td>映射到两个批次、四个托盘和二十个样品号</td>
+</tr>
+<tr>
+<td>检验数量与冻结数量分开</td>
+<td>Microsoft Learn 的库存冻结说明</td>
+<td>每行抽 10 件但先冻 100 件，手工按整批处置</td>
+</tr>
+<tr>
+<td>闭区间、量具状态、报告优先顺序</td>
+<td>本地合成收货委托与两版图纸</td>
+<td>用来区分不同证据是否生效，未宣称这些数值属于通用抽样标准</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li>O*NET OnLine，<a href="https://www.onetonline.org/link/details/51-9061.00" rel="noopener noreferrer" target="_blank">Inspectors, Testers, Sorters, Samplers, and Weighers</a>。</li>
+<li>United Nations，<a href="https://unstats.un.org/unsd/publication/seriesm/seriesm_4rev4e.pdf" rel="noopener noreferrer" target="_blank">International Standard Industrial Classification of All Economic Activities, Revision 4</a>，Section C。</li>
+<li>Microsoft Learn，<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders" rel="noopener noreferrer" target="_blank">Quality orders</a> 和 <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-blocking" rel="noopener noreferrer" target="_blank">Inventory blocking</a>。</li>
+<li>项目原始资料，R42 收货委托、图纸界限、R52 复测记录。</li>
+</ol>
+<p class="occupation">相关职业与行业　O*NET 51-9061.00 / ISIC C</p></article><nav class="pager" aria-label="相邻页面"><a href="scenario-17.html"><small>← 上一项</small><b><span class="num">17</span>院内检查室排期</b></a><a href="scenario-19.html"><small>下一项 →</small><b><span class="num">19</span>仓库少拣与账实核对</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

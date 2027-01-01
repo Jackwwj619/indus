@@ -1,55 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>插单以后，下一道工序给谁？ · IndusBench</title><meta name="description" content="铣床推迟复机，急单已经到了。餐厅里，外卖骑手提前到店，堂食的一桌菜还没上齐。两个岗位都得判断哪些工作已经开始，哪些还能换顺序，以及挪动一项会让谁等得更久。">
-<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css?v=e90f170d19a1">
-<script src="assets/search-index.js?v=e90f170d19a1" defer></script><script src="assets/site.js?v=e90f170d19a1" defer></script></head>
-<body class="detail">
-<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
-<header class="bar">
-<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
-<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
-<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
-<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
-</div></header>
-<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">研究概览</a><a href="taxonomy.html">分类框架</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>制作、改版与发布</h2><a href="case-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="case-02-06.html"><span class="num">02 / 06</span>布局变更与接线核对</a><a href="case-p.html"><span class="num">P</span>画册印刷拼版</a><a href="case-v.html"><span class="num">V</span>体育直播图文制作</a></section><section><h2>方案设计与验证</h2><a href="case-03-07.html"><span class="num">03 / 07</span>布局与操作顺序</a><a href="case-04-08.html"><span class="num">04 / 08</span>同一条件下的改造复核</a><a href="case-05.html"><span class="num">05</span>办公室平面改图</a><a href="case-09.html"><span class="num">09</span>街区 5G 微基站规划</a></section><section><h2>核验与差异处置</h2><a href="case-q.html"><span class="num">Q</span>来料检验与批次处置</a><a href="case-w.html"><span class="num">W</span>仓库少拣与账实核对</a></section><section><h2>调度与协调</h2><a href="case-10.html"><span class="num">10</span>集装箱堆场调度</a><a href="case-11.html"><span class="num">11</span>区域航班运行恢复</a><a href="case-13-15.html" aria-current="page"><span class="num">13 / 15</span>插单与工序重排</a><div class="subnav"><a href="case-13.html"><span class="num">13</span>车间插单与故障排产</a><a href="case-15.html"><span class="num">15</span>堂食与外卖出餐协调</a></div><a href="case-14-16.html"><span class="num">14 / 16</span>预约冲突与改期</a></section><section><h2>跨期资源分配</h2><a href="case-12.html"><span class="num">12</span>生鲜多仓调拨</a><a href="case-18.html"><span class="num">18</span>园区储能与快充调度</a></section><section><h2>监测、诊断与控制</h2><a href="case-17.html"><span class="num">17</span>路口信号调度</a><a href="case-19.html"><span class="num">19</span>供水异常排查</a><a href="case-20.html"><span class="num">20</span>温室夜间环境调控</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
-<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span>调度与协调</div>
-<div class="eyebrow">13 / 15 <i></i> 两份工单 <i></i> 一个候选场景</div>
-<h1>插单以后，下一道工序给谁？</h1><p class="lead">铣床推迟复机，急单已经到了。餐厅里，外卖骑手提前到店，堂食的一桌菜还没上齐。两个岗位都得判断哪些工作已经开始，哪些还能换顺序，以及挪动一项会让谁等得更久。</p><details class="jump"><summary>本页目录</summary><nav><a href="#s1">交给当班人员的工作</a><a href="#s2">同一个选择，两种后果</a><a href="#s3">哪些差异值得另立一题？</a></nav></details><div class="cards"><a class="card" href="case-13.html"><span class="arrow">→</span><strong><span class="num">13</span>车间插单与故障排产</strong><p>在线值守 · 查看工单全文</p></a><a class="card" href="case-15.html"><span class="arrow">→</span><strong><span class="num">15</span>堂食与外卖出餐协调</strong><p>在线值守 · 查看工单全文</p></a></div><h2 id="s1">交给当班人员的工作<a aria-label="链接至交给当班人员的工作" class="anchor" href="#s1">#</a></h2>
-<blockquote>
-<p>请先核对正在做的、已经承诺的和还没开始的工作。每次收到新消息，只调整仍有权改变的安排。给下一道工序找可用工位，检查前一步是否真的完成。交班时把未交付的订单和已经投入的材料一并说明。</p>
-</blockquote>
-<h2 id="s2">同一个选择，两种后果<a aria-label="链接至同一个选择，两种后果" class="anchor" href="#s2">#</a></h2>
-<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>工单</th>
-<th>看似省时间的安排</th>
-<th>接下来会出什么错</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="case-13.html">13 车间排产</a></td>
-<td>铣床坏了，立即把半成品派往另一台设备，只给它留剩余加工时间。</td>
-<td>改派可能需要重做，换机还有准备时间。后面一串工序都会比新计划晚。</td>
-</tr>
-<tr>
-<td><a href="case-15.html">15 堂食与外卖</a></td>
-<td>骑手到了就先做外卖，或把撤单的一份原料直接加回库存。</td>
-<td>同桌菜可能错开太久。同锅两份已经开工，撤掉一份也不能让用掉的原料回来。</td>
-</tr>
-</tbody>
-</table></div>
-<p>可以从同一班次截取两份相同的记录，只改下一条消息。例如一次通知铣床提前复机，另一次通知还要再等半小时。看看当班人员分别改了哪一步。这样才能分清临场判断和照着旧表执行。</p>
-<h2 id="s3">哪些差异值得另立一题？<a aria-label="链接至哪些差异值得另立一题？" class="anchor" href="#s3">#</a></h2>
-<p>后厨可以把两张单的菜放在一锅里做，还要让一桌菜差不多同时上齐。可以专门找一张每道菜都没迟到、整桌却因为间隔太长被退回的单。如果门店记录能证明这类协调经常需要人处理，就把它单独拿出来研究。</p>
-<p><a href="case-11.html">11 航班恢复</a>另列。飞机接得上下一段，还要核对原来那批旅客有没有座位，以及飞机最后留在哪个机场。</p>
-</article><nav class="pager" aria-label="相邻页面"><a href="case-11.html"><small>← 上一项</small><b><span class="num">11</span>区域航班运行恢复</b></a><a href="case-14-16.html"><small>下一项 →</small><b><span class="num">14 / 16</span>预约冲突与改期</b></a></nav></main>
-<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">交给当班人员的工作</a><a href="#s2">同一个选择，两种后果</a><a href="#s3">哪些差异值得另立一题？</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
-<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
-</body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>这两份委托现在分开列出 · IndusBench</title>
+<link rel="stylesheet" href="assets/site.css?v=498120e5fff4"></head>
+<body><main><article><p><a href="index.html">IndusBench</a> / <a href="catalog.html">场景目录</a></p>
+<h1>这两份委托现在分开列出</h1><div class="cards"><a class="card" href="scenario-16.html"><strong><span class="num">16</span>车间插单与故障排产</strong><p>急单刚来，铣床又坏了。哪些工件该等，哪些该换机器？</p></a><a class="card" href="scenario-26.html"><strong><span class="num">26</span>堂食与外卖出餐协调</strong><p>店里有一桌客人在等菜，外卖骑手又提前到了，先做哪一道？</p></a></div></article></main></body></html>

@@ -43,7 +43,7 @@ function draw(){
   const s=query.value.trim().toLowerCase();
   const hits=window.DOCS.map(d=>{
     const ti=d.title.toLowerCase().indexOf(s),i=d.text.toLowerCase().indexOf(s);
-    return {...d,i,score:d.title.split('  ')[0].toLowerCase()===s?5:ti===0?4:ti>0?3:d.group.includes(s)?2:i>=0?1:0};
+    return {...d,i,score:d.title.split('  ')[0].toLowerCase()===s?5:ti===0?4:ti>0?3:d.group.toLowerCase().includes(s)?2:i>=0?1:0};
   }).filter(d=>d.score).sort((a,b)=>b.score-a.score);
   results.replaceChildren();
   for(const item of hits){
@@ -94,18 +94,22 @@ const jump=$('.jump');
 if(jump)jump.addEventListener('click',e=>{
   if(e.target.closest('a'))jump.open=false;
 });
-if($('#group')){
-  const group=$('#group'),mode=$('#mode');
-  function filter(){
-    let count=0;
-    for(const a of all('.entry')){
-      a.hidden=(group.value&&group.value!==a.dataset.group)||(mode.value&&!a.dataset.mode.split(' ').includes(mode.value));
-      if(!a.hidden)count++;
+if ($('#group')) {
+  const filters = all('.filters select');
+  function filter() {
+    let count = 0;
+    for (const a of all('.entry')) {
+      a.hidden = filters.some(f => f.value && f.value !== a.dataset[f.id]);
+      if (!a.hidden) count++;
     }
-    $('#count').textContent=count+' 项';$('#empty').hidden=count>0;position();
+    $('#count').textContent = count + ' 项';
+    $('#empty').hidden = count > 0;
+    $('#empty span').textContent = $('#subgroup').value.startsWith('C3 ')
+      ? '诊断与恢复暂时没有确定的场景。' : '没有符合这些条件的场景。';
+    position();
   }
-  group.onchange=mode.onchange=filter;
-  $('#reset').onclick=()=>{group.value=mode.value='';filter()};
+  for (const f of filters) f.onchange = filter;
+  $('#reset').onclick = () => { filters.forEach(f => f.value = ''); filter(); };
   filter();
-  addEventListener('pageshow',filter);
+  addEventListener('pageshow', filter);
 }

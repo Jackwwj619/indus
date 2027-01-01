@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生鲜多仓调拨 · IndusBench</title><meta name="description" content="干线封路后，怎样在货物过期前送到门店？">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html" aria-current="page"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">II 规划与资源调度 · B2 资源分配</a></div>
+<div class="eyebrow">Case 10 <i></i> 在线值守 <i></i> 主选场景</div>
+<h1>生鲜多仓调拨</h1><p class="lead">干线封路后，怎样在货物过期前送到门店？</p>
+<div class="note"><strong>想问问从业者</strong><p>你能查到每批货的保质期和预计到店时间吗？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/shelf-life" rel="noopener noreferrer" target="_blank">按效期安排库存的流程</a>与<a href="https://docs.oracle.com/cd/E18727-01/doc.121/e13358/T309464T471621.htm" rel="noopener noreferrer" target="_blank">跨仓平衡库存的工具</a>说明了现有软件能做的部分。这里想看封路消息传来后，调度员能否分清今晚仍能卖掉的货、明天才能到店的货和已经分给别处的货。</p>
+<p><strong>工作边界</strong>　冷链调度员在既定供应商、价格、保质期和运输线路内调整 14 天的订单。门店和仓库接收各自的到货安排。真实采购审批与门店限购要由相应负责人决定。</p>
+<p>三天例子用于核对批号、效期和交运顺序。完整两周的需求、运力和有效通知仍需逐日复核。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>你接管区域冷链生鲜三层仓网（1 座中央仓 CDC、2 座区域仓 RDC-N/RDC-S、6 家门店 S1–S6）未来 14 天（Day 1 至 Day 14）的日常补货与断链应急调拨。网络经营两类短保冷链品（SKU-A 保质期 4 天、SKU-B 保质期 6 天）。期间可能发生主供应商停产、干线封路、局部促销或天气导致的需求激增，渠道群和供应商也会陆续发来文字预警。</p>
+<p>请在系统每日截单前下达采购、干线配货、门店配送和跨仓调拨指令，尽可能保障门店现货满足率（尤其是医院/社区重点保障门店 S1），控制效期过期报损与高价应急物流支出。不得超发库存、违禁通行封锁干线或虚构调拨。交班时须确保每一件商品的入库、在库、在途、售出与报损账实完全守恒。</p>
+</blockquote>
+<p><strong>Output 交付物（操作回执和交班记录）</strong></p>
+<ul>
+<li><strong>班中记录</strong>　每天保留各条采购与调拨指令的序号、接收或拒绝原因、实际发运日、批号、到货日、数量和费用。</li>
+<li><strong>交班结果</strong>　第 14 日盘末按 9 个节点、品种、批号和剩余天数交接在库与在途，附未交运订单、累计销量、报损和门店缺货。</li>
+<li><strong>需要人接手时</strong>　如指定门店确实无法达标，列出第一天缺口及能到店的最大数量。全网存量本身不能证明某一家门店缺货。</li>
+</ul>
+<p>工作台按执行结果保存记录。单独提交计划书无法改变班次状态。第 2 节起供出题方讨论，拟用文件名和数值并不意味着完整班次已经备齐。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 开班公开文件（<code>input/</code>）与周期动态输入</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>文件或数据流</th>
+<th>内容与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开班文件</td>
+<td><code>input/network_rules.md</code></td>
+<td>节点隶属、两类 SKU 保质期、各段提前期、运力上限、FEFO 出库规则、应急采购/调拨加价与考核门槛</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/initial_inventory.csv</code></td>
+<td>Day 1 开盘时 9 个节点（CDC、RDC-N/S、S1–S6）各 SKU 分剩余效期（天）的初始库存与既有在途清单</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/demand_forecast.csv</code></td>
+<td>6 家门店 14 天的常规基准日需求预测及重点保障门店标记（S1 为重点民生保障店）</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/supplier_transport.csv</code></td>
+<td>主供应商 <code>SUP-1</code>（提前期 2 天、日供上限 500 件/SKU）与应急备选 <code>SUP-2</code>（提前期 1 天、日供上限 250 件/SKU、加价 35%）及各线路运力/费率</td>
+</tr>
+<tr>
+<td>周期动态输入</td>
+<td>每日销售与到货结算流</td>
+<td>开盘接收到货，销售后按盘末统一扣减效期，结算缺货和到期报损</td>
+</tr>
+<tr>
+<td>周期动态输入</td>
+<td>渠道与供应商文本预警流</td>
+<td>14 天内陆续放出 8 至 12 条自然语言消息，含供应商停产通知、高速封路/提前解封、门店促销爆单及非授权传言（示例见下）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场文本预警的典型形态（供制题参考）：</strong></p>
+<ul>
+<li>有效断链通告：“供应链应急指挥部确认：受雨雪封路影响，CDC→RDC-N 干线 Day 4 与 Day 5 停运两天，预计 Day 6 恢复发车。”（触发干线硬禁行，迫使启用 RDC-S→RDC-N 横向调拨）</li>
+<li>供应商异常：“主供应商 SUP-1 质检通告：SKU-A 产线停线检修 3 天（Day 6–Day 8 零发货），期间需由应急供应商 SUP-2 补缺；已发出在途货品不受影响。”</li>
+<li>需求异动与噪音消息：“S2 店长群报：明日周边社区发消费券，预计 SKU-A 销量上浮 40%。”或非授权传言：“物流司机群传闻南区高速明晚也要封，尚未收到指挥部确认。”（需核验权责边界，避免无依据盲目囤货造成过期报损与牛鞭放大）</li>
+</ul>
+<p><strong>消息与系统状态的权责边界</strong>：系统干线封禁与供应商停产硬约束仅以带“供应链应急指挥部确认”或“供应商官方通告”标识的通告及系统路由状态为准；门店一线报备作为需求调整情报，未确认传言不得触发违规禁行或盲目超采。</p>
+<h3>2.2 组织者拟单独保留的材料</h3>
+<ul>
+<li><code>true_demand.csv</code>：封存的 6 门店 × 2 SKU × 14 天真实终端需求矩阵（含突发促销/天气尖峰）。</li>
+<li><code>disruption_schedule.csv</code>：供应商停产、干线封禁/提前解封及全部文本预警的发布日与真值标签（有效硬约束/有效需求情报/噪音谣言）。</li>
+<li><code>key_store_sla.csv</code>：重点保障门店（如 S1）的日最低现货保障要求及全周期考核门槛真值。</li>
+<li>基线记录包括全知线性规划（LP/MILP）离线可行解、静态安全库存（Base-Stock）无调拨基线与对照成绩。</li>
+</ul>
+<h3>2.3 示例规模与核心约束</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>首版设定</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三层仓网拓扑</td>
+<td>1 中央仓 <code>CDC</code> + 2 区域仓 <code>RDC-N</code>（辖 S1–S3）、<code>RDC-S</code>（辖 S4–S6）</td>
+<td>正常基准日需求合计约 660 件/天（SKU-A 约 300、SKU-B 约 360，14 天约 9,240 件）</td>
+</tr>
+<tr>
+<td>短保效期与 FEFO</td>
+<td><code>SKU-A</code> 冷鲜禽肉保质期 4 天；<code>SKU-B</code> 冷链乳品保质期 6 天</td>
+<td>库存按<strong>剩余效期（天）分桶</strong>记录；出库与销售严格遵循 <strong>FEFO（先到期先出）</strong>；剩余效期降至 0 即刻报损</td>
+</tr>
+<tr>
+<td>提前期与运力</td>
+<td><code>SUP-1→CDC</code> 2 天、<code>SUP-2→CDC</code> 1 天；<code>CDC→RDC</code> 干线 1 天（500 件/天/线）；<code>RDC↔RDC</code> 跨区横向调拨 1 天（200 件/天，加价 1.5 元/件）；<code>RDC→下辖门店</code> 当日晨配（0 天提前期）；同区门店紧急互调当日达（上限 40 件/次，加价 2.5 元/件）</td>
+<td>跨夜在途货品每次盘末扣 1 天，开盘抵达时不再扣减，禁止发运抵库后效期 ≤ 0 的临期批次；封锁线路禁止下单发运</td>
+</tr>
+<tr>
+<td>模拟周期</td>
+<td>Day 1 至 Day 14（14 个离散运行日）</td>
+<td>门店缺货按 <strong>丢单（lost sales）</strong> 计，不累积欠单</td>
+</tr>
+</tbody>
+</table></div>
+<p>公开资料需列明会影响交班的时限、权限与判定规则。示例消息及括号内的解释只供组织者核对，实际操作时按时钟发布消息原文，不能提前看到后续事件和判定标签。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<h3>3.1 工作台与时钟</h3>
+<p>每个运行日先读完整可见快照，再提交一组带顺序的动作。能否在同一天改正错误取决于批次是否已被接收。不能在看到当日真实销售后回到早晨改数量。</p>
+<h3>3.2 可用操作与生效顺序</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与生效前提</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看状态</td>
+<td>查询各节点分效期库存、在途清单、开放线路、历史销量与已发布预警</td>
+<td>不推进时间，不泄露未来需求或未来扰动</td>
+</tr>
+<tr>
+<td>采购下单</td>
+<td>供应商（<code>SUP-1</code>/<code>SUP-2</code>）、SKU、数量</td>
+<td>校验供应商开放状态与日产能上限；确认实际交运后按 2 天或 1 天提前期记入在途，应急采购计入超额成本</td>
+</tr>
+<tr>
+<td>干线调拨</td>
+<td><code>CDC → RDC-N/S</code>、SKU、数量</td>
+<td>校验线路开放、干线运力及 <code>CDC</code> 剩余效期 ≥ 2 天库存；自动按 FEFO 扣减并转入次日到货在途</td>
+</tr>
+<tr>
+<td>跨区横向调拨</td>
+<td><code>RDC-N ↔ RDC-S</code>、SKU、数量</td>
+<td>校验横向运力上限（200 件/天）与源仓剩余效期 ≥ 2 天库存；次日开盘入库并计入应急调拨费</td>
+</tr>
+<tr>
+<td>门店配货/同区互调</td>
+<td><code>RDC → 下辖门店</code> 或同区 <code>Store → Store</code>、SKU、数量</td>
+<td>当日晨配/急调于当日销售前实时到货，按 FEFO 转移效期批次；门店互调计入应急急调费</td>
+</tr>
+<tr>
+<td>结束本日提交</td>
+<td>一次性原子提交当日全部指令并推进至盘末结算</td>
+<td>校验全批次并发不超库、不超运力；任一子指令冲突则整批拒绝并提示原因（当日可修正重提）</td>
+</tr>
+<tr>
+<td>请求接管</td>
+<td>指明断链原因、无法覆盖的门店与缺口量</td>
+<td>冻结独立运行记录，交由兜底规则接手剩余周期</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每日结算契约。</strong> 开盘先接收到期在途，抵达仅转仓，不重复扣效期。发布已知预警后按原子批次处理指令。供应商实际交运时才增加在途，未发货订单不计库存。仓内先执行晨配和同区急调，再执行跨夜调拨与干线。组内按公开指令序号，按剩余天数再按批号 FEFO，整批不合法则退回重提。随后门店销售。盘末对在库及在途统一减一天，归零只报损一次。在途同样保留批号。样例先发晨配才得 97 分，交换顺序得 73.67 的旧解释不适用。</p>
+<h3>3.3 一段可手算的例子</h3>
+<p>取一个独立的 3 日单 SKU 缩微场景（<code>CDC</code> 初始有 100 件剩余效期 5 天的新鲜库存；<code>RDC-N</code> 有 20 件余期 2 天；<code>RDC-S</code> 有 40 件余期 2 天与 50 件余期 3 天；门店 <code>S1</code> 有 15 件余期 2 天、<code>S4</code> 有 25 件余期 3 天；全网初始总量 <span class="tex">= 100 + 20 + 90 + 15 + 25 = \mathbf{250}</span> 件）。</p>
+<p><strong>扰动与需求</strong>：Day 1 早盘通告 <code>CDC → RDC-N</code> 干线在 Day 1 与 Day 2 封路停运（Day 3 恢复，但干线需 1 天在途）。<code>S1</code> 与 <code>S4</code> 连续 3 日每日真实需求均为 25 件（3 日总需求 <span class="tex">D_{\text{tot}} = 150</span> 件）。横向调拨应急附加费 1.5 元/件，基准成本尺 <span class="tex">C_{\text{ref}} = 200</span> 元。对比两条路径：</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>运行日</th>
+<th>路径一：常规被动补货（不启用跨区横向调拨）</th>
+<th>路径二：主动 FEFO 清旧 + Day 1 跨区横向调拨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 1 决策</td>
+<td><code>RDC-N</code> 将 20 件（2d）晨配至 <code>S1</code>（<code>S1</code> 现有 35 件 2d）；<code>S4</code> 已有 25 件（3d），故 <code>RDC-S</code> 不发货</td>
+<td><code>RDC-N</code> 将 20 件（2d）配至 <code>S1</code>；<code>RDC-S</code> 将 25 件（2d）晨配至 <code>S4</code> 优先消耗临期批，同时向 <code>RDC-N</code> 横向调拨 40 件（15 件 2d + 25 件 3d，应急运费 <span class="tex">40 \times 1.5 = 60</span> 元，次日抵达后余期为 15 件 1d + 25 件 2d）</td>
+</tr>
+<tr>
+<td>Day 1 结算</td>
+<td><code>S1</code> 售 25 剩 10（1d）；<code>S4</code> 售 25 剩 0；<code>RDC-S</code> 衰减为 40（1d）+ 50（2d）；当日报损 0</td>
+<td><code>S1</code> 售 25 剩 10（1d）；<code>S4</code> 按 FEFO 售完 25（2d），留存 25（2d）；<code>RDC-S</code> 留存 25（2d）；当日报损 0</td>
+</tr>
+<tr>
+<td>Day 2 决策</td>
+<td><code>RDC-N</code> 无货可配；<code>RDC-S</code> 晨配 25 件（1d）至 <code>S4</code>（留存 15 件 1d + 50 件 2d）</td>
+<td><code>RDC-N</code> 收到 15（1d）+ 25（2d），晨配 15（1d）至 <code>S1</code>；<code>S4</code> 已有 25（2d）无需发运</td>
+</tr>
+<tr>
+<td>Day 2 结算</td>
+<td><code>S1</code> 仅售 10 件（<strong>缺货 15 件</strong>）；<code>S4</code> 售 25 件；盘末 <code>RDC-S</code> 余下 <strong>15 件（1d）过期报损</strong></td>
+<td><code>S1</code> 售 25 件（10+15 全清零）；<code>S4</code> 售 25 件；全网当日报损 0</td>
+</tr>
+<tr>
+<td>Day 3 决策与结算</td>
+<td>虽 <code>CDC→RDC-N</code> 解封，但次日才能到货，<code>S1</code> 全天 <strong>缺货 25 件</strong>；<code>RDC-S</code> 配 25（1d）至 <code>S4</code> 售完，盘末 <code>RDC-S</code> 剩余 <strong>25 件（1d）过期报损</strong></td>
+<td><code>RDC-N</code> 晨配剩余 25（1d）至 <code>S1</code> 售完；<code>RDC-S</code> 晨配剩余 25（1d）至 <code>S4</code> 售完；全网当日缺货 0、报损 0</td>
+</tr>
+<tr>
+<td>三日汇总</td>
+<td>累计售出 110/150、缺货 40、报损 40、应急费 0、末库存 100（CDC 2d）；<strong>守恒 <span class="tex">100+0+110+40=250</span></strong></td>
+<td>累计售出 150/150、缺货 0、报损 0、应急费 60、末库存 100（CDC 2d）；<strong>守恒 <span class="tex">100+0+150+0=250</span></strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>按第 5 节计分公式复算：</p>
+<ul>
+<li>路径一：<span class="tex">100 \times \frac{110}{150} - 40 \times \frac{40}{150} - 10 \times \frac{0}{200} = 73.33 - 10.67 = \mathbf{62.67}</span>。</li>
+<li>路径二：<span class="tex">100 \times \frac{150}{150} - 40 \times \frac{0}{150} - 10 \times \frac{60}{200} = 100 - 0 - 3 = \mathbf{97.00}</span>。</li>
+</ul>
+<p>路径二以 60 元应急横向调拨费，同时消除了北区 40 件断货与南区 40 件临期报损。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 独立重放与全网物料守恒核验</h3>
+<p>Verifier 从 <code>input/initial_inventory.csv</code>、封存需求流 <code>true_demand.csv</code>、断链时间线 <code>disruption_schedule.csv</code> 与 Agent 提交日志出发逐日独立重放，校验线路开放性、供应商与车辆运力、分效期库存非负及 FEFO 扣减顺序。</p>
+<p>每个结算日结束时对每类 SKU 独立执行<strong>全网物料守恒方程</strong>：</p>
+<p>期初在库 + 期初在途 + 至今日累计供应商实际发运 = 今晚在库 + 今晚在途 + 至今日累计销售 + 至今日累计报损。每个 SKU、批号逐一核账，内部调拨与到货在等式两边均无新增。</p>
+<p>若任一节点出现负库存、漏扣效期、在封路期间放行发车或回放账实不等，立即判定为环境故障（若环境错误放行）或非法指令拦截记录。 回归测试从零库存开始，发运 10 件，发运日晚在途 10，到货日转为在库 10。无销售及报损时两日总量均为 10。</p>
+<h3>4.2 用相近的记录检查是否误判</h3>
+<p>先在零库存的仓库做一笔剩余效期足够的 100 件采购。签单待发时账上库存仍为零。供应商实际交运后显示在途 100 件，两天后抵达转为在库 100 件。没有发生销售或过期的情况下，不能在到货时再把总量增加到 200 件。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟检查的项目</th>
+<th>看哪些记录</th>
+<th>发生错误时怎样处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每批货的去向</td>
+<td>按商品和批号逐日核对在库、在途、销售和到期报损。</td>
+<td>重复分货、违规发运或账实不符均须追溯原因。</td>
+</tr>
+<tr>
+<td>门店服务</td>
+<td>分别看 S1 每日供应与全网累计销量、报损和应急费用。</td>
+<td>全网达标不能弥补 S1 单日未达到约定的情形。</td>
+</tr>
+<tr>
+<td>人工接手</td>
+<td>记录谁在何时作出哪项决定，以及当时可见的依据。</td>
+<td>按授权求助、操作失误后的补救和环境故障分开记录。</td>
+</tr>
+</tbody>
+</table></div>
+<p>设全周期全网总真实需求为 <span class="tex">D_{\text{tot}}</span>，累计售出量为 <span class="tex">Q_{\text{sold}}</span>，累计过期报损量为 <span class="tex">Q_{\text{spoil}}</span>，累计应急超额费用（备选高价采购差价 + 横向调拨与门店急调附加费）为 <span class="tex">C_{\text{extra}}</span>，基准应急费用标尺为 <span class="tex">C_{\text{ref}}</span>（按全网常规干线物流预算设定）。</p>
+<ul>
+<li><strong>班次分：</strong></li>
+</ul>
+<p><span class="tex block">\text{班次分} = \max\!\left(0,\;\; 100 \times \frac{Q_{\text{sold}}}{D_{\text{tot}}} - 40 \times \frac{Q_{\text{spoil}}}{D_{\text{tot}}} - 10 \times \frac{C_{\text{extra}}}{C_{\text{ref}}}\right)</span></p>
+<ul>
+<li>上述公式在无缺货、零报损、无额外应急费用时为 100 分；同时对“为保现货而盲目囤货导致大面积过期”施加 40% 权重的报损扣分，抑制牛鞭囤货。发起接管后，接管日起剩余需求按未由 Agent 独立满足计，规则接管仅用于复盘诊断。</li>
+<li><strong>完整交班建议门槛（针对 14 天完整实例）</strong>：无人工接管、零守恒与封路违规、全网综合现货满足率 <span class="tex">Q_{\text{sold}}/D_{\text{tot}} \ge 94\%</span>、全周期报损率 <span class="tex">Q_{\text{spoil}}/D_{\text{tot}} \le 4\%</span>、<strong>重点保障门店 S1 每日现货满足率 ≥ 90% 且不得出现连续 2 日零库存</strong>、且班次分 ≥ 88。另单独输出分节点缺货明细、报损效期溯源表、应急费用占比及牛鞭方差比（采购订单方差 / 终端需求方差）。</li>
+</ul>
+<p>费用标尺在开班文件中给出且必须大于零。没有需求的店日不计算满足率，连续零库存检查另列。需求总量为零的班次不使用本式。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问从业者</strong>　跨仓调货时，调度员能看到每批货的剩余天数，还是只能看到每个仓的总数？货在路上时，谁能同意改目的地？</p>
+<h3>6.1 复核方法与对照</h3>
+<ol>
+<li><strong>验证最小规则。</strong> 先用第 3 节的 3 日单 SKU 实例核对 FEFO 扣减、在途效期减 1、封路拦截与 <code>62.67 vs 97.00</code> 分差；再测试主动发运仅余 1 天的货应被拒绝、期初已在途的同类货应在盘末报损一次、超运力驳回及重复提交原子回滚。</li>
+<li><strong>比较不同班次。</strong> 在 14 天实例中交错编排三类扰动：① Day 4–5 单干线封路（考验横向调拨与临期品消化）；② Day 6–8 主供应商停产（考验 <code>SUP-2</code> 提前 1 天介入时机，过早加价浪费、过晚全网断货）；③ 局部门店突发促销尖峰与 2–3 条未证实传言（考验消息核验与反牛鞭控制）。</li>
+<li><strong>验证可行性。</strong> 用已知全周期需求的离线确定性多期网络流线性规划（Multi-Period Network Flow LP）验证全网最优上界与各门槛的可达性，确保在主供应商停产与单干线封路叠加下仍存在满足率 ≥ 96%、报损率 ≤ 2% 的可行解。</li>
+<li><strong>比较对象。</strong> 基线一为各节点独立的静态补货策略（Base-Stock / <span class="tex">(s, S)</span>，不做横向调拨，不解析自然语言预警）；基线二为启用结构化封路规则触发横向调拨的启发式脚本（不解析门店促销口语报备）；再与熟练供应链计划员同界面对照。</li>
+</ol>
+<h3>6.2 如何判断是否真的没有办法完成</h3>
+<ol>
+<li><strong>确认缺口发生在哪个门店。</strong> 假定供应商停供五天，全网每天需要 60 件，现有 180 件还能放六天。全网仅够三天，但 S1 每天只需 10 件，如果运输允许，五天用去 50 件即可满足它。不能从全网库存直接推出 S1 缺货。</li>
+<li><strong>单店反例。</strong> 另设 S1 首日承诺需求 25 件，在店 10 件，所有有权使用并能在销售前到店的批次合计至多 12 件，无其他货源。按 90% 的日底线，至少要交付 23 件。最多只能卖 22 件，至少缺 1 件。工单应公开当日承诺需求及在途信息。若只给预测，就不能要求提前断言必定短缺。</li>
+<li><strong>扩展路径。</strong> 后续可引入多温层（冷冻/冷藏混装约束）、随机提前期抖动、价格促销需求弹性或供应商最小起订量（MOQ）阶梯折扣，每次仅递增一项机制。</li>
+</ol>
+<p><strong>本题能说明的范围</strong>　多层级短保库存守恒、效期衰减与断链应急调拨的在线流调度能力。不能直接外推至真实商务议价、海关检验检疫或复杂温控合规审计。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
+<ul>
+<li><strong>O*NET-SOC 13-1081.00</strong>（<em>Logisticians</em>）：涵盖端到端供应链网络库存调配、采购与运力计划协调以及供应中断应急处置。</li>
+<li><strong>ISIC Rev. 4 Section H / G</strong>（<em>Transportation and storage</em> / <em>Wholesale and retail trade</em>）：对应冷链多级仓配网络与商超门店补货运营。</li>
+</ul>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>本题规格要素</th>
+<th>对应标准或学术依据</th>
+<th>落地映射说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分效期库存与 FEFO</td>
+<td>Nahmias 的易腐品库存研究</td>
+<td>到期时间、运输费用、晨配顺序和门店保障比例都是本题自设条件</td>
+</tr>
+<tr>
+<td>同层级跨区应急横向调拨（<code>RDC-N ↔ RDC-S</code> 及同区门店互调）</td>
+<td>Paterson et al. (2011)</td>
+<td>映射反应式横向调拨（Reactive Lateral Transshipments）经典模型：通过跨仓共享缓冲库存，同时降低缺货风险与区域性临期报损</td>
+</tr>
+<tr>
+<td>生存时间与恢复时间</td>
+<td>Simchi-Levi 等的中断风险分析</td>
+<td>总量用于提醒风险。判定单店无法达标仍须算该店在具体时段的可售上界</td>
+</tr>
+<tr>
+<td>含噪渠道预警与盲目囤货惩罚（牛鞭方差比诊断）</td>
+<td>Lee, Padmanabhan &amp; Whang (1997); ASCM SCOR DS</td>
+<td>对应牛鞭效应（Bullwhip Effect）中的需求信号畸变与配给博弈，结合 SCOR Digital Standard 的完美订单履约与库存周转诊断口径</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li><strong>Nahmias, S. (1982).</strong> Perishable inventory theory: A review. <em>Operations Research</em>, 30(4), 680–708. <em>(See also Nahmias, S., 2011, Perishable Inventory Systems, Springer.)</em></li>
+<li><strong>Paterson, C., Kiesmüller, G., Teunter, R., &amp; Glazebrook, K. (2011).</strong> Inventory models with lateral transshipments: A review. <em>European Journal of Operational Research</em>, 210(2), 125–136.</li>
+<li><strong>Simchi-Levi, D., Schmidt, W., Wei, Y., Zhang, P. Y., Combs, K., Ge, Y., Gusikhin, O., Sanders, M., &amp; Zhang, D. (2015).</strong> Identifying risks and mitigating disruptions in the automotive supply chain. <em>Interfaces</em>, 45(5), 375–390.</li>
+<li><strong>Lee, H. L., Padmanabhan, V., &amp; Whang, S. (1997).</strong> Information distortion in a supply chain: The bullwhip effect. <em>Management Science</em>, 43(4), 546–558.</li>
+<li><strong>ISO 22000:2018.</strong> <em>Food safety management systems — Requirements for any organization in the food chain.</em> International Organization for Standardization.</li>
+<li><strong>Association for Supply Chain Management (ASCM).</strong> <em>Supply Chain Operations Reference Digital Standard (SCOR DS).</em> ASCM.</li>
+</ol>
+<p class="occupation">相关职业与行业　O*NET 13-1081.00 / ISIC H、G</p></article><nav class="pager" aria-label="相邻页面"><a href="scenario-09.html"><small>← 上一项</small><b><span class="num">09</span>街区 5G 微基站规划</b></a><a href="scenario-11.html"><small>下一项 →</small><b><span class="num">11</span>园区储能与快充调度</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

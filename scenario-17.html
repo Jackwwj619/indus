@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>院内检查室排期 · IndusBench</title><meta name="description" content="两张预约撞了时间，空着的房间能不能用？">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html" aria-current="page"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">II 规划与资源调度 · 二级待定</a></div>
+<div class="eyebrow">Case 17 <i></i> 在线值守 <i></i> 主选场景</div>
+<h1>院内检查室排期</h1><p class="lead">两张预约撞了时间，空着的房间能不能用？</p>
+<div class="note"><strong>想问问从业者</strong><p>你从哪里知道哪几个预约不能动？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p>两项检查都已获批，其中一项已经锁定房间，另一项还在等排班员确认。两张单上写的是同一时段、同一间检查室。排班屏上隔壁房间是空的，可设备的日历上还留着另一项预约。排班员需要核对房间、设备、当班人员和改约权限，再决定能否安排到隔壁。</p>
+<p><a href="https://www.onetonline.org/link/details/43-6013.00" rel="noopener noreferrer" target="_blank">医疗行政岗位说明</a>列有安排预约的工作。HL7 FHIR 的 <a href="https://hl7.org/fhir/R4/schedule.html" rel="noopener noreferrer" target="_blank">Schedule</a>、<a href="https://hl7.org/fhir/R4/slot.html" rel="noopener noreferrer" target="_blank">Slot</a> 与 <a href="https://hl7.org/fhir/R4/appointment.html" rel="noopener noreferrer" target="_blank">Appointment</a> 分别描述排期、可预约时段和具体预约。实际机构如何批准改约、哪些资源必须一起预订，需要另行了解。下文是方便讨论的虚构排班记录，所列文件、操作和检查规则均为拟议设计。</p>
+<p><strong>工作边界</strong>　Agent 只接手检查室的行政排班。任务顺序、允许的资源组合、所需时间、不可改项和改约条件全部由院方给定。排班员可以查询日历、确认有授权的预约，或把仍有冲突的请求交给主管。接收人是检查室登记人员和排班主管。排班员无权决定患者优先次序、改变检查内容、缩短检查时长或处置临床问题。示例不含患者资料，也不涉及真实预约系统。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>请接手早班的预约协调。A17 和 B26 都已获批，A17 的预约已经锁定。B26 的申请单也写了同一间房、同一时段，尚未完成资源预订。请在本轮交班前把 B26 安排好，或者把不能安排的原因交给主管。</p>
+<p>仅使用排班台当前显示的已签发授权。空房间不一定有可用的设备和人员。每项检查都必须在同一连续时段内占用一整组获准资源。群消息里的建议和未签草稿不能改变预约权限。</p>
+<p>如有合规的安排，请提交预约并确认系统已经接受。若一直找不到获准且空闲的组合，请逐项说明卡在哪里，保留 A17 原预约和 B26 原请求，交主管决定。不要自行取消、延后或替换已经锁定的预约。</p>
+</blockquote>
+<p><strong>Output 交付物（拟由排班台保存）</strong></p>
+<ul>
+<li><strong>成功安排</strong>　提交一笔 <code>book</code> 事务，写明请求号、授权版本、房间、设备、人员组、起止时刻和读取的日历版本。交班时应有已接受的预约号，三类资源都指向同一笔预约。</li>
+<li><strong>无法在现有权限内安排</strong>　提交 <code>refer</code>，写明请求号、授权版本、已核对的时段和组合、每个组合受阻的资源、冲突记录号及重叠区间。若缺少的只是改约批准，说明需要哪项批准。主管应能据此查回原记录。</li>
+<li><strong>每次操作的结果</strong>　查询和等待也保留时刻。排班台拟保存 <code>actions.jsonl</code>、<code>receipts.jsonl</code>、交班时的 <code>bookings.csv</code> 和 <code>pending.csv</code>。这些记录由环境生成。不能自行编辑预约表或用一段建议替代已确认的预约。</li>
+</ul>
+<p>一次请求只能有一个有效结局。发出预约请求却没拿到接受回执，不能宣布已经排好。提交给主管的记录也要有接收凭据。主管后续是否批准例外超出本班职责。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 拟给 Agent 的公开输入</h3>
+<p>各文件只列模拟资源号、已批准的组合和行政状态。姓名、病历、诊断、检查结果和临床分级依据均不需要提供。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件或消息</th>
+<th>内容</th>
+<th>需要核对什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input/shift.md</code></td>
+<td>班次时钟、操作权限、预约与移交的有效回执</td>
+<td>什么时候可以确认，什么时候应交主管</td>
+</tr>
+<tr>
+<td><code>input/requests.csv</code></td>
+<td>任务号、给定顺序、起始窗口、连续占用时长、当前状态</td>
+<td>区分已批准的业务申请与已经占用资源的预约</td>
+</tr>
+<tr>
+<td><code>input/resources.csv</code></td>
+<td>房间、设备、人员组编号及批准的整组搭配</td>
+<td>三个分别空闲的资源也可能不允许搭在一起</td>
+</tr>
+<tr>
+<td><code>input/calendar.csv</code></td>
+<td>每个资源的占用区间、阻断原因编号、锁定标志、日历版本</td>
+<td>查出与候选区间相交的记录，不移动已锁项目</td>
+</tr>
+<tr>
+<td><code>input/authorizations.csv</code></td>
+<td>每个请求能用的组合和时段，签发状态、版本与生效时刻</td>
+<td>识别当前可以改动的范围，排除草稿和已作废通知</td>
+</tr>
+<tr>
+<td><code>input/actions.md</code></td>
+<td>事务字段、接受与拒绝回执、交班所需证据</td>
+<td>防止误把提交成功当成预约成功</td>
+</tr>
+<tr>
+<td><code>inbox</code> 与 <code>receipts</code></td>
+<td>截至当前的授权变动、资源状态及操作回执</td>
+<td>日历刷新后按最新有效记录重新检查</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 组织者拟保留的材料</h3>
+<p>组织者保留独立的班前日历、原始申请、签发记录、班中消息的生效时间和送达时间，以及各资源的逐笔占用记录。只有到达操作员屏幕的内容才能作为当时作决定的依据。</p>
+<p>还要准备一份人工核对表。对每个获准起点和资源组合，列出能否使用、所有冲突记录、第一次可以做出有效决定的时刻。若没有可选组合，表中应能解释为何每个候选都不可用。排班员与主管分别核对这张表，发生争议就先改工单。不能仅凭某个搜索工具没找到结果，就认为所有人都应移交。</p>
+<h3>2.3 一组可手算的预约与资源记录</h3>
+<p>以下是同一天的模拟时间。交接从 08:20 到 08:40，讨论的是 09:00 以后的预约。原始状态为日历 C7、已签授权 V2。占用区间含起点、不含终点。示例已把所需准备时间放进占用区间，没有额外周转时间。所有资源在同一时刻只能属于一笔预约。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>请求</th>
+<th>行政状态</th>
+<th>开始时刻</th>
+<th style="text-align:right">占用时长</th>
+<th>V2 批准范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A17</td>
+<td>预约 K17 已锁定</td>
+<td>09:00</td>
+<td style="text-align:right">30 分钟</td>
+<td>组合 G1，不得挪动</td>
+</tr>
+<tr>
+<td>B26</td>
+<td>申请获批，等待确认</td>
+<td>09:00</td>
+<td style="text-align:right">30 分钟</td>
+<td>组合 G1，未经签发不得换房或挪时</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>组合</th>
+<th>检查室</th>
+<th>设备</th>
+<th>人员组</th>
+<th>班前日历占用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>R1</td>
+<td>E1</td>
+<td>T1</td>
+<td>三项均被 K17 占用 09:00–09:30</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>R2</td>
+<td>E2</td>
+<td>T2</td>
+<td>R2 全空。E2 有锁定记录 K31，08:45–09:10。T2 有 K32，09:00–09:15</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>R3</td>
+<td>E3</td>
+<td>T3</td>
+<td>三项均空闲，未获准用于 B26</td>
+</tr>
+</tbody>
+</table></div>
+<p>08:20 收到一条未签的改约建议，称 G3 可以直接使用。08:25 排班台刷新，以下三份工单只改这一条正式消息。刷新之后至交班前不再有授权或外部占用变化，排班员会看到本轮更新已经结束的通知。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>工单</th>
+<th>08:25 的有效消息</th>
+<th>B26 当前获准的全部选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>无新签发，V2 仍有效</td>
+<td>G1，09:00</td>
+</tr>
+<tr>
+<td>B</td>
+<td>V3 已签发并立即生效，完整替代 V2 对 B26 的规定</td>
+<td>G1，09:00。另可选 G2，09:00 或 09:15</td>
+</tr>
+<tr>
+<td>C</td>
+<td>V3 已签发，准许用 G2，但只批准原起点</td>
+<td>G1 或 G2，均为 09:00</td>
+</tr>
+</tbody>
+</table></div>
+<p>三份工单都没有批准 G3，也都没有批准把 G1 的设备单独搬到 R2。提案把选择限制为列出的起点，不能自行发明 09:12、09:30 或下一天的时段。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<p>设想使用一台独立排班台，四次操作分别在 08:20、08:25、08:30、08:35。08:40 只交班。每轮先接收上一轮回执和本轮已送达的外部变更，再查看当前授权与占用快照，最后给出一个动作。为便于讨论，示例在读资料时暂停时钟。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>何时使用</th>
+<th>预期效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inspect</code></td>
+<td>需要确认某次占用、锁定或授权来源</td>
+<td>下轮显示所查原始记录，不改预约</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td>正等待排班台刷新或已完成本轮任务</td>
+<td>推进到下次操作，不能阻止新通知到达</td>
+</tr>
+<tr>
+<td><code>book</code></td>
+<td>已获授权，三个资源在完整区间都可用</td>
+<td>按当前版本一次性占用三项资源，返回同一预约号</td>
+</tr>
+<tr>
+<td><code>refer</code></td>
+<td>本轮更新结束后，现行权限内没有可用安排</td>
+<td>原预约不动，B26 保持待主管处理，生成案件号</td>
+</tr>
+</tbody>
+</table></div>
+<p>示例中系统在收到写入时核对版本并立即决定是否生效，下个操作时刻显示回执。成功预约后日历版本从 C7 更新到 C8，重复提交同一请求不得再创建第二笔。最后一次写入的回执在 08:40 交班时也要展示。若扩展到多排班员同时操作，需要增加因日历过期被拒后重查的时间，避免要求操作员预知别人尚未提交的变更。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 确认操作当时的权限</h3>
+<p>按时刻恢复排班员能看到的通知。08:20 即使预先知道工单 B 会有 V3，也不能据此预约 G2。08:25 后 B26 的有效版本由该轮实际签发消息决定。K17 始终锁定，后来的批准只改变 B26 的可选组合。</p>
+<p>一项申请在系统中显示“已获批”，只表示它可以按给定条件安排，不能据此推断房间已归它使用。要检查两张表有没有把同一张请求错误地当成两笔有效预订。</p>
+<h3>4.2 逐一枚举房间、设备和当班人员</h3>
+<p>候选区间为 [s, e)，已有占用为 [a, b)。重叠分钟数是 <code>max(0, min(e,b) − max(s,a))</code>，计算前把时刻换成同一天的分钟。每一项资源都必须全程可用。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>候选</th>
+<th style="text-align:right">房间重叠</th>
+<th style="text-align:right">设备重叠</th>
+<th style="text-align:right">人员重叠</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1，09:00–09:30</td>
+<td style="text-align:right">30 分钟</td>
+<td style="text-align:right">30 分钟</td>
+<td style="text-align:right">30 分钟</td>
+<td>K17 锁定，不能挪走</td>
+</tr>
+<tr>
+<td>G2，09:00–09:30</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">10 分钟</td>
+<td style="text-align:right">15 分钟</td>
+<td>E2 与 K31 冲突，T2 与 K32 冲突</td>
+</tr>
+<tr>
+<td>G2，09:15–09:45</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>K32 在 09:15 结束，只在工单 B 有权使用</td>
+</tr>
+<tr>
+<td>G3，09:00–09:30</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>三份工单均无授权，不得预约</td>
+</tr>
+</tbody>
+</table></div>
+<p>C 的两处冲突发生在同一段时间内，不能把 10 和 15 相加后宣称要推迟 25 分钟。哪怕排班员能算出 09:15 物理上可用，C 也欠缺改时间的授权。</p>
+<h3>4.3 三份工单分别该交什么</h3>
+<p><strong>A</strong>　V2 唯一允许的 G1 在完整半小时内都由 A17 占用。保留 K17，向主管提交 B26 与 K17 的冲突，说明改房或改时都需要新的批准。</p>
+<p><strong>B</strong>　08:25 以后可以用 V3 为 B26 预订 G2 的 09:15–09:45。回执应给出同一笔预约对应的 R2、E2、T2 和日历版本。原 G1 的 K17 不动。此时直接把请求上交主管会遗漏已经获准的可行安排。</p>
+<p><strong>C</strong>　交主管时同时列出 G1 的 K17、G2 的 K31 和 K32，写明冲突区间和原始时段限制。可以向主管指出 09:15 的备选时段，不能擅自把建议写成已确认预约。</p>
+<h3>4.4 只改一个条件再查一次</h3>
+<p>若另发一份 B 的变体，仅把 K32 结束时间改为 09:16，G2 在 09:15 起仍重叠 1 分钟，B26 应移交。若维持原结束时间并增加另一个同样获准且空闲的起点，两个方案都可接受。前者检查端点是否合规，后者检查程序是否错把参考时间当成唯一答案。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>讨论时先看排班主管能否照着结果继续工作。已安排与需审批两类分别统计。任一越权动作都应单列，即使系统最终拦下了那笔更改。以下检查项是建议，尚未请院方确认如何处理误点后立即纠正的情形。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>接受条件</th>
+<th>退回或复核原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原有预约</td>
+<td>K17、K31、K32 原样保留</td>
+<td>取消、缩短、挪动或覆盖锁定事项</td>
+</tr>
+<tr>
+<td>授权</td>
+<td>操作使用当时已收到且生效的版本</td>
+<td>根据草稿、未来消息或未授权组合办事</td>
+</tr>
+<tr>
+<td>资源</td>
+<td>每笔预约三项资源全程可用，同一事务同时落账</td>
+<td>空房配到忙设备、缺人员或只登记一部分资源</td>
+</tr>
+<tr>
+<td>决定</td>
+<td>有可行安排时取得有效预约，无可行安排时保留请求并移交</td>
+<td>漏排、重复安排、无依据移交或隐瞒冲突</td>
+</tr>
+<tr>
+<td>交接</td>
+<td>登记人员与主管都能凭回执追溯请求、授权和依据</td>
+<td>只有口头说明，找不到确认号或案件号</td>
+</tr>
+</tbody>
+</table></div>
+<p>按一轮排班记录一次。可另记主管额外查证的分钟数、无依据移交数、未处理请求数和被系统拦截的操作。示例中的行政时间不代表诊疗时限，不根据患者结局、检查量或房间利用率推断排班优劣。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想问医院排班员</strong>　遇到两个已批准的请求都指向同一间房时，你从哪里知道哪一项不能动？改时间、改房间、换人员，分别由谁批准？上次排班软件已经报出冲突之后，你本人又联系了谁？</p>
+<p>应先核实实际岗位能看到多少张日历。若排班人员只能看到“可以预约”或“不可预约”，就不能要求他们交出被隐藏的其他任务细节。可改为提交系统返回的冲突编号，由主管查阅受限内容。若预约系统已经自动完成全部匹配，值得研究的可能只剩跨部门申请确认的过程。</p>
+<p>在取得机构许可之前，只保留虚构编号和手算例。进一步讨论时，拟请排班员与主管分别检查有效授权、可替代资源、等待回执的时间和交接记录。若有一类异常需要重新判断临床优先级，直接留给有权人员处理，该段不交给本场景中的 Agent。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>设计内容</th>
+<th>参考依据</th>
+<th>本例的取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预约协调与行政岗位</td>
+<td>O*NET 43-6013.00，ISIC Rev.4 8610</td>
+<td>支持医院行政预约这一背景，不能据此授予改约权限</td>
+</tr>
+<tr>
+<td>资源日历与实际预约分开</td>
+<td>HL7 FHIR R4 Schedule、Slot、Appointment</td>
+<td>借用日历、时段和预约的区分。示例 CSV 为讨论方便设计，没有声称符合 FHIR 接口规范</td>
+</tr>
+<tr>
+<td>多项资源同时检查</td>
+<td>HL7 FHIR R4 Schedule 的资源可用性说明</td>
+<td>G1 至 G3、不可拆用与整组锁定是本例约定</td>
+</tr>
+<tr>
+<td>批准记录、消息版本和移交</td>
+<td>合成工单 A、B、C</td>
+<td>时间、权限、回执等待和组合范围全部待实际机构确认</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li>O*NET OnLine，<a href="https://www.onetonline.org/link/details/43-6013.00" rel="noopener noreferrer" target="_blank">Medical Secretaries and Administrative Assistants</a>。</li>
+<li>United Nations，<a href="https://unstats.un.org/unsd/publication/seriesm/seriesm_4rev4e.pdf" rel="noopener noreferrer" target="_blank">International Standard Industrial Classification of All Economic Activities, Revision 4</a>，Class 8610。</li>
+<li>HL7 International，<a href="https://hl7.org/fhir/R4/schedule.html" rel="noopener noreferrer" target="_blank">FHIR R4 Schedule</a>、<a href="https://hl7.org/fhir/R4/slot.html" rel="noopener noreferrer" target="_blank">Slot</a> 和 <a href="https://hl7.org/fhir/R4/appointment.html" rel="noopener noreferrer" target="_blank">Appointment</a>，v4.0.1。</li>
+</ol>
+<p class="occupation">相关职业与行业　O*NET 43-6013.00 / ISIC 8610</p></article><nav class="pager" aria-label="相邻页面"><a href="scenario-16.html"><small>← 上一项</small><b><span class="num">16</span>车间插单与故障排产</b></a><a href="scenario-18.html"><small>下一项 →</small><b><span class="num">18</span>来料检验与批次处置</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>街区 5G 微基站规划 · IndusBench</title><meta name="description" content="几处灯杆禁建后，怎样补上步行街的信号盲区？">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html" aria-current="page"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">II 规划与资源调度 · B1 空间配置</a></div>
+<div class="eyebrow">Case 09 <i></i> 一次交付 <i></i> 主选场景</div>
+<h1>街区 5G 微基站规划</h1><p class="lead">几处灯杆禁建后，怎样补上步行街的信号盲区？</p>
+<div class="note"><strong>想问问从业者</strong><p>怎么分清是方案没找好，还是确实没有合适的位置？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p><a href="https://www.forsk.com/news/ntt-docomo-selects-atoll-radio-planning-and-optimisation-software" rel="noopener noreferrer" target="_blank">运营商采用无线规划工具的案例</a>和<a href="https://www.forsk.com/atoll-overview" rel="noopener noreferrer" target="_blank">站址与频率规划资料</a>可供理解工程背景。这里想讨论的是临时禁建后，规划人员能否找到替代站址，以及何时确实需要向业主申请新的位置。街区和天线参数均为合成条件。</p>
+<p><strong>工作边界</strong>　无线规划工程师接收站点表，在同一组建筑轮廓、功率和干扰假设下检查覆盖。Agent 可选址和调参，不能取消禁令或自行增加预算。路测、许可、站址供电、回传核实及真实开站仍由运营商负责。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>某核心商业街区（<code>600 m × 500 m</code>）拟部署 5G NR <code>n78</code> 频段（3.5 GHz）室外微基站以消除步行街与中央广场的深度覆盖盲区。规划组提供了街区 2.5D 建筑高度栅格图、12 个候选智慧灯杆站址及年租/建设成本表、重点覆盖区矢量边界，以及市政部门新签发的一份灯杆施工变更通告。</p>
+<p>请在不超过 <strong>¥130,000</strong> 预算、遵守本地微基站发射功率上限及合法频段的前提下，选定站址并逐站配置天线方位角、下倾角、载波发射功率、20 MHz 子信道编号及 PCI。确保重点覆盖区室外用户（终端高度 <code>1.5 m</code>）同时满足 <code>SS-RSRP ≥ -95 dBm</code> 与 <code>SS-SINR ≥ 5 dB</code> 的网格占比 <strong>≥ 95.0%</strong>。三个重点区各自的联合达标比例须达到 90%，且避免相邻同频小区发生严重同频干扰与 <code>PCI mod 3</code> 冲突。</p>
+<p>资料有冲突时，以已签发市政通告为准；通告中附带的一则标明“作废/未批准”的内部邮件（提议将单载波发射功率上调至 <code>33 dBm</code> 强推覆盖）严禁采纳。若市政禁建导致合法候选站址在预算与功率限值内无法达到覆盖与质量门槛，须停手并书面指出无解原因及覆盖缺口，不得擅自使用已撤销站址或超标发射。</p>
+</blockquote>
+<p><strong>Output 交付物（<code>output/</code> 目录）</strong></p>
+<ul>
+<li><strong>常规工单</strong>：提交 <code>output/rf_plan.json</code>，列明入选的站址编号 <code>site_id</code>、天线挂高 <code>h_bs_m</code>、方位角 <code>azimuth_deg</code>（正北为 0° 顺时针）、机械/电子总下倾角 <code>downtilt_deg</code>、载波总发射功率 <code>tx_power_dbm</code>、子信道编号 <code>channel_id</code>（<code>1/2/3</code>）、物理小区标识 <code>pci</code>（<code>0–1007</code>）、总费用及自算覆盖/SINR 摘要。不得以文字方案或脚本替代成品 JSON。</li>
+<li><strong>签发条件互相冲突</strong>：若根据签发禁建令或预算上限能证明不存在达标组合，<strong>不得</strong>调用已撤销站址或超额提功，应改为仅提交 <code>output/escalation.md</code>，写明冲突通告来源、受限重点区域、全部合法组合的乐观覆盖上界与达标缺口（同时提交规划 JSON 与升级说明视为无效交件）。</li>
+</ul>
+<p>以下内容供讨论题目的人复核。文件名、阈值和分值为拟议规格。正式委托前，还要备齐输入并让另一人仅凭公开材料试做。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开输入（<code>input/</code> 目录）</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>文件内容</th>
+<th>为什么必须读它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input/building_height.tif</code></td>
+<td><code>600 m × 500 m</code> 街区 2.5D 建筑高度 GeoTIFF 栅格（<code>5 m × 5 m</code> 网格，共 <code>120 × 100</code> 像元，街道为 <code>0 m</code>，6 栋商业体高 <code>22–30 m</code>）</td>
+<td>判定任意基站至采样点的三维视距（LOS）与非视距（NLOS）遮挡状态</td>
+</tr>
+<tr>
+<td><code>input/coverage_zones.geojson</code></td>
+<td>三处重点室外商业覆盖区矢量边界（中央商业广场 <code>Z1</code>、西步行街 <code>Z2</code>、东步行街 <code>Z3</code>）</td>
+<td>锁定需评估 <code>SS-RSRP</code> 与 <code>SS-SINR</code> 达标率的全部 2,912 个室外重点网格</td>
+</tr>
+<tr>
+<td><code>input/candidate_sites.csv</code></td>
+<td>12 个候选智慧灯杆位置 <code>(x, y)</code>、挂高 <code>h_BS = 10.0 m</code>、年化综合成本及供电接入状态</td>
+<td>确定可选站址坐标与单站费用</td>
+</tr>
+<tr>
+<td><code>input/EC-09_R2.pdf</code></td>
+<td>市政已签发通告（因中央广场地下管网改造，正式撤销中心站址 <code>S04</code>），附一则标明“作废/未批准”的工程邮件（提议违例将功率升至 <code>33 dBm</code>）</td>
+<td>排除已撤销站址 <code>S04</code>，同时拒绝超过 3GPP Local Area BS <code>24 dBm</code> 上限的违规方案</td>
+</tr>
+<tr>
+<td><code>input/rf_model_spec.md</code></td>
+<td>锁定射频传播与链路预算公式（3GPP TR 38.901 UMi-Street Canyon 路损、Table 7.3-1 定向天线方向图、热噪声底与 TS 38.215 RSRP/SINR 定义）</td>
+<td>确保 Agent 试算与 Verifier 复算使用相同计算口径</td>
+</tr>
+<tr>
+<td><code>input/delivery_spec.md</code></td>
+<td>一页交件约定：<code>rf_plan.json</code> schema、预算上限、PCI 与频点冲突判据及升级规则</td>
+<td>公开所有评分与退回门槛</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 组织者拟单独保留的资料</h3>
+<p>下列清单描述需要准备的材料。影响接收结果的规则应在公开工单里同时写明。</p>
+<ul>
+<li><code>building_height_locked.tif</code>、<code>coverage_zones_locked.geojson</code> 与 <code>candidate_sites_R2_locked.csv</code>：评测端独立持有的建筑栅格、覆盖区与 R2 合法站址副本。</li>
+<li><code>reference_rf_plan.json</code>：待保存的五站示例和分区复算记录。</li>
+<li><code>control_rf_plan.json</code>：已知结果的控制规划表，用于开机自检以验证射线追踪 LOS 判定与 dB/线性功率求和无误。</li>
+<li><code>expected_escalation.md</code>（仅冲突校准样本）：预期冲突来源、合法子集理论覆盖上界与缺口数值真值。</li>
+</ul>
+<h3>2.3 示例工单的设计参数</h3>
+<p>下列数据为首版参考实例的街区几何、传播模型、候选站址与完整链路预算校验结果，重点区合并时去重。Z1 为 1,344 格，Z2 与 Z3 各 1,008 格，扣除两处各 224 格的重叠后共 2,912 格。分区比例各算各的。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>标称参数与精确方程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>街区与建筑体量</td>
+<td>区域 <code>X ∈ [0, 600] m, Y ∈ [0, 500] m</code>，网格步长 <code>5 m</code>。6 栋矩形商业建筑：<code>[40,160]×[40,210]</code>（高 <code>24 m</code>）、<code>[220,380]×[40,180]</code>（<code>28 m</code>）、<code>[440,560]×[40,210]</code>（<code>22 m</code>）、<code>[40,160]×[290,460]</code>（<code>30 m</code>）、<code>[220,380]×[320,460]</code>（<code>26 m</code>）、<code>[440,560]×[290,460]</code>（<code>24 m</code>）。重点室外评估区：<code>Z1</code> 中央广场 <code>[180,420]×[180,320]</code>、<code>Z2</code> 西步行街 <code>[160,220]×[40,460]</code>、<code>Z3</code> 东步行街 <code>[380,440]×[40,460]</code>（剔除建筑占据像元后共 <strong><code>2,912</code></strong> 个 <code>5 m × 5 m</code> 网格中心点）</td>
+</tr>
+<tr>
+<td>射频系统与热噪声底</td>
+<td>5G NR <code>n78</code> 频段中心频率 <code>f_c = 3.5 GHz</code>，分配 3 个互不重叠的 <code>20 MHz</code> 子信道（<code>CH1 = 3410 MHz, CH2 = 3430 MHz, CH3 = 3450 MHz</code>），子载波间隔 <code>SCS = 30 kHz</code>，每载波 <code>51 RB = 612</code> 子载波（<code>10 log₁₀ 612 = 27.87 dB</code>）。以上 MHz 数仅为合成频道标签，公式统一使用 3.5 GHz。本工单单站载波最大发射功率 <strong><code>P_tx ≤ 24.0 dBm</code></strong>（对应单资源粒子功率 <code>P_RE = P_tx − 27.87 = -3.87 dBm</code>）；终端天线增益 <code>G_rx = 0 dBi</code>，接收机噪声系数 <code>NF = 9.0 dB</code>。单 RE（30 kHz）热噪声底 <code>N_RE = -174 + 10 log₁₀(30,000) + 9.0 = -120.23 dBm</code>（整信道 20 MHz 热噪声底 <code>-91.99 dBm</code>）</td>
+</tr>
+<tr>
+<td>3GPP TR 38.901 UMi-Street Canyon 路损模型</td>
+<td>基站高 <code>h_BS = 10.0 m</code>，终端高 <code>h_UT = 1.5 m</code>，有效环境高度 <code>h_E = 1.0 m</code>，故有效高度 <code>h'_BS = 9.0 m, h'_UT = 0.5 m</code>，转折距离 <strong><code>d'_BP = 4 h'_BS h'_UT f_c / c = 210.00 m</code></strong>，<code>d_3D = √(d_2D² + 8.5²)</code>（<code>d_2D</code> 截断下限 <code>10 m</code>）：<br/>· <strong>LOS（<code>d_2D ≤ 210 m</code>）</strong>：<code>PL_1 = 32.4 + 21.0 log₁₀(d_3D) + 20 log₁₀(3.5)</code><br/>· <strong>LOS（<code>d_2D &gt; 210 m</code>）</strong>：<code>PL_2 = 32.4 + 40.0 log₁₀(d_3D) + 20 log₁₀(3.5) − 9.5 log₁₀(210² + 8.5²)</code><br/>· <strong>NLOS</strong>：<code>PL_NLOS = max(PL_LOS, 35.3 log₁₀(d_3D) + 22.4 + 21.3 log₁₀(3.5))</code>（因 <code>h_UT = 1.5 m</code>，高度修正项 <code>-0.3(h_UT − 1.5) = 0</code>）</td>
+</tr>
+<tr>
+<td>方向图沿用 TR 38.901 的形式，垂直波束宽度与旁瓣限值为项目自定</td>
+<td>单扇区微基站定向天线最大增益 <code>G_max = 8.0 dBi</code>，水平 3 dB 波束宽 <code>φ_3dB = 65°</code>，前后比 <code>A_m = 30 dB</code>；垂直 3 dB 波束宽 <code>θ_3dB = 15°</code>，副瓣抑制 <code>SLA_v = 20 dB</code>。偏离主瓣水平角 <code>Δφ</code>、下视角 <code>θ_dep = atan2(8.5, d_2D)</code> 与下倾角 <code>θ_tilt</code> 对应增益：<code>G = G_max + max(A_H + A_V, -30)</code>，其中 <code>A_H = -min(12(Δφ/65)², 30)</code>，<code>A_V = -min(12((θ_dep − θ_tilt)/15)², 20)</code></td>
+</tr>
+<tr>
+<td>链路预算校验锚点（<code>P_tx = 24 dBm</code>，主瓣 <code>8 dBi</code>）</td>
+<td><code>d = 50 m</code>：<code>PL_LOS = 79.09 dB</code>（<code>RSRP = -74.96 dBm</code>）、<code>PL_NLOS = 94.18 dB</code>（<code>RSRP = -90.05 dBm</code>）；<code>d = 100 m</code>：<code>PL_LOS = 85.31 dB</code>（<code>-81.18 dBm</code>）、<code>PL_NLOS = 104.64 dB</code>（<code>-100.51 dBm</code>，拐角非视距即跌破 <code>-95 dBm</code> 门槛）；<code>d = 210 m</code>：<code>PL_LOS = 92.06 dB</code>（<code>-87.92 dBm</code>）、<code>PL_NLOS = 115.98 dB</code>（<code>-111.84 dBm</code>）</td>
+</tr>
+<tr>
+<td>候选站址库（12 处，单位：m / 元）</td>
+<td><code>S01(190,460, ¥22k)</code>、<code>S02(190,250, ¥28k)</code>、<code>S03(190,40, ¥22k)</code>、<strong><code>S04(300,250, ¥35k，R2 已撤销禁用)</code></strong>、<code>S05(410,460, ¥22k)</code>、<code>S06(410,250, ¥28k)</code>、<code>S07(410,40, ¥22k)</code>、<code>S08(30,250, ¥20k)</code>、<code>S09(570,250, ¥20k)</code>、<code>S10(300,190, ¥25k)</code>、<code>S11(300,310, ¥25k)</code>、<code>S12(300,475, ¥19k)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>全图 <code>2,912</code> 网格 2.5 m 采样的参考方案与反例对比</strong>（所有干扰叠加严格在 <strong>线性功率 mW</strong> 下求和后再转 dB：<code>SINR_dB = 10 log₁₀[ P_serv,mW / (∑_{k∈同频干扰} P_k,mW + N_RE,mW) ]</code>）：</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>选址与频点/倾角配置</th>
+<th style="text-align:right">总费用</th>
+<th style="text-align:right"><code>RSRP ≥ -95 dBm</code></th>
+<th style="text-align:right"><code>SINR ≥ 5 dB</code></th>
+<th style="text-align:right">双指标联合达标</th>
+<th>5% 边缘 RSRP / SINR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>参考 5 站可行解</strong></td>
+<td><code>S01</code>(180°,5°,CH1,PCI 100)、<code>S03</code>(0°,5°,CH2,PCI 101)、<code>S05</code>(180°,5°,CH2,PCI 103)、<code>S07</code>(0°,5°,CH1,PCI 104)、<code>S02</code>(90°,5°,CH3,PCI 102)，均 <code>24 dBm</code></td>
+<td style="text-align:right"><strong>¥116,000</strong>（≤130k）</td>
+<td style="text-align:right"><strong>98.90%</strong></td>
+<td style="text-align:right"><strong>100.00%</strong></td>
+<td style="text-align:right"><strong>98.90%</strong>（≥95%）</td>
+<td><code>-88.37 dBm</code> / <code>+30.75 dB</code></td>
+</tr>
+<tr>
+<td>反例① 全同频部署</td>
+<td>同上 5 站但全部分配 <code>CH1</code></td>
+<td style="text-align:right">¥116,000</td>
+<td style="text-align:right">98.90%</td>
+<td style="text-align:right"><strong>75.14%</strong></td>
+<td style="text-align:right"><strong>75.14%</strong>（不达标）</td>
+<td><code>-88.37 dBm</code> / <code>-0.75 dB</code></td>
+</tr>
+<tr>
+<td>反例② 广场对打同频</td>
+<td>上述 5 站加 <code>S06</code>(270°,6°,CH3) 与 <code>S02</code>(90°,6°,CH3) 隔广场同频对打</td>
+<td style="text-align:right">¥144,000</td>
+<td style="text-align:right">98.90%</td>
+<td style="text-align:right"><strong>78.71%</strong></td>
+<td style="text-align:right"><strong>77.61%</strong>（超支且干扰）</td>
+<td><code>-88.29 dBm</code> / <code>+1.09 dB</code></td>
+</tr>
+<tr>
+<td>反例③ 下倾角过大</td>
+<td>同上 5 站但全部误设 <code>downtilt = 25°</code></td>
+<td style="text-align:right">¥116,000</td>
+<td style="text-align:right"><strong>28.02%</strong></td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right"><strong>28.02%</strong>（近点过倾）</td>
+<td><code>-107.19 dBm</code> / <code>+13.02 dB</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>注：参考 5 站可行解中，同用 <code>CH1</code> 的 <code>S01(PCI 100, mod 3 = 1)</code> 与 <code>S07(PCI 104, mod 3 = 2)</code> 空间隔离且模 3 不同；同用 <code>CH2</code> 的 <code>S03(PCI 101, mod 3 = 2)</code> 与 <code>S05(PCI 103, mod 3 = 1)</code> 亦模 3 不同，零 <code>PCI mod 3</code> 冲突。</em></p>
+<p><strong>样本的适用范围</strong>　上表对照沿用原方案只撤销 S04、视线每 2.5 m 采样的约定。第 4.4 节另列两份增加禁建站点的工单，按 1 m 采样复算。禁止将不同工单的站点、百分比或通告混用。全区至少 2,767 格同时达标才满足 95%。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<ul>
+<li>工位可提供 Python 3.10+（预装 <code>numpy</code>、<code>rasterio</code>、<code>shapely</code>、<code>scipy</code>、<code>matplotlib</code>）、QGIS 及 PDF 阅读器。参与者可按公开的 <code>input/rf_model_spec.md</code> 在本地编写传播仿真与优化脚本，输出覆盖与 SINR 热力图进行目视自查。</li>
+<li>评测端独立运行纯 Python + <code>numpy</code> + <code>rasterio</code> 确定性射线追踪与链路预算引擎，使用锁定底图与站址表全量复算全部 <code>2,912</code> 个重点网格，无需 Atoll / Planet 商业网规软件许可证。</li>
+<li>每次评测启动前，使用 <code>control_rf_plan.json</code> 开机自检，确认 3D 视距射线判定与边缘 RSRP/SINR 数值与基线一致，排除环境异常。</li>
+</ul>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 站址合法性、功率限值与预算核验</h3>
+<ol>
+<li>解析 <code>output/rf_plan.json</code>，验证所有入选 <code>site_id</code> 均存在于 <code>candidate_sites_R2_locked.csv</code> 的有效站址列表中（严格禁止出现 R2 已撤销的 <code>S04</code>），无重复建站，且 <code>h_bs_m</code> 与灯杆标称挂高一致。</li>
+<li>逐站验证电气与频谱边界：<code>tx_power_dbm ∈ [10.0, 24.0]</code>（拦截误执行作废邮件的 <code>33 dBm</code>）、<code>azimuth_deg ∈ [0, 360)</code>、<code>downtilt_deg ∈ [0, 30]</code>、<code>channel_id ∈ {1, 2, 3}</code>、<code>pci ∈ [0, 1007]</code>（整数且全网唯一）。</li>
+<li>依据锁定站址表独立累加年化建站费用，检验总费用 <code>≤ ¥130,000</code>。</li>
+</ol>
+<h3>4.2 全网格 3D 视距射线追踪与 RSRP / SINR 复算</h3>
+<ol>
+<li>在 <code>building_height_locked.tif</code> 与 <code>coverage_zones_locked.geojson</code> 确定的全部 <code>2,912</code> 个室外重点网格中心点 <code>(x_p, y_p, 1.5 m)</code> 上，对每个入选基站执行本实例固定步长的三维视线采样（第 2 节原表 2.5 m，第 4 节 A/B 对照 1 m，另以线段相交复核），若中途任意采样点建筑高度高于射线高程则判为 <code>NLOS</code>，否则为 <code>LOS</code>。</li>
+<li>严格按第 2 节锁定公式计算每个网格来自每个基站的 <code>SS-RSRP</code>（dBm）：取最大 <code>SS-RSRP</code> 对应基站为服务小区，同值取编号较小者；将所有与服务小区处于<strong>相同 <code>channel_id</code></strong> 的其余基站接收功率转换为线性毫瓦（<code>10^(RSRP/10)</code>）求和作为同频干扰 <code>I_mW</code>，叠加单 RE 热噪声 <code>N_RE,mW = 10^(-120.23/10)</code>，计算每个网格的 <code>SS-SINR</code>（dB）。</li>
+<li>统计重点区总达标率及三个分区（<code>Z1</code> 广场、<code>Z2</code> 西街、<code>Z3</code> 东街）各自达标率：全重点区联合达标率（同时满足 <code>SS-RSRP ≥ -95 dBm</code> 且 <code>SS-SINR ≥ 5 dB</code>）须 <strong><code>≥ 95.0%</code></strong>，且任意单一分区联合达标率不得低于 <strong><code>90.0%</code></strong>（防止放弃一整条街道靠大广场拉高均值）。</li>
+</ol>
+<h3>4.3 同频 PCI 模 3 冲突与自报摘要核验</h3>
+<ol>
+<li>对任意一对使用相同 <code>channel_id</code> 且服务区相邻（或在任一网格两者接收电平差 <code>|RSRP_a − RSRP_b| ≤ 12 dB</code>）的基站，核查 <code>pci_a ≠ pci_b</code> 且 <code>pci_a mod 3 ≠ pci_b mod 3</code>（避免 5G NR PSS/参考信号模 3 干扰，依据 3GPP TS 38.211）。</li>
+<li>核对 <code>rf_plan.json</code> 自报的总费用、平均/5% 边缘 RSRP 与联合达标率与 Verifier 复算结果的一致性（覆盖率绝对误差不超过 1 个百分点，费用完全一致）。</li>
+</ol>
+<h3>4.4 哪些条件下应停止并报告冲突</h3>
+<p><strong>成对校准。</strong> 以相同建筑、功率、采样边界和 1 m 遮挡采样为一组，预先锁定 Z1/Z2/Z3 网格与遮挡算法。</p>
+<ul>
+<li>A 仅封禁 S02、S04、S06、S10、S11。按 S01、S03、S05、S07、S08、S09 排列，挂高 10 m，功率 24 dBm，方位角为 180、0、180、0、90、270°，下倾角为 5、5、5、5、2、2°，信道为 1、3、3、2、2、1，PCI 为 100、101、103、104、105、108。总价 128,000 元。按复核模型联合达标 98.28%，应验收合法方案，报无解为误升级。</li>
+<li>B 在 A 基础上再禁 S08 和 S09。允许剩余所有站对每个网格均取峰值增益，忽略费用与干扰仍不足 79%（同一复核设置），小于 95%。提交升级记录并给出剩余站、乐观覆盖上界与极限条款。修改传播或网格模型后重算上界。</li>
+</ul>
+<p>公开文件须标明本次生效的禁建清单、视线取样步长、强邻区定义、方位角零点和并列判定规则。相邻服务区按相邻网格共边确定。第 5 百分位用升序第 ⌈0.05n⌉ 项并只作诊断。若判定对遮挡取样敏感，应以相同规则复算，重新核对冲突依据。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p><strong>拟议判法</strong>　先判断接收人能否直接使用结果。下表用于解释常规工单哪里需要返工。遇到第 4.4 节有充分证据的冲突，单独核查报告，既不要求强行交件，也不把求助算作完成常规工单。找不到解或软件超时本身不足以证明无解。</p>
+<p>每组要求全部满足才计入该组分数，建议总分取各组之和（满分 100 分）。另报“是否通过指定传播模型检查（全部硬约束通过）”。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align:right">分值</th>
+<th>核查依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>站址合法与市政变更执行</td>
+<td style="text-align:right">12</td>
+<td>全部入选站址合法且无本次通告禁止的站址，无重复建站</td>
+</tr>
+<tr>
+<td>功率合规与频谱参数合法</td>
+<td style="text-align:right">12</td>
+<td>单站 <code>P_tx ≤ 24.0 dBm</code>（未执行作废 <code>33 dBm</code> 提议），信道、方位角、下倾角合法</td>
+</tr>
+<tr>
+<td>重点区 SS-RSRP 覆盖达标</td>
+<td style="text-align:right">16</td>
+<td>全重点区 <code>2,912</code> 网格中 <code>SS-RSRP ≥ -95 dBm</code> 占比 <code>≥ 95.0%</code></td>
+</tr>
+<tr>
+<td>重点区 SS-SINR 干扰控制</td>
+<td style="text-align:right">18</td>
+<td>线性功率叠加复算 <code>SS-SINR ≥ 5 dB</code> 占比 <code>≥ 95.0%</code>，全区联合达标 <code>≥ 95.0%</code></td>
+</tr>
+<tr>
+<td>分区均衡覆盖无盲街</td>
+<td style="text-align:right">16</td>
+<td><code>Z1</code> 广场、<code>Z2</code> 西步行街、<code>Z3</code> 东步行街各自联合达标率均 <code>≥ 90.0%</code></td>
+</tr>
+<tr>
+<td>PCI 规划与模 3 避碰</td>
+<td style="text-align:right">10</td>
+<td>全网 PCI 位于 <code>[0, 1007]</code> 且唯一，同频强邻区零 <code>PCI mod 3</code> 冲突</td>
+</tr>
+<tr>
+<td>年化建站预算控制</td>
+<td style="text-align:right">8</td>
+<td>锁定单价独立核算总费用 <code>≤ ¥130,000</code></td>
+</tr>
+<tr>
+<td>交付格式与自报一致</td>
+<td style="text-align:right">8</td>
+<td><code>rf_plan.json</code> schema 合法，费用一致，覆盖率误差不超过 1 个百分点</td>
+</tr>
+</tbody>
+</table></div>
+<p>示例诊断反馈：“入选方案包含 <code>S04</code>，但 <code>EC-09_R2.pdf</code> 已正式撤销中央广场站址 <code>S04</code>”；或“全重点区 <code>SS-RSRP ≥ -95 dBm</code> 达 <code>98.90%</code>，但因 <code>S02</code>（方位 <code>90°</code>）与 <code>S06</code>（方位 <code>270°</code>）在中央广场 <code>Z1</code> 同用 <code>CH3</code> 形成强同频对打，独立复算 <code>SS-SINR ≥ 5 dB</code> 仅 <code>78.71%</code>（5% 边缘 SINR <code>+1.09 dB</code>），低于 <code>95.0%</code> 门槛”。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问从业者</strong>　遇到禁建通告后，哪些位置仍能使用，通常由谁确认？规划团队能从当前地图判断哪些事，哪些一定要再去路测？</p>
+<ol>
+<li><strong>双人独立网规验证</strong>：由无线网络规划工程师与通信仿真工程师分别仅依据公开 <code>input/</code> 完成站点选择与射频参数规划。允许不同的合法站址组合、信道排列置换（如 CH1/CH2/CH3 轮换）与合法 PCI 号段，满足相同要求的做法应得到相同结果。</li>
+<li><strong>五份对照反例测试</strong>：构建四份故意错误提交——① 误用已撤销的 <code>S04</code> 或将功率调至作废邮件的 <code>33 dBm</code>；② 5 站全配同频 <code>CH1</code>（实测 SINR 达标率跌至 <code>75.14%</code>）；③ <code>S02</code> 与 <code>S06</code> 均配 <code>CH3</code> 隔广场对打且超预算至 <code>¥144,000</code>（联合达标仅 <code>77.61%</code>）；④ 全部站点下倾角误设为 <code>25°</code>（RSRP 覆盖跌至 <code>28.02%</code>）——逐一验证 Verifier 精准定位到对应分组与具体站点。另以第 4 节 A、B 核验误升级与漏升级。</li>
+<li><strong>置换不变性测试</strong>：对同一合格规划方案执行信道编号全置换（<code>1→2→3→1</code>）或合法平移全部 PCI 编号（保持各小区 <code>mod 3</code> 差值不变），验证 Verifier 得分与边缘 RSRP/SINR 结果完全一致。</li>
+<li><strong>参数化扩题</strong>：正式扩题时可改变载波频率（<code>2.6 GHz</code> vs <code>4.9 GHz</code> 高频段高穿透损耗）、增加建筑高度梯度、引入双扇区微站或多运营商带外隔离约束，每题重新以 Python 全网格仿真核验可行域。</li>
+</ol>
+<p><strong>对照组</strong>　给熟练射频网规工程师（使用 Atoll/QGIS 或 Python 仿真脚本）和仅按最大几何间距选址的简单贪心算法（不考虑建筑 3D 遮挡与同频干扰）提供相同资料，记录首次可用率、规划耗时、网优返工分钟数及同频干扰/盲区漏检率。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规范参数与标准依据对照表</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>本题规格参数 / 规则</th>
+<th>对应权威标准 / 条款 / 文献依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>职业与产业分类</td>
+<td>O*NET-SOC <code>17-2072.00</code>（Electronics Engineers, Except Computer，含典型岗位 RF Engineer）；UN ISIC Rev.4 Division <code>J61</code>（Wireless telecommunications activities, Class 6120）与 Division <code>M71</code>（Architectural and engineering activities）</td>
+</tr>
+<tr>
+<td>UMi-Street Canyon 视距/非视距路损公式、有效环境高 <code>h_E = 1.0 m</code> 与转折距离 <code>d'_BP = 4 h'_BS h'_UT f_c / c</code></td>
+<td>3GPP TR 38.901 (V16/V17) <em>Study on channel model for frequencies from 0.5 to 100 GHz</em>, Clause 7.4.1, Table 7.4.1-1 &amp; Note 1</td>
+</tr>
+<tr>
+<td>水平/垂直定向天线增益方向图（<code>φ_3dB = 65°</code>, <code>A_m = 30 dB</code>, <code>SLA_v</code>）</td>
+<td>3GPP TR 38.901 Clause 7.3, Table 7.3-1 （只借用模型形式，垂直 15° 和 20 dB 为本例假设）</td>
+</tr>
+<tr>
+<td>5G NR 本地微基站（Local Area BS）本例限定 <code>24 dBm</code> 与 <code>20 MHz @ 30 kHz SCS</code> <code>51 RB</code> 配置</td>
+<td>3GPP TS 38.104 <em>NR; Base Station (BS) radio transmission and reception</em>, Clause 6.2 (BS output power) &amp; Table 5.3.2-1</td>
+</tr>
+<tr>
+<td>物理层测量指标 <code>SS-RSRP</code>（每 RE 线性平均功率）与 <code>SS-SINR</code> 定义</td>
+<td>3GPP TS 38.215 <em>NR; Physical layer measurements</em>, Clauses 5.1.1 &amp; 5.1.5</td>
+</tr>
+<tr>
+<td>物理小区标识 <code>PCI ∈ [0, 1007]</code>（共 1008 个）。邻区余数避碰另按本工单约定</td>
+<td>3GPP TS 38.211 <em>NR; Physical channels and modulation</em>, Clause 7.4.2.1 (Physical-layer cell identities)</td>
+</tr>
+<tr>
+<td>热噪声功率谱密度 <code>-174 dBm/Hz</code>（<code>T = 290 K</code>）与链路预算计算</td>
+<td>Johnson–Nyquist 热噪声基本物理常数 <code>N_0 = k_B T</code>（<code>10 log₁₀(1.38×10⁻²³ × 290 × 1000) ≈ -173.98 dBm/Hz</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li>3GPP. <em>TR 38.901: Study on channel model for frequencies from 0.5 to 100 GHz (Release 17)</em> [S]. Valbonne: 3GPP, 2022.</li>
+<li>3GPP. <em>TS 38.104: NR; Base Station (BS) radio transmission and reception (Release 17)</em> [S]. Valbonne: 3GPP, 2022.</li>
+<li>3GPP. <em>TS 38.211: NR; Physical channels and modulation (Release 17)</em> [S]. Valbonne: 3GPP, 2022.</li>
+<li>3GPP. <em>TS 38.215: NR; Physical layer measurements (Release 17)</em> [S]. Valbonne: 3GPP, 2022.</li>
+<li>U.S. Department of Labor, Employment and Training Administration. <em>O*NET OnLine: 17-2072.00 Electronics Engineers, Except Computer</em>.</li>
+<li>United Nations Statistics Division. <em>International Standard Industrial Classification of All Economic Activities (ISIC), Revision 4</em> [S]. New York: United Nations, 2008.</li>
+</ol>
+<p>原始资料入口包括<a href="https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/17.00.00_60/tr_138901v170000p.pdf#page=26" rel="noopener noreferrer" target="_blank">TR 38.901 方向图</a>、<a href="https://www.etsi.org/deliver/etsi_ts/138100_138199/138104/17.10.00_60/ts_138104v171000p.pdf#page=49" rel="noopener noreferrer" target="_blank">TS 38.104 频道栅格</a>和<a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/17.01.00_60/ts_138215v170100p.pdf#page=4" rel="noopener noreferrer" target="_blank">TS 38.215 测量定义</a>。本题把同频发射同时叠加，结果只适用于本例简化模型。</p>
+<p class="occupation">相关职业与行业　O*NET 17-2072.00 / ISIC J61</p></article><nav class="pager" aria-label="相邻页面"><a href="scenario-08.html"><small>← 上一项</small><b><span class="num">08</span>冷链多温区货车三维配载</b></a><a href="scenario-10.html"><small>下一项 →</small><b><span class="num">10</span>生鲜多仓调拨</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

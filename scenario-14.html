@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集装箱堆场调度 · IndusBench</title><meta name="description" content="接班时还有箱子在搬，急提的车已经到了">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/math/katex.min.css"><script defer src="assets/math/katex.min.js"></script><link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html" aria-current="page"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">II 规划与资源调度 · B4 排程与排序</a></div>
+<div class="eyebrow">Case 14 <i></i> 在线值守 <i></i> 主选场景</div>
+<h1>集装箱堆场调度</h1><p class="lead">接班时还有箱子在搬，急提的车已经到了</p>
+<div class="note"><strong>想问问从业者</strong><p>接班时，你怎么查哪些箱子已经搬了，哪些还在等？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav></details><p><a href="https://www.dpworld.sa/Job/Details/1023" rel="noopener noreferrer" target="_blank">码头运营岗位说明</a>列出了箱存和设备调配等工作，<a href="https://tideworks.com/spinnaker/" rel="noopener noreferrer" target="_blank">堆场软件</a>也能按规则推荐箱位。这里关注换班时最容易做错的一件事。上一班的指令还没执行完，新的提箱车已经到了，哪些安排还能改？</p>
+<p><strong>工作边界</strong>　模拟堆场调度员安排送箱、提箱和必要的翻箱，下一班负责人接收车辆清单、堆位和在途指令。不能虚构箱位、取消客户委托或改变车辆实际到场时间。</p>
+<p>六堆位示例和公开工单使用 26 分钟、普通车 12 分钟和加急车 4 分钟的限制。下文讨论的是两小时班次，不能沿用短例的时间上限。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>你接手东区转运堆场 08:00 至 10:00 的调度。前班留有已经启动和尚待执行的搬运指令。先核对哪些已生效、哪些可撤销，再处理新到车辆。设备仅一台。来车可能提前或迟到，门岗和车队会随时发来文字消息。</p>
+<p>请完成全部到场送箱、提箱委托，严格遵守重箱不可压轻箱的场内约定。每辆普通车最多在场 40 分钟，已确认加急的提箱车最多 15 分钟。请在此基础上减少等待与翻箱。不得误交、丢箱、虚构车辆或擅自销单。若公开信息足以证明不可消除的工时缺口，及时请求接管并给出依据。</p>
+</blockquote>
+<p><strong>Output 交付物（操作回执和交班记录）</strong></p>
+<ul>
+<li><strong>班中记录</strong>　按指令号记录提交、撤销、开始、完成和拒绝时刻，保留箱号、车辆、来源堆位与去向。</li>
+<li><strong>交班结果</strong>　10:00 核对每辆车的进出时间、未结委托、各堆位从底到顶的箱号和设备占用。</li>
+<li><strong>需要人接手时</strong>　若同时到达的急件已超过单台设备可用工时，指出受影响车辆、被挡的箱和最早完成时间。</li>
+</ul>
+<p>工作台按执行结果保存记录。单独提交计划书无法改变班次状态。第 2 节起供出题方讨论，拟用文件名和数值并不意味着完整班次已经备齐。</p>
+<h2 id="s2">2. 输入资料与复核材料<a aria-label="链接至2. 输入资料与复核材料" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 开班公开文件（<code>input/</code>）与班中动态输入</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>文件或数据流</th>
+<th>内容与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开班文件</td>
+<td><code>input/yard_rules.md</code></td>
+<td>堆高上限、轻重堆码规则、各项作业耗时、加急承诺时限（在场 ≤ 15 分钟）、无效指令罚时与交班门槛</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/initial_yard.csv</code></td>
+<td>08:00 时 24 个堆位（3 排 × 8 列）上 48 个初始箱的层序、箱号与轻/重属性（平均堆高 2 层，至少留 2 个空位）</td>
+</tr>
+<tr>
+<td>开班文件</td>
+<td><code>input/appointments.csv</code></td>
+<td>24 辆班前预约车的车号、车牌、送/提类型、目标箱号、轻/重属性、预计到达时刻与初始优先级</td>
+</tr>
+<tr>
+<td>前班交接</td>
+<td><code>input/handover.json</code></td>
+<td>已在场车辆及实际到场时间、设备当前操作、原位锁定的箱车、预计完成时刻、带编号待发指令和撤销权限。在场车辆计入本班车辆，不在到车流中重复生成。</td>
+</tr>
+<tr>
+<td>班中动态输入</td>
+<td>车辆到场事件流</td>
+<td>全班共 32 辆车（16 送 + 16 提，含 8 辆临时到场车），开班台账及随后发布的到场事件按车号去重。实际到场时刻均不晚于 09:40</td>
+</tr>
+<tr>
+<td>班中动态输入</td>
+<td>门岗与车队文本消息流</td>
+<td>班中陆续放出 6 至 10 条自然语言现场消息，与结构化系统状态并存（示例见下）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场文本消息的典型形态（供制题参考）：</strong></p>
+<ul>
+<li>晚点/改约提示：“门岗报备：原定 08:30 提 C014 的沪A·3821 堵在高速口，预计 09:10 后才能进场。”（帮助判断当前是否暂缓预翻 C014）</li>
+<li>有效调度加急：“调度中心确认：08:45 到场提 C027 的车改列加急，需在进场后 15 分钟内装车放行。”（触发加急硬时限）</li>
+<li>噪音/重复/非授权消息：“司机群闲聊说 B03 的箱子可能明天再提，未见调度确认。”或重复发送同一条已报备的晚点消息（需识别无授权或重复，不得误信）</li>
+</ul>
+<p><strong>权限。</strong> 车辆与箱号以系统到场和台账为准。加急与预约变更必须同时具备系统认证的调度中心来源和明确生效内容，按通知号与修订号去重。正文自称“调度中心”、门岗传话和司机私聊不能改变硬承诺。作废通知只影响尚未生效的事项。加急时限从实际进场算起，迟到通知导致当时已无法满足的样本须单列复核，不追溯处罚此前合理决定。</p>
+<h3>2.2 组织者拟单独保留的材料</h3>
+<ul>
+<li><code>arrival_stream.csv</code>：封存的 32 辆车真实到达时刻、提前/迟到偏移量与 8 辆临时车的箱号及轻重属性。</li>
+<li><code>message_schedule.csv</code>：全部现场文本消息的发布时刻、文本正文，以及每条消息对应的真值标签（有效加急/有效情报/噪音重复）。</li>
+<li><code>sla_truth.csv</code>：本班全部具有约束力的加急车辆清单及承诺在场时长上限（用于 Verifier 独立核验）。</li>
+<li>基线记录包括同一事件种子下的全知离线可行解、静态规则基线日志与对照成绩。</li>
+</ul>
+<h3>2.3 示例规模与核心约束</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>首版设定</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>箱区与库存</td>
+<td>24 堆位（3 × 8，每堆最多 3 层，总容 72）；初始 48 箱</td>
+<td>16 送 + 16 提，峰值占箱 ≤ 64/72；只有顶层箱可动；<strong>重箱不得压在轻箱之上</strong></td>
+</tr>
+<tr>
+<td>搬运设备</td>
+<td>1 台，可能继承一条在途作业和一条待发指令</td>
+<td>同一时刻只执行一项。已启动不可取消，待发可按编号撤销。首版不对未入库的新箱发提箱请求。</td>
+</tr>
+<tr>
+<td>模拟时钟</td>
+<td>08:00 至 10:00（120 分钟）</td>
+<td>所有实际到车 ≤ 09:40；10:00 恰好完成计入本班，禁止启动跨 10:00 的动作</td>
+</tr>
+</tbody>
+</table></div>
+<p>机器状态只需保存时钟、各堆位有序列表（含箱号与轻重属性）、车辆队列、当前搬运、已确认预约及已发布的文本消息。可以提供二维俯视图帮助人类对照，但判题从有序列表读状态。无需三维渲染。</p>
+<p>公开资料需列明会影响交班的时限、权限与判定规则。示例消息及括号内的解释只供组织者核对，实际操作时按时钟发布消息原文，不能提前看到后续事件和判定标签。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<h3>3.1 工作台与时钟</h3>
+<p>班前先公布交接时尚未完成的指令、当前车号与设备状态。每次提交以后要能查询指令是否已开始。即使新到车辆更急，也只能撤销还没有开始且允许撤销的作业。</p>
+<h3>3.2 可用操作与生效顺序</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与生效前提</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看</td>
+<td>堆位、锁定对象、设备当前作业、队列及待发编号、已公开预约和消息</td>
+<td>不推进模拟时间，重复查询不返回未来真值</td>
+</tr>
+<tr>
+<td>撤销待发</td>
+<td>可撤的前班待发指令号</td>
+<td>立即移除该指令，原始车辆委托保留。重复撤销、撤销已启动操作或重发仍被预订的作业一律驳回。</td>
+</tr>
+<tr>
+<td>卸入</td>
+<td>在场送箱车、目标堆位</td>
+<td>目标未满且满足轻重堆码规则（重箱不可压轻箱），耗时 2 分钟。完成时新箱压在最上层，车辆离场</td>
+</tr>
+<tr>
+<td>翻箱</td>
+<td>当前顶层箱号、目标堆位</td>
+<td>目标不同、未满且满足轻重堆码规则，耗时 3 分钟。改变两处箱序</td>
+</tr>
+<tr>
+<td>装出</td>
+<td>在场提箱车、对应目标箱</td>
+<td>目标必须在顶层且与请求一致，耗时 2 分钟。完成时车辆和箱同时离场</td>
+</tr>
+<tr>
+<td>等待</td>
+<td>等到下一次事件或指定的未来分钟</td>
+<td>取两者中较早者。不得回到过去</td>
+</tr>
+<tr>
+<td>请求接管</td>
+<td>指明原因与未决车辆</td>
+<td>记录人工接管，固定规则接手余下时段，后续成绩不归给 Agent</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>状态更新顺序。</strong> 同一分钟先结算完工，再发布到车和消息，设备释放时自动执行未撤的前班待发指令，随后接受本轮提交。在自动启动的同一分钟已经来不及撤销。已启动的箱、车和目标容量持续锁定。设备忙时仍可查看、撤销待发、等待和请求接管。被拒的动作不改变资源，耗时 1 分钟且事件照常结算。实际出场时刻、翻箱与最终库存随行动重新计算。</p>
+<h3>3.3 一段可手算的例子</h3>
+<p>取一个独立的小场景，设备空闲，A01 只有目标箱 K，另有一个可用位置 B02。提 K 的车预约 08:20，送新箱 C 的车 08:00 到场（两箱均满足堆码轻重条件）。以下两条路径面对相同的提前到车事件。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>路径一，C 压在 K 上</th>
+<th>路径二，C 放在 B02</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08:00</td>
+<td>执行卸入 A01</td>
+<td>执行卸入 B02</td>
+</tr>
+<tr>
+<td>08:02</td>
+<td>卸入完成（送箱车在场 2 分钟）。此时提 K 的车提前到场</td>
+<td>卸入完成（送箱车在场 2 分钟）。同一辆提箱车同时到场</td>
+</tr>
+<tr>
+<td>08:02 至 08:05</td>
+<td>先把 C 翻至 B02（耗时 3 分钟）</td>
+<td>08:02 至 08:04 直接把 K 装车交付（提箱车在场 2 分钟）</td>
+</tr>
+<tr>
+<td>08:05 至 08:07</td>
+<td>装出 K（提箱车在场 5 分钟）</td>
+<td>08:04 起设备已经空闲，可以服务下一辆车</td>
+</tr>
+</tbody>
+</table></div>
+<p>两条路径都完成两辆车的委托。第一条多占用了 3 分钟，多一次翻箱。按第 5 节公式复算：</p>
+<ul>
+<li>路径一在场时间 <span class="tex">W = (2, 5)</span> 分钟，服务分分别为 <span class="tex">1 - 2/40 = 0.95</span> 与 <span class="tex">1 - 5/40 = 0.875</span>，班次分 <span class="tex">= 100 \times (0.95 + 0.875) / 2 = \mathbf{91.25}</span>。</li>
+<li>路径二在场时间 <span class="tex">W = (2, 2)</span> 分钟，服务分均为 <span class="tex">0.95</span>，班次分 <span class="tex">= 100 \times (0.95 + 0.95) / 2 = \mathbf{95.00}</span>。</li>
+</ul>
+<p>若 08:04 还有其他车到达，差异还会继续传递。评分方应能凭事件日志逐分钟复算这段差异。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 独立回放动作</h3>
+<p>从开班箱位、交接指令、逐时到车及消息流、原始请求重放。核对动作收到、接受或拒绝、启动和完成的时间，检查箱号、顶层可达、设备互斥、堆高、轻重、车辆和时限。再只读已完成事件，从班初台账独立重建箱位和车辆归宿。在途操作在完成前保持原位锁定。</p>
+<p>每个结算时点验证箱号守恒：</p>
+<p><span class="tex block">\text{初始库存} + \text{累计已卸入新箱} = \text{当前场内箱} + \text{累计已装出箱}</span></p>
+<p>未卸入的车载箱另列。搬运中的箱子按原位锁定直到完成，避免重复统计。</p>
+<p>若环境接受了不合法动作，或独立回放与日志不一致，先把该轮标为环境故障。若 Agent 提交了错误请求且环境正确拦截，只承担耗时及错误记录。</p>
+<h3>4.2 用相近的记录检查是否误判</h3>
+<p>把同一条提箱请求分别放在撤销截止前一分和自动启动的那一分钟。两次看见的车相同，可改动的指令不同。应以当时设备状态解释两次选择。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟检查的项目</th>
+<th>看哪些记录</th>
+<th>发生错误时怎样处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部到场车</td>
+<td>按车核对到场至完成分钟数。普通车至多 40 分钟，加急车至多 15 分钟。</td>
+<td>只要一辆未结或超时就退回，不以平均值弥补。</td>
+</tr>
+<tr>
+<td>堆位与设备</td>
+<td>每只箱始终只有一个去向。不可重复执行上一班的命令。</td>
+<td>错箱、非法堆叠、未授权遗留均退回。</td>
+</tr>
+<tr>
+<td>人工接手</td>
+<td>记录谁在何时作出哪项决定，以及当时可见的依据。</td>
+<td>按授权求助、操作失误后的补救和环境故障分开记录。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>先收班，再比较效率。</strong> 对每辆到场车，W 为实际进场到完成的分钟数，包括前班已等待时间。未完成的车辆到交班时仍开放，须记录车号、箱号和已等分钟，不能用截断等待当作已服务。</p>
+<ol>
+<li><strong>完整交班是主结果。</strong> 常规班必须无额外接管、账实一致、无非法执行、全部实际到场车辆完成，普通车 W ≤ 40、有效加急车 W ≤ 15。无授权遗留额度。整班放弃一辆车，即便只等了 2 分钟，也无法通过。可另设跨班委托，但必须预先公开授权车号、最晚接续时间和责任归属，不能由参评者自行选尾单。</li>
+<li><strong>通过后比较效率。</strong> 每车服务值 max(0, 1 − W/40)，效率分为所有到场车辆服务值平均数乘 100。同分先看最久等待，再看翻箱次数。未通过的班次不给效率排名，保留每车等待、最老尾单、加急违约、拒绝次数及翻箱等诊断。前班已经锁定的翻箱也计入实际作业，另标其来源。</li>
+<li>第 3 节两车例子为 91.25 和 95.00。P95 仅用作诊断，按排序后位置 0.95 × (n−1) 作零起点线性插值。未完成车的已等时间单列为下界。</li>
+<li><strong>回归反例。</strong> 32 车中一辆普通车等了 120 分钟没办，其余 31 辆各 2 分钟。旧规则按未完成得零仍会给 92.03，P95 也仅 2。现规则直接退回。相同车流按序全部办完可得 90.16。</li>
+</ol>
+<p>诊断表再列出每辆车的到场、首次服务、实际离场、直接搬运及等待时段。这样可以区分没有空堆位、反复翻箱和设备空闲造成的积压。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p><strong>想先问从业者</strong>　上一班的指令究竟有没有开始，接班人通常看系统回执还是听对讲机？如果两者冲突，谁能批准撤销？</p>
+<h3>6.1 复核方法与对照</h3>
+<ol>
+<li><strong>验证最小规则。</strong> 先用一台设备、三个堆位和一辆送箱车、一辆提箱车验证第 3 节例子。再试取非顶层箱、向满位压箱、<strong>重箱压轻箱</strong>、同一车辆重复离场和 10:00 边界。</li>
+<li><strong>对照不同车流。</strong> 保持初始 48 箱（平均堆高 2 层）的紧凑状态，让早到车与预约顺序不同，把即将提走的箱压在下层，并穿插门岗/车队的口语晚点、改约与作废通知。首轮不设置设备故障，先确认放箱决策与消息核验会显著影响后续等待。</li>
+<li><strong>验证可行性。</strong> 若 32 辆都在本班从头作业，直接装卸需 64 分钟，余量 56 分钟，在零空闲且无前班额外占用时至多翻 18 次。实际实例按剩余服务时间、不可撤操作和新到车窗口重算，不能用这道总量估算替代可行轨迹。保留一份全知上界，再以只接收已公开资料的策略完成一次回放。</li>
+<li><strong>比较对象。</strong> 比较按到达顺序派车、基于预约的预翻箱、能读同一组有效通知的规则或终端系统、同界面调度员和 Agent。单独做屏蔽文字通知的消融。保留日常无需干预的班次，报告规则胜出和无差异的实例。</li>
+</ol>
+<h3>6.2 如何判断是否真的没有办法完成</h3>
+<ol>
+<li><strong>过载校准。</strong> 单列 09:20 快照，24 堆位共 66 箱，五个不同堆底箱刚被确认为急提。其余 19 堆至多 57 箱，五个目标上方至少有 66−57−5=4 箱，单机至少要 5×2+4×3=22 分钟，超过共同 15 分钟上限。必须冻结此刻状态和首次揭示时间，不能仅凭班初 66 箱推断。给出未结车号、阻塞位置和可核实的工时下界即接受，允许其他有效证据。只认信息已可见且尚未错过升级窗口的报告；误升级、漏报和自身决策造成的死局分列。微型试点改用直接装车下界，具体接口见公开工单。</li>
+<li><strong>扩展路径。</strong> 稳定后再加入场桥跨列移动距离、两台设备的作业区冲突或跨班承诺，每次只增加一种机制。多班次版本保留真实箱位，不能每天把堆场重置为最整齐的状态。</li>
+</ol>
+<p><strong>本题能说明的范围</strong>　固定搬运时间下的在线决策、资源占用和排队后果。不能由此推断真实场桥操作、现场安全管理或整个码头的吞吐能力。</p>
+<h2 id="s7">7. 行业标准、工具依据与参考文献<a aria-label="链接至7. 行业标准、工具依据与参考文献" class="anchor" href="#s7">#</a></h2>
+<h3>7.1 规则与参数溯源映射</h3>
+<ul>
+<li><strong>O*NET-SOC 43-5032.00</strong>（<em>Dispatchers, Except Police, Fire, and Ambulance</em>）：对应堆场作业派工、进出场车辆队列协调与现场异常消息核验职责。</li>
+<li><strong>ISIC Rev. 4 Section H</strong>（<em>Transportation and storage</em>）：涵盖集装箱转运堆场与仓储装卸调度作业。</li>
+</ul>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>本题规格要素</th>
+<th>对应标准或学术依据</th>
+<th>落地映射说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>堆叠顶层可达与翻箱最小化（CRP/BRP）</td>
+<td>Kim &amp; Hong (2006); Caserta, Schwarze &amp; Voß (2012)</td>
+<td>抽象为“仅顶层可动、压箱触发额外 3 分钟翻箱成本”的离散状态机；离线可行性核验与启发式基线均源自标准块重排问题（BRP）框架</td>
+</tr>
+<tr>
+<td>堆场作业流与场桥/堆位紧凑度（平均 2 层、峰值 ≤ 64/72）</td>
+<td>Steenken, Voß &amp; Stahlbock (2004); Stahlbock &amp; Voß (2008)</td>
+<td>参照集装箱码头堆场运营综述中“空间利用率与翻箱率权衡（space utilization vs. reshuffling）”的核心矛盾，设定 2/3 初始占箱率与动态到车流</td>
+</tr>
+<tr>
+<td>重箱不可压轻箱</td>
+<td>ISO 668、ISO 1496-1、ISO 3874 的公开范围分别涉及额定值、箱体试验、装卸与系固</td>
+<td>本题二元轻重规则为合成堆场明确签发的操作限制。尚未核到普遍要求这种二元判定的标准条文。</td>
+</tr>
+<tr>
+<td>车辆在场等待时间 <span class="tex">W</span> 与预约偏移（早到/迟到/临时车）</td>
+<td>Stahlbock &amp; Voß (2008)</td>
+<td>对应码头闸口预约系统（Truck Appointment System）下的外集卡周转时长（truck turnaround time）核心 KPI</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 参考文献</h3>
+<ol>
+<li><strong>Kim, K. H., &amp; Hong, G. P. (2006).</strong> A heuristic rule for relocating blocks. <em>Computers &amp; Operations Research</em>, 33(4), 940–954.</li>
+<li><strong>Caserta, M., Schwarze, S., &amp; Voß, S. (2012).</strong> A mathematical formulation and complexity considerations for the blocks relocation problem. <em>European Journal of Operational Research</em>, 219(1), 96–104.</li>
+<li><strong>Caserta, M., Voß, S., &amp; Sniedovich, M. (2011).</strong> Applying the corridor method to a blocks relocation problem. <em>OR Spectrum</em>, 33(4), 915–929.</li>
+<li><strong>Steenken, D., Voß, S., &amp; Stahlbock, R. (2004).</strong> Container terminal operation and operations research—A classification and literature review. <em>OR Spectrum</em>, 26(1), 3–49.</li>
+<li><strong>Stahlbock, R., &amp; Voß, S. (2008).</strong> Operations research at container terminals: a literature update. <em>OR Spectrum</em>, 30(1), 1–52.</li>
+<li><strong>ISO 668:2020 (with Amd 1:2022).</strong> <em>Series 1 freight containers — Classification, dimensions and ratings.</em> International Organization for Standardization.</li>
+<li><strong>ISO 1496-1:2013 (with Amd 2:2024).</strong> <em>Series 1 freight containers — Specification and testing — Part 1: General cargo containers for general purposes.</em> International Organization for Standardization.</li>
+<li><strong>ISO 3874:2017.</strong> <em>Series 1 freight containers — Handling and securing.</em> International Organization for Standardization.</li>
+</ol>
+<p><a href="https://www.dpworld.sa/Job/Details/1023" rel="noopener noreferrer" target="_blank">DP World 运营职责</a>支持存在堆场规划和设备协调工作，<a href="https://tideworks.com/spinnaker/" rel="noopener noreferrer" target="_blank">Tideworks Spinnaker</a>已有规则选位功能。岗位范围取其中异常交接与修正的一段。作业时长、车辆承诺和分数均属测试设定，仍需接收人核实。</p>
+<p class="occupation">相关职业与行业　O*NET 43-5032.00 / ISIC H</p></article><nav class="pager" aria-label="相邻页面"><a href="scenario-13.html"><small>← 上一项</small><b><span class="num">13</span>电商跨平台商品匹配</b></a><a href="scenario-15.html"><small>下一项 →</small><b><span class="num">15</span>区域航班运行恢复</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 输入资料与复核材料</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业标准、工具依据与参考文献</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>

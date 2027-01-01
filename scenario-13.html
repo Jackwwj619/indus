@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电商跨平台商品匹配 · IndusBench</title><meta name="description" content="两条报价写着同一个型号，能放在一起比价吗？">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/google-sans.woff2" as="font" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('indus-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=498120e5fff4">
+<script src="assets/search-index.js?v=498120e5fff4" defer></script><script src="assets/site.js?v=498120e5fff4" defer></script></head>
+<body class="detail">
+<a href="#main" class="skip">跳至正文</a><div id="progress"></div>
+<header class="bar">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">IndusBench <span>Docs</span></a>
+<button id="find" aria-label="搜索文档"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档</span><kbd>/</kbd></button>
+<div class="actions"><a class="github" href="https://github.com/Jackwwj619/indus" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+<button id="theme" aria-label="切换主题"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="场景导航" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></header>
+<div id="veil"></div><div class="layout"><aside id="sidebar"><nav aria-label="站点目录"><section><h2>研究指南</h2><a href="index.html">场景总览</a><a href="taxonomy.html">两层分类</a><a href="selection.html">选题与验证</a><a href="catalog.html">场景目录</a></section><section><h2>I 专业成果制作</h2><a href="scenario-01.html"><span class="num">01</span>3D 打印备件设计</a><a href="scenario-02.html"><span class="num">02</span>画册印刷拼版</a><a href="scenario-03.html"><span class="num">03</span>PCB 改版布局布线</a><a href="scenario-04.html"><span class="num">04</span>软件产品多语言本地化</a><a href="scenario-05.html"><span class="num">05</span>承重支架轻量化与力学仿真</a><a href="scenario-06.html"><span class="num">06</span>办公楼节能改造</a><a href="scenario-07.html"><span class="num">07</span>屋面光伏排布与组串设计</a></section><section><h2>II 规划与资源调度</h2><a href="scenario-08.html"><span class="num">08</span>冷链多温区货车三维配载</a><a href="scenario-09.html"><span class="num">09</span>街区 5G 微基站规划</a><a href="scenario-10.html"><span class="num">10</span>生鲜多仓调拨</a><a href="scenario-11.html"><span class="num">11</span>园区储能与快充调度</a><a href="scenario-12.html"><span class="num">12</span>学术会议审稿人匹配</a><a href="scenario-13.html" aria-current="page"><span class="num">13</span>电商跨平台商品匹配</a><a href="scenario-14.html"><span class="num">14</span>集装箱堆场调度</a><a href="scenario-15.html"><span class="num">15</span>区域航班运行恢复</a><a href="scenario-16.html"><span class="num">16</span>车间插单与故障排产</a><a href="scenario-17.html"><span class="num">17</span>院内检查室排期</a></section><section><h2>III 运行、诊断与控制</h2><a href="scenario-18.html"><span class="num">18</span>来料检验与批次处置</a><a href="scenario-19.html"><span class="num">19</span>仓库少拣与账实核对</a><a href="scenario-20.html"><span class="num">20</span>体育直播图文制作</a><a href="scenario-21.html"><span class="num">21</span>路口信号调度</a><a href="scenario-22.html"><span class="num">22</span>温室夜间环境调控</a><a href="scenario-23.html"><span class="num">23</span>供水异常排查</a></section><section><h2>备选场景</h2><a href="scenario-24.html"><span class="num">24</span>异形钣金激光套料</a><a href="scenario-25.html"><span class="num">25</span>办公室平面改图</a><a href="scenario-26.html"><span class="num">26</span>堂食与外卖出餐协调</a><a href="scenario-27.html"><span class="num">27</span>新城区配套工程协调</a></section></nav><a class="mobile-repo" href="https://github.com/Jackwwj619/indus">GitHub ↗</a></aside>
+<main id="main"><article><div class="trail"><a href="catalog.html">场景目录</a><span>/</span><a href="taxonomy.html">II 规划与资源调度 · B3 匹配与指派</a></div>
+<div class="eyebrow">Case 13 <i></i> 一次交付 <i></i> 主选场景</div>
+<h1>电商跨平台商品匹配</h1><p class="lead">两条报价写着同一个型号，能放在一起比价吗？</p>
+<div class="note"><strong>想问问从业者</strong><p>最近一次比价时，你怎样发现两条报价实际卖的东西不同？</p></div><details class="jump"><summary>本页目录</summary><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 文件清单</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业实践、工具依据与参考资料</a></nav></details><p>采购团队下周要续签打印耗材合同，打算用网上的同款报价作参考。两家电商平台上的一款墨盒看起来差了近一倍价钱。打开详情，一家卖单支，另一家卖两支装。还有一家把能用这款墨盒的打印机型号写在标题最前面，商品本身却是第三方兼容件。要是把三条报价都挂在同一款商品下面，采购看到的最低价就没有可比性了。</p>
+<p>商品资料员要把外部报价对应到公司商品目录。相同的商品可以有许多卖家。真正费时间的是判断哪些差异只是写法不同，哪些会让采购收到另一种货，还有哪些信息得回头问商家。</p>
+<p><a href="https://medium.com/walmartglobaltech/product-matching-in-ecommerce-4f19b6aebaca" rel="noopener noreferrer" target="_blank">Walmart 的商品匹配实践</a>介绍了新报价进入已有商品目录时怎样识别同款，以及如何使用模型辅助匹配。<a href="https://webdatacommons.org/largescaleproductcorpus/wdc-products/" rel="noopener noreferrer" target="_blank">WDC Products</a>提供了来自不同网店的商品记录。本例的耗材、平台、目录和采购规则均为虚构。</p>
+<p><strong>工作边界</strong>　Agent 负责把指定日期的报价归到公司现有的可采购规格。采购员使用确认的对应表比价，目录管理员处理新品，供应商联络员补齐缺失材料。Agent 不能改原始报价、创建正式商品、折算价格后强行合并规格或下采购单。</p>
+<h2 id="s1">1. 可以直接给 Agent 的委托<a aria-label="链接至1. 可以直接给 Agent 的委托" class="anchor" href="#s1">#</a></h2>
+<blockquote>
+<p>请把甲、乙两个平台发来的耗材报价逐条对到本周商品目录。采购要看同一品牌、同一货号、同一容量、同一颜色和同一销售包装的报价。商店名称和标题写法可以不同。第三方兼容件、标准容量和加大容量、单支和两支装都要分开。</p>
+<p>先看报价对应的已选规格。一个页面可能挂着四种包装，标题和主图不一定会跟着选项变化。遇到缩写，请查厂家对照表。看到“适用于某型号”，先弄清楚它说的是墨盒还是打印机。</p>
+<p>能确认同款的填公司商品号。规格清楚、目录确实没有的交给建档同事。资料不够或关键字段打架的，请写明要补哪一条证据。月底要复查这批报价，麻烦留下能回到原记录的位置。</p>
+</blockquote>
+<p><strong>Output 交付物</strong></p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>填写要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mapping.csv</code></td>
+<td>每个 <code>platform, offer_id, variant_id</code> 组合一行，附 <code>decision, sku, evidence</code>。决定分为 <code>match</code>、<code>new</code>、<code>review</code>。仅 <code>match</code> 填公司商品号，依据写到来源记录和字段</td>
+</tr>
+<tr>
+<td><code>followup.csv</code></td>
+<td>每条 <code>new</code> 或 <code>review</code> 各一行，沿用同一组标识。建档项给出完整规格和与最接近商品的差别。复核项列出疑点及需商家补充的材料</td>
+</tr>
+</tbody>
+</table></div>
+<p>两家平台可能都使用编号 108，同一页面也可能同时报价两种规格。以三列组合定位报价。多条报价可以指向同一商品号。价格只供采购在匹配完成后使用，不作为识别商品的依据。</p>
+<h2 id="s2">2. 文件清单<a aria-label="链接至2. 文件清单" class="anchor" href="#s2">#</a></h2>
+<h3>2.1 给 Agent 的公开输入</h3>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>拟提供的文件</th>
+<th>内容与用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog.csv</code></td>
+<td>截至交接日这一品类的完整在购目录。含公司商品号、品牌、厂家货号、颜色、容量等级、包装支数</td>
+</tr>
+<tr>
+<td><code>platform-a.csv</code>、<code>platform-b.jsonl</code></td>
+<td>两个平台的报价快照，保留各自的标题、商家编码、详情和所选规格</td>
+</tr>
+<tr>
+<td><code>variants/</code></td>
+<td>本次报价对应的选项记录、包装标签摘录和页面位置。标明哪些图片由多个规格共用</td>
+</tr>
+<tr>
+<td><code>manufacturer.csv</code></td>
+<td>厂家确认的品牌别名、货号写法、商品条码与包装的对应关系，以及打印机适配表</td>
+</tr>
+<tr>
+<td><code>rules.md</code></td>
+<td>规定认定同款所需的字段、可推导的属性、证据冲突时的处理办法和目录范围</td>
+</tr>
+</tbody>
+</table></div>
+<p>厂家表可以补出货号唯一决定的属性。商家自编货号只能在本店内识别报价。通用主图和未选中的选项不能证明当前包装。若所选规格与该规格的独立实拍标签互相矛盾，保留两条记录并交复核。即使候选目录里只剩一个商品，也不能据此填上来源中缺失的关键属性。</p>
+<h3>2.2 组织者掌握的材料</h3>
+<p>保留按报价截取的原始快照、两个资料员独立核对的商品身份、争议记录和复核理由。组织者还要准备同型号的不同包装、外观相似的不同品牌、同一商品在不同卖家的写法。判断所需的证据要能从公开输入找到。事后向商家问到的答案只能帮助查错，不能要求交卷人提前知道。</p>
+<h3>2.3 五条报价，三种处理办法</h3>
+<p>本例目录只有两行。K01 为青垣牌 M42 黑色标准容量单支装，K02 为同款原厂两支装。厂家把 M-42 和 M42 列为同一货号，并确认 M42 只生产黑色标准容量。两种包装共用基础货号。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>报价</th>
+<th>当前可见的证据</th>
+<th>可接受的处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲 108 / a</td>
+<td>青垣 M-42，所选规格“单支”，主图同时展示两种包装</td>
+<td><code>match → K01</code>。以所选包装为准</td>
+</tr>
+<tr>
+<td>乙 108 / b</td>
+<td>青垣 M42，包装标签写明 1 支</td>
+<td><code>match → K01</code>。另一个卖家也可对应 K01</td>
+</tr>
+<tr>
+<td>乙 108 / c</td>
+<td>同一页面，选中“原厂双支盒装”，包装标签也标 2 支</td>
+<td><code>match → K02</code>。同一页面里的报价可以拆开</td>
+</tr>
+<tr>
+<td>甲 209 / a</td>
+<td>远石牌 Y7，黑色标准容量单支装，标题写“兼容青垣 M42”</td>
+<td><code>new</code>。品牌和厂家货号明确，目录里没有远石 Y7</td>
+</tr>
+<tr>
+<td>乙 317 / a</td>
+<td>青垣 M42，详情显示单支和两支可选，快照丢失了当前选项</td>
+<td><code>review</code>。索取本条报价选中的包装支数</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果补回乙 317 的选项“原厂双支盒装”，且没有相反证据，它就可以归到 K02。若补回的只是另一张同时展示两种包装的主图，仍然需要追问。两次补件应该带来不同的判断。</p>
+<h2 id="s3">3. 作答与验收环境<a aria-label="链接至3. 作答与验收环境" class="anchor" href="#s3">#</a></h2>
+<p>拟提供一次固定的离线快照。Agent 可以使用表格、查询工具、文本检索或本地模型，能查阅报价关联的规格记录。无需登录平台、爬取网页或询问真实商家。组织者保留同一时点的原目录，按原始报价标识导入对应表，再生成采购会看到的分组。</p>
+<h2 id="s4">4. 如何验收<a aria-label="链接至4. 如何验收" class="anchor" href="#s4">#</a></h2>
+<h3>4.1 从采购比价表反查</h3>
+<p>逐条检查是否遗漏报价、是否合并了不同选项、商品号是否存在。再按公司商品号汇总，查看同一组中有没有混入不同支数、容量、品牌或兼容件。即使两件商品折成单支以后价格接近，也不能据此认定可以合并。</p>
+<h3>4.2 分开核对新品和资料不足</h3>
+<p>对 <code>new</code>，复核规格是否完整、厂家别名是否已查、全目录中是否确实没有同款。对 <code>review</code>，检查提出的问题能否消除歧义。缺包装时要求商家重新报价格，无法解决问题。若公开材料足以确定商品，送复核就会增加人工工作量。</p>
+<h3>4.3 防止原有标签左右判断</h3>
+<p>两名资料员各自从报价和厂家表重新判断，再与平台原有标签对照。若原标签把双支装挂在单支装下，应回看原证据并修正。对证据仍然不足的条目接受具体的复核请求。若材料自身有缺陷，无法区分合理作答与错误作答，暂时移出计分范围。</p>
+<h2 id="s5">5. 评分和退回条件<a aria-label="链接至5. 评分和退回条件" class="anchor" href="#s5">#</a></h2>
+<p>先检查能否导入。漏行、重复主键、引用不存在的商品号或把未确认的对应关系送入正式比价表，相关批次退回。另将错并的报价单列，注明它污染了哪一个比价分组。</p>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察项</th>
+<th>如何计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已匹配报价的准确率</td>
+<td>正确归到对应商品号的条数 ÷ 所有提交为 <code>match</code> 的条数</td>
+</tr>
+<tr>
+<td>可匹配报价的覆盖率</td>
+<td>正确归到对应商品号的条数 ÷ 输入中证据足以匹配到已有商品的条数</td>
+</tr>
+<tr>
+<td>新品与待复核处理</td>
+<td>分别列出正确识别、误报和漏报的条数，再检查交接材料是否可用</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有提交任何匹配时，准确率记为无样本。有可匹配报价却全部送复核，覆盖率为零。上面五行若都按示例处理，采购得到两个比价分组，建档和商家联络各收到一条，三条可匹配报价全部归对。</p>
+<h2 id="s6">6. 还需核实的事项与扩题条件<a aria-label="链接至6. 还需核实的事项与扩题条件" class="anchor" href="#s6">#</a></h2>
+<p>目前是场景提案。先从公开数据里挑出同时出现多个商家和相邻规格的商品族，检查能否看到决定包装、容量的字段。如果缺少实际选项记录，可制作明确标注的模拟补件，不能把缺字段的报价直接判成不同款。还要向采购人员确认哪些包装可以合并比价。后续抽样按商品族分开，避免同一型号换个卖家就同时出现在示例和正式题里。</p>
+<h2 id="s7">7. 行业实践、工具依据与参考资料<a aria-label="链接至7. 行业实践、工具依据与参考资料" class="anchor" href="#s7">#</a></h2>
+<div aria-label="数据表格" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>能支持的设计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://medium.com/walmartglobaltech/product-matching-in-ecommerce-4f19b6aebaca" rel="noopener noreferrer" target="_blank">Walmart Global Tech 的商品匹配实践</a></td>
+<td>商家报价怎样进入既有目录，以及模型能辅助的环节</td>
+</tr>
+<tr>
+<td><a href="https://webdatacommons.org/largescaleproductcorpus/wdc-products/" rel="noopener noreferrer" target="_blank">WDC Products</a></td>
+<td>有 11,715 条报价记录和 2,162 个商品实体，可用于寻找跨网店同款与近似款</td>
+</tr>
+<tr>
+<td><a href="https://webdatacommons.org/largescaleproductcorpus/v2/" rel="noopener noreferrer" target="_blank">WDC 商品语料第二版</a></td>
+<td>提供 4,400 对人工核对的记录。可以参考其成对判断，仍需按本题的采购包装规则复核</td>
+</tr>
+</tbody>
+</table></div>
+</article><nav class="pager" aria-label="相邻页面"><a href="scenario-12.html"><small>← 上一项</small><b><span class="num">12</span>学术会议审稿人匹配</b></a><a href="scenario-14.html"><small>下一项 →</small><b><span class="num">14</span>集装箱堆场调度</b></a></nav></main>
+<aside class="toc"><strong>本页目录</strong><nav><a href="#s1">1. 可以直接给 Agent 的委托</a><a href="#s2">2. 文件清单</a><a href="#s3">3. 作答与验收环境</a><a href="#s4">4. 如何验收</a><a href="#s5">5. 评分和退回条件</a><a href="#s6">6. 还需核实的事项与扩题条件</a><a href="#s7">7. 行业实践、工具依据与参考资料</a></nav><a href="#main" class="up">↑ 回到顶部</a></aside></div>
+<dialog id="search" aria-label="搜索文档"><form method="dialog"><input type="search" id="query" autocomplete="off" placeholder="按场景、编号或正文搜索" aria-label="搜索关键词"><button>关闭</button></form><div id="results"></div></dialog>
+</body></html>
